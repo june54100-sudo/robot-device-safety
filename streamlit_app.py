@@ -28,6 +28,8 @@ NOTICE_PHL = (
 )
 NOTICE_CAUSES = "한 리콜이 여러 원인에 들어갈 수 있어 합이 리콜 수보다 클 수 있다"
 NO_RECALLS = "해당 없음(리콜 0건)"
+PROBLEM_YEAR_TITLE = "E. 문제 유형 × 접수 연도 (NAY)"
+PROBLEM_YEAR_CAPTION = "B의 Top 10 문제 유형을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
 EMPTY_CATEGORIES = "event_type을 하나 이상 고르면 차트가 보입니다."
 LOAD_ERROR = "앱 데이터 파일을 읽지 못해 화면을 그리지 않습니다."
 
@@ -72,6 +74,7 @@ def load_data(base: Path) -> dict:
         "causes": read("nay_recall_causes.csv"),
         "recalls": read("recalls_table.csv"),
         "phl": read("phl_cases.csv"),
+        "problem_year": read("nay_problem_year.csv"),
     }
 
 
@@ -188,6 +191,40 @@ def show_top_problems(data: dict) -> None:
     )
 
 
+def show_problem_year(data: dict, snapshot: str) -> None:
+    """C11 (D-027): B의 Top 10 문제 유형을 접수 연도별로 편다. 모든 칸이 같은 색 척도(강조 없음)."""
+    st.subheader(PROBLEM_YEAR_TITLE)
+    st.caption(PROBLEM_YEAR_CAPTION)
+    df = data["problem_year"].assign(n_reports=lambda d: d["n_reports"].astype(int),
+                                     rank=lambda d: d["rank"].astype(int))
+    df["year_label"] = [year_label(y, p) for y, p in zip(df["year"], df["is_partial_year"])]
+    years = list(dict.fromkeys(df.sort_values("year")["year_label"]))
+    problems = list(dict.fromkeys(df.sort_values(["rank", "problem"])["problem"]))
+    chart = (
+        alt.Chart(df)
+        .mark_rect(stroke="#ffffff", strokeWidth=1)
+        .encode(
+            x=alt.X("year_label:N", sort=years, title=None,
+                    axis=alt.Axis(labelAngle=0, ticks=False, domain=False, labelFontSize=10)),
+            y=alt.Y("problem:N", sort=problems, title=None,
+                    axis=alt.Axis(ticks=False, domain=False, labelLimit=230)),
+            color=alt.Color("n_reports:Q", scale=alt.Scale(type="symlog", range=["#eef4fc", "#0b4f9c"]),
+                            legend=alt.Legend(title="보고 수", format="~s", orient="right")),
+            tooltip=[alt.Tooltip("problem", title="문제 유형"), alt.Tooltip("year", title="연도"),
+                     alt.Tooltip("n_reports", title="보고 수", format=",")],
+        )
+        .properties(height=320)
+        .configure(background="#ffffff")
+        .configure_view(stroke=None)
+        .configure_axis(labelColor="#3d434b", labelFontSize=11)
+        .configure_legend(labelColor="#3d434b", titleColor="#5f6670", titleFontWeight="normal")
+    )
+    st.altair_chart(chart, width="stretch")
+    partial = df.loc[df["is_partial_year"] == "True", "year"]
+    if not partial.empty:
+        st.caption(f"\\* {partial.iloc[0]}년은 부분 연도(~{snapshot})")
+
+
 def show_recall_causes(data: dict) -> None:
     st.subheader("C. 리콜 원인 (NAY)")
     st.markdown("원인별 리콜 이벤트 수")
@@ -281,6 +318,8 @@ def main() -> None:
             show_top_problems(data)
         with right, card("causes"):
             show_recall_causes(data)
+        with card("problem_year"):
+            show_problem_year(data, snapshot_date(meta))
         with card("recalls"):
             show_recall_table(data, code)
     else:

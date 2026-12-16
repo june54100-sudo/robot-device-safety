@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.aggregate import (CATEGORIES, NO_CAUSE, phl_cases, q1_answer, q2_answer, q3_answer, recall_causes,
+from src.aggregate import (CATEGORIES, NO_CAUSE, phl_cases, problem_year, q1_answer, q2_answer, q3_answer, recall_causes,
                            recalls_table, top_problems, yearly, yearly_totals)
 from src.clean_events import build, event_rows, problem_rows
 
@@ -85,6 +85,27 @@ def test_t15_counts_reports_not_rows():
     # 같은 보고·같은 문제는 C2에서 1행이지만, 집계도 보고 수(nunique)로 센다
     top = top_problems(_problems([("1", "A"), ("1", "A"), ("2", "A"), ("3", "B")]))
     assert top.set_index("problem")["n_reports"].to_dict() == {"A": 2, "B": 1}
+
+
+def test_c11_problem_year_counts_reports_zero_fill_and_ties():
+    events = pd.DataFrame([ev("1", 2020), ev("2", 2022), ev("3", 2022), ev("4", 2021)])
+    # 보고 1은 같은 문제 A가 2행이어도 1건, C·D는 동점
+    probs = _problems([("1", "A"), ("1", "A"), ("2", "A"), ("3", "B"), ("4", "C"), ("2", "D")])
+    top = pd.DataFrame({"rank": [1, 2, 2, 2], "problem": ["A", "B", "C", "D"], "n_reports": [2, 1, 1, 1]})
+    out = problem_year(probs, events, top, 2022)
+    assert len(out) == 4 * 3  # 4문제 × 2020..2022
+    got = {(r.problem, r.year): r.n_reports for r in out.itertuples()}
+    assert got[("A", 2020)] == 1 and got[("A", 2021)] == 0 and got[("A", 2022)] == 1
+    assert got[("C", 2021)] == 1 and got[("D", 2022)] == 1
+    assert out.loc[out["is_partial_year"], "year"].unique().tolist() == [2022]
+    assert out.groupby("problem")["n_reports"].sum().to_dict() == {"A": 2, "B": 1, "C": 1, "D": 1}
+
+
+def test_c11_problem_year_requires_join_completeness():
+    events = pd.DataFrame([ev("1", 2020)])
+    top = pd.DataFrame({"rank": [1], "problem": ["A"], "n_reports": [2]})
+    with pytest.raises(ValueError):
+        problem_year(_problems([("1", "A"), ("9", "A")]), events, top, 2020)
 
 
 def test_t16_two_cause_event_counts_in_each_and_null_category():

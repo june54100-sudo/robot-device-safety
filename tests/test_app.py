@@ -85,6 +85,21 @@ def chart_datasets(at):
     return charts, out
 
 
+# NAY 화면 전체 차트 수(카드마다 갱신, D-028): A + E(C11)
+NAY_CHARTS = 2
+
+
+def chart_data(chart):
+    return [pa.ipc.open_stream(d.data.data).read_all().to_pandas() for d in chart.proto.datasets]
+
+
+def a_chart_datasets(at):
+    """A 차트(데이터에 event_category 열이 있는 차트)만. 새 구역 차트는 이 열을 쓰지 않는다(D-028)."""
+    charts, _ = chart_datasets(at)
+    a = [c for c in charts if any("event_category" in d.columns for d in chart_data(c))]
+    return a, [d for c in a for d in chart_data(c)]
+
+
 @pytest.fixture(scope="module")
 def nay():
     return run()
@@ -128,8 +143,9 @@ def test_t10_s02_year_totals(nay):
     expected = defaultdict(int)
     for r in rows("nay_yearly.csv"):
         expected[r["year"]] += int(r["n_reports"])
-    charts, data = chart_datasets(nay)
+    charts, data = a_chart_datasets(nay)
     assert len(charts) == 1
+    assert len(chart_datasets(nay)[0]) == NAY_CHARTS
     totals = [d for d in data if "event_category" not in d.columns]
     assert len(totals) == 1
     got = {str(y): int(n) for y, n in zip(totals[0]["year"], totals[0]["n_reports"])}
@@ -139,7 +155,7 @@ def test_t10_s02_year_totals(nay):
 
 
 def test_t10_s02_categories_and_partial_year(nay):
-    _, data = chart_datasets(nay)
+    _, data = a_chart_datasets(nay)
     bars = [d for d in data if "event_category" in d.columns][0]
     assert set(bars["event_category"]) == {"Malfunction", "Injury", "Death", "Other/Unknown"}
     y_last = str(meta()["y_last"])
@@ -214,8 +230,9 @@ def test_c10_subset_shows_only_picked_sums(picked):
     for r in rows("nay_yearly.csv"):
         if r["event_category"] in picked:
             expected[r["year"]] += int(r["n_reports"])
-    charts, data = chart_datasets(at)
+    charts, data = a_chart_datasets(at)
     assert len(charts) == 1
+    assert len(chart_datasets(at)[0]) == NAY_CHARTS
     bars = [d for d in data if "event_category" in d.columns][0]
     assert set(bars["event_category"]) == set(picked)
     totals = [d for d in data if "event_category" not in d.columns][0]
@@ -230,9 +247,41 @@ def test_c10_empty_selection_draws_no_chart():
     at = run()
     at.button_group(key="event_types").set_value([]).run()
     assert not at.exception
-    assert chart_datasets(at)[0] == []
+    assert a_chart_datasets(at)[0] == []
+    assert len(chart_datasets(at)[0]) == NAY_CHARTS - 1  # A만 빠지고 새 구역 차트는 남는다
     assert any("하나 이상" in i.value for i in at.info)
     assert FIXED_ASR in all_text(at)
+
+
+# ---- C11 (D-027): E 문제 유형 × 접수 연도 -----------------------------
+
+E_TITLE = "E. 문제 유형 × 접수 연도 (NAY)"
+E_CAPTION = "B의 Top 10 문제 유형을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
+
+
+def test_c11_heatmap_matches_file(nay):
+    charts, _ = chart_datasets(nay)
+    others = [c for c in charts if not any("event_category" in d.columns for d in chart_data(c))]
+    assert len(others) == NAY_CHARTS - 1
+    heat = [d for c in others for d in chart_data(c) if "problem" in d.columns]
+    assert len(heat) == 1
+    got = {(r.problem, str(r.year)): int(r.n_reports) for r in heat[0].itertuples()}
+    expected = {(r["problem"], r["year"]): int(r["n_reports"]) for r in rows("nay_problem_year.csv")}
+    assert got == expected
+    assert all("event_category" not in d.columns for c in others for d in chart_data(c))
+
+
+def test_c11_file_sums_equal_top10():
+    per_problem = defaultdict(int)
+    for r in rows("nay_problem_year.csv"):
+        per_problem[r["problem"]] += int(r["n_reports"])
+    assert per_problem == {r["problem"]: int(r["n_reports"]) for r in rows("nay_top_problems.csv")}
+
+
+def test_c11_wording_fixed_and_absent_on_phl(nay, phl):
+    assert E_TITLE in [e.value for e in nay.subheader]
+    assert E_CAPTION in [e.value for e in nay.caption]
+    assert E_TITLE not in all_text(phl)
 
 
 # ---- T11: 빈 결과 -------------------------------------------------------

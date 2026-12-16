@@ -35,6 +35,7 @@ R1 `mdr_report_key` 중복 제거 · R2 연도 = `date_received`, 마지막 해�
 | C7 화면 | PRD §5(기능 A–D 표·상태 전이·V1–V5), 명세 §1 "화면에 보이는 값", §7(T10–T11) |
 | C8 재배포 체크리스트 | plan.md C8 |
 | C9 판정·README | PRD §2, 명세 §6 |
+| C11–C14 MVP 이후 확장 (D-027) | `docs/plan.md` B표 해당 행, `.omc/plans/c11-c14-plan-final.md`의 해당 카드 절, D-027·D-028(C12는 D-029, C13은 D-030) |
 
 절을 찾을 때는 `grep -n "^## \|^### " docs/dev-spec-data-model.md`로 줄 번호를 확인한 뒤 그 범위만 읽는다.
 

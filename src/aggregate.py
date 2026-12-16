@@ -73,6 +73,29 @@ def q2_answer(top: pd.DataFrame) -> dict:
             "boundary": sorted(top.loc[top["n_reports"] == c3, "problem"]), "c3": c3}
 
 
+# ---------- C11 (D-027): 문제 유형 Top 10 × 접수 연도 ----------
+def problem_year(problems_nay: pd.DataFrame, events_nay: pd.DataFrame, top: pd.DataFrame,
+                 y_last: int) -> pd.DataFrame:
+    """top(rank ≤ 10, 동점 포함) 문제별 접수 연도 보고 수. 연도 y_min..y_last 전체, 빈 칸 0.
+
+    문제 행의 mdr_report_key가 events에 없으면 예외(결합 완전성).
+    """
+    years = events_nay.set_index("mdr_report_key")["year_received"]
+    p = problems_nay[problems_nay["problem"].isin(top["problem"])]
+    missing = ~p["mdr_report_key"].isin(years.index)
+    if missing.any():
+        raise ValueError(f"events에 없는 mdr_report_key {int(missing.sum())}건")
+    p = p.assign(year=p["mdr_report_key"].map(years).astype(int))
+    counts = p.groupby(["problem", "year"])["mdr_report_key"].nunique()
+    y_min = int(events_nay["year_received"].min())
+    grid = pd.MultiIndex.from_product([list(top["problem"]), range(y_min, y_last + 1)], names=["problem", "year"])
+    out = counts.reindex(grid, fill_value=0).rename("n_reports").reset_index()
+    out = out.merge(top[["rank", "problem"]], on="problem", how="left")
+    out["n_reports"] = out["n_reports"].astype(int)
+    out["is_partial_year"] = out["year"] == y_last
+    return out[["rank", "problem", "year", "n_reports", "is_partial_year"]]
+
+
 # ---------- A5 ----------
 def recall_causes(recall_products_nay: pd.DataFrame) -> pd.DataFrame:
     """원인별 고유 res_event_number 수 (묶기 전 제품 단위 표). null·빈 값 → "(원인 없음)"."""
@@ -149,7 +172,10 @@ def main() -> None:
     APP.mkdir(parents=True, exist_ok=True)
     ev_nay = events[events["product_code"] == "NAY"]
     yearly(ev_nay, y_last).to_csv(APP / "nay_yearly.csv", index=False)
-    top_problems(problems[problems["product_code"] == "NAY"]).to_csv(APP / "nay_top_problems.csv", index=False)
+    pr_nay = problems[problems["product_code"] == "NAY"]
+    top = top_problems(pr_nay)
+    top.to_csv(APP / "nay_top_problems.csv", index=False)
+    problem_year(pr_nay, ev_nay, top, y_last).to_csv(APP / "nay_problem_year.csv", index=False)
     recall_causes(rp[rp["product_code"] == "NAY"]).to_csv(APP / "nay_recall_causes.csv", index=False)
     recalls_table(recalls).to_csv(APP / "recalls_table.csv", index=False)
     phl_cases(events[events["product_code"] == "PHL"], problems[problems["product_code"] == "PHL"]).to_csv(

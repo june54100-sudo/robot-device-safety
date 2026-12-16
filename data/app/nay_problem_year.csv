@@ -1,0 +1,271 @@
+rank,problem,year,n_reports,is_partial_year
+1,"Material Split, Cut or Torn",2000,0,False
+1,"Material Split, Cut or Torn",2001,0,False
+1,"Material Split, Cut or Torn",2002,0,False
+1,"Material Split, Cut or Torn",2003,0,False
+1,"Material Split, Cut or Torn",2004,0,False
+1,"Material Split, Cut or Torn",2005,0,False
+1,"Material Split, Cut or Torn",2006,0,False
+1,"Material Split, Cut or Torn",2007,0,False
+1,"Material Split, Cut or Torn",2008,0,False
+1,"Material Split, Cut or Torn",2009,0,False
+1,"Material Split, Cut or Torn",2010,0,False
+1,"Material Split, Cut or Torn",2011,0,False
+1,"Material Split, Cut or Torn",2012,0,False
+1,"Material Split, Cut or Torn",2013,0,False
+1,"Material Split, Cut or Torn",2014,0,False
+1,"Material Split, Cut or Torn",2015,0,False
+1,"Material Split, Cut or Torn",2016,0,False
+1,"Material Split, Cut or Torn",2017,0,False
+1,"Material Split, Cut or Torn",2018,0,False
+1,"Material Split, Cut or Torn",2019,7,False
+1,"Material Split, Cut or Torn",2020,49,False
+1,"Material Split, Cut or Torn",2021,302,False
+1,"Material Split, Cut or Torn",2022,313,False
+1,"Material Split, Cut or Torn",2023,518,False
+1,"Material Split, Cut or Torn",2024,694,False
+1,"Material Split, Cut or Torn",2025,26867,False
+1,"Material Split, Cut or Torn",2026,18520,True
+2,Break,2000,0,False
+2,Break,2001,5,False
+2,Break,2002,1,False
+2,Break,2003,1,False
+2,Break,2004,10,False
+2,Break,2005,2,False
+2,Break,2006,0,False
+2,Break,2007,9,False
+2,Break,2008,20,False
+2,Break,2009,116,False
+2,Break,2010,233,False
+2,Break,2011,122,False
+2,Break,2012,564,False
+2,Break,2013,2256,False
+2,Break,2014,2557,False
+2,Break,2015,636,False
+2,Break,2016,420,False
+2,Break,2017,488,False
+2,Break,2018,434,False
+2,Break,2019,423,False
+2,Break,2020,585,False
+2,Break,2021,141,False
+2,Break,2022,150,False
+2,Break,2023,950,False
+2,Break,2024,966,False
+2,Break,2025,1842,False
+2,Break,2026,2260,True
+3,Material Frayed,2000,0,False
+3,Material Frayed,2001,0,False
+3,Material Frayed,2002,0,False
+3,Material Frayed,2003,0,False
+3,Material Frayed,2004,0,False
+3,Material Frayed,2005,0,False
+3,Material Frayed,2006,0,False
+3,Material Frayed,2007,1,False
+3,Material Frayed,2008,1,False
+3,Material Frayed,2009,3,False
+3,Material Frayed,2010,5,False
+3,Material Frayed,2011,0,False
+3,Material Frayed,2012,118,False
+3,Material Frayed,2013,463,False
+3,Material Frayed,2014,798,False
+3,Material Frayed,2015,67,False
+3,Material Frayed,2016,16,False
+3,Material Frayed,2017,4,False
+3,Material Frayed,2018,3,False
+3,Material Frayed,2019,4,False
+3,Material Frayed,2020,4,False
+3,Material Frayed,2021,21,False
+3,Material Frayed,2022,76,False
+3,Material Frayed,2023,106,False
+3,Material Frayed,2024,54,False
+3,Material Frayed,2025,5039,False
+3,Material Frayed,2026,5002,True
+4,Material Fragmentation,2000,0,False
+4,Material Fragmentation,2001,0,False
+4,Material Fragmentation,2002,0,False
+4,Material Fragmentation,2003,0,False
+4,Material Fragmentation,2004,0,False
+4,Material Fragmentation,2005,1,False
+4,Material Fragmentation,2006,0,False
+4,Material Fragmentation,2007,0,False
+4,Material Fragmentation,2008,0,False
+4,Material Fragmentation,2009,2,False
+4,Material Fragmentation,2010,9,False
+4,Material Fragmentation,2011,0,False
+4,Material Fragmentation,2012,10,False
+4,Material Fragmentation,2013,14,False
+4,Material Fragmentation,2014,8,False
+4,Material Fragmentation,2015,15,False
+4,Material Fragmentation,2016,16,False
+4,Material Fragmentation,2017,4,False
+4,Material Fragmentation,2018,8,False
+4,Material Fragmentation,2019,51,False
+4,Material Fragmentation,2020,41,False
+4,Material Fragmentation,2021,25,False
+4,Material Fragmentation,2022,226,False
+4,Material Fragmentation,2023,701,False
+4,Material Fragmentation,2024,2651,False
+4,Material Fragmentation,2025,3728,False
+4,Material Fragmentation,2026,726,True
+5,Visual Prompts will not Clear,2000,0,False
+5,Visual Prompts will not Clear,2001,0,False
+5,Visual Prompts will not Clear,2002,0,False
+5,Visual Prompts will not Clear,2003,0,False
+5,Visual Prompts will not Clear,2004,0,False
+5,Visual Prompts will not Clear,2005,0,False
+5,Visual Prompts will not Clear,2006,0,False
+5,Visual Prompts will not Clear,2007,4,False
+5,Visual Prompts will not Clear,2008,0,False
+5,Visual Prompts will not Clear,2009,0,False
+5,Visual Prompts will not Clear,2010,0,False
+5,Visual Prompts will not Clear,2011,0,False
+5,Visual Prompts will not Clear,2012,0,False
+5,Visual Prompts will not Clear,2013,0,False
+5,Visual Prompts will not Clear,2014,0,False
+5,Visual Prompts will not Clear,2015,0,False
+5,Visual Prompts will not Clear,2016,0,False
+5,Visual Prompts will not Clear,2017,0,False
+5,Visual Prompts will not Clear,2018,0,False
+5,Visual Prompts will not Clear,2019,0,False
+5,Visual Prompts will not Clear,2020,2,False
+5,Visual Prompts will not Clear,2021,93,False
+5,Visual Prompts will not Clear,2022,646,False
+5,Visual Prompts will not Clear,2023,1310,False
+5,Visual Prompts will not Clear,2024,1019,False
+5,Visual Prompts will not Clear,2025,1196,False
+5,Visual Prompts will not Clear,2026,3581,True
+6,Detachment of Device or Device Component,2000,0,False
+6,Detachment of Device or Device Component,2001,0,False
+6,Detachment of Device or Device Component,2002,0,False
+6,Detachment of Device or Device Component,2003,0,False
+6,Detachment of Device or Device Component,2004,0,False
+6,Detachment of Device or Device Component,2005,0,False
+6,Detachment of Device or Device Component,2006,0,False
+6,Detachment of Device or Device Component,2007,0,False
+6,Detachment of Device or Device Component,2008,0,False
+6,Detachment of Device or Device Component,2009,0,False
+6,Detachment of Device or Device Component,2010,1,False
+6,Detachment of Device or Device Component,2011,4,False
+6,Detachment of Device or Device Component,2012,0,False
+6,Detachment of Device or Device Component,2013,30,False
+6,Detachment of Device or Device Component,2014,14,False
+6,Detachment of Device or Device Component,2015,14,False
+6,Detachment of Device or Device Component,2016,11,False
+6,Detachment of Device or Device Component,2017,4,False
+6,Detachment of Device or Device Component,2018,48,False
+6,Detachment of Device or Device Component,2019,184,False
+6,Detachment of Device or Device Component,2020,229,False
+6,Detachment of Device or Device Component,2021,586,False
+6,Detachment of Device or Device Component,2022,892,False
+6,Detachment of Device or Device Component,2023,1881,False
+6,Detachment of Device or Device Component,2024,1093,False
+6,Detachment of Device or Device Component,2025,1164,False
+6,Detachment of Device or Device Component,2026,1131,True
+7,Difficult to Open or Close,2000,0,False
+7,Difficult to Open or Close,2001,0,False
+7,Difficult to Open or Close,2002,0,False
+7,Difficult to Open or Close,2003,0,False
+7,Difficult to Open or Close,2004,0,False
+7,Difficult to Open or Close,2005,0,False
+7,Difficult to Open or Close,2006,0,False
+7,Difficult to Open or Close,2007,0,False
+7,Difficult to Open or Close,2008,3,False
+7,Difficult to Open or Close,2009,3,False
+7,Difficult to Open or Close,2010,6,False
+7,Difficult to Open or Close,2011,4,False
+7,Difficult to Open or Close,2012,34,False
+7,Difficult to Open or Close,2013,155,False
+7,Difficult to Open or Close,2014,136,False
+7,Difficult to Open or Close,2015,21,False
+7,Difficult to Open or Close,2016,22,False
+7,Difficult to Open or Close,2017,34,False
+7,Difficult to Open or Close,2018,35,False
+7,Difficult to Open or Close,2019,22,False
+7,Difficult to Open or Close,2020,117,False
+7,Difficult to Open or Close,2021,98,False
+7,Difficult to Open or Close,2022,411,False
+7,Difficult to Open or Close,2023,1087,False
+7,Difficult to Open or Close,2024,1116,False
+7,Difficult to Open or Close,2025,1755,False
+7,Difficult to Open or Close,2026,1688,True
+8,Output Problem,2000,0,False
+8,Output Problem,2001,0,False
+8,Output Problem,2002,0,False
+8,Output Problem,2003,0,False
+8,Output Problem,2004,0,False
+8,Output Problem,2005,0,False
+8,Output Problem,2006,0,False
+8,Output Problem,2007,0,False
+8,Output Problem,2008,0,False
+8,Output Problem,2009,0,False
+8,Output Problem,2010,0,False
+8,Output Problem,2011,0,False
+8,Output Problem,2012,0,False
+8,Output Problem,2013,1,False
+8,Output Problem,2014,1,False
+8,Output Problem,2015,0,False
+8,Output Problem,2016,4,False
+8,Output Problem,2017,0,False
+8,Output Problem,2018,1,False
+8,Output Problem,2019,10,False
+8,Output Problem,2020,1,False
+8,Output Problem,2021,26,False
+8,Output Problem,2022,257,False
+8,Output Problem,2023,513,False
+8,Output Problem,2024,578,False
+8,Output Problem,2025,1078,False
+8,Output Problem,2026,3092,True
+9,Unintended System Motion,2000,0,False
+9,Unintended System Motion,2001,0,False
+9,Unintended System Motion,2002,0,False
+9,Unintended System Motion,2003,1,False
+9,Unintended System Motion,2004,0,False
+9,Unintended System Motion,2005,0,False
+9,Unintended System Motion,2006,0,False
+9,Unintended System Motion,2007,1,False
+9,Unintended System Motion,2008,1,False
+9,Unintended System Motion,2009,1,False
+9,Unintended System Motion,2010,0,False
+9,Unintended System Motion,2011,2,False
+9,Unintended System Motion,2012,1,False
+9,Unintended System Motion,2013,5,False
+9,Unintended System Motion,2014,5,False
+9,Unintended System Motion,2015,1,False
+9,Unintended System Motion,2016,0,False
+9,Unintended System Motion,2017,0,False
+9,Unintended System Motion,2018,1,False
+9,Unintended System Motion,2019,0,False
+9,Unintended System Motion,2020,2,False
+9,Unintended System Motion,2021,25,False
+9,Unintended System Motion,2022,303,False
+9,Unintended System Motion,2023,639,False
+9,Unintended System Motion,2024,492,False
+9,Unintended System Motion,2025,697,False
+9,Unintended System Motion,2026,845,True
+10,Unintended Movement,2000,0,False
+10,Unintended Movement,2001,0,False
+10,Unintended Movement,2002,0,False
+10,Unintended Movement,2003,0,False
+10,Unintended Movement,2004,0,False
+10,Unintended Movement,2005,0,False
+10,Unintended Movement,2006,0,False
+10,Unintended Movement,2007,0,False
+10,Unintended Movement,2008,0,False
+10,Unintended Movement,2009,0,False
+10,Unintended Movement,2010,1,False
+10,Unintended Movement,2011,1,False
+10,Unintended Movement,2012,6,False
+10,Unintended Movement,2013,16,False
+10,Unintended Movement,2014,21,False
+10,Unintended Movement,2015,7,False
+10,Unintended Movement,2016,0,False
+10,Unintended Movement,2017,1,False
+10,Unintended Movement,2018,0,False
+10,Unintended Movement,2019,1,False
+10,Unintended Movement,2020,2,False
+10,Unintended Movement,2021,16,False
+10,Unintended Movement,2022,39,False
+10,Unintended Movement,2023,122,False
+10,Unintended Movement,2024,301,False
+10,Unintended Movement,2025,1219,False
+10,Unintended Movement,2026,1227,True
