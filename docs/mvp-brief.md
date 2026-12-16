@@ -40,4 +40,4 @@ R1 `mdr_report_key` 중복 제거 · R2 연도 = `date_received`, 마지막 해�
 
 ## 미결 (직접 정해야 하는 것)
 - 미결 1 비교 경로와 baseline 절차: C9 전
-- 미결 2 배포 대상: C5 결과로 정함
+- ~~미결 2 배포 대상~~: Vercel로 확정(D-020). 재배포는 `npx vercel deploy --prod --yes`
