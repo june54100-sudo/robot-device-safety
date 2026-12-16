@@ -85,8 +85,8 @@ def chart_datasets(at):
     return charts, out
 
 
-# NAY 화면 전체 차트 수(카드마다 갱신, D-028): A + E(C11)
-NAY_CHARTS = 2
+# NAY 화면 전체 차트 수(카드마다 갱신, D-028): A + E(C11) + F(C12)
+NAY_CHARTS = 3
 
 
 def chart_data(chart):
@@ -282,6 +282,25 @@ def test_c11_wording_fixed_and_absent_on_phl(nay, phl):
     assert E_TITLE in [e.value for e in nay.subheader]
     assert E_CAPTION in [e.value for e in nay.caption]
     assert E_TITLE not in all_text(phl)
+
+
+# ---- C12 (D-029): F 발생 → 접수 기간 ------------------------------------
+
+F_TITLE = "F. 사건 발생 → FDA 접수 기간 (NAY)"
+
+
+def test_c12_lag_chart_matches_file(nay):
+    charts, _ = chart_datasets(nay)
+    lag = [d for c in charts for d in chart_data(c) if "bucket" in d.columns]
+    assert lag, "F 차트 없음"
+    expected = {r["bucket"]: int(r["n_reports"]) for r in rows("nay_event_lag.csv")}
+    for d in lag:
+        assert {r.bucket: int(r.n_reports) for r in d.itertuples()} == expected
+    missing = rows("nay_event_lag.csv")[-1]
+    assert f"발생일 없음 {int(missing['n_reports']):,}건" in all_text(nay)
+    assert F_TITLE in [e.value for e in nay.subheader]
+    assert F_TITLE not in all_text(run(code="PHL"))
+    assert "기한" not in "\n".join(e.value for e in nay.caption)
 
 
 # ---- T11: 빈 결과 -------------------------------------------------------

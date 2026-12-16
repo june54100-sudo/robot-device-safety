@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.aggregate import (CATEGORIES, NO_CAUSE, phl_cases, problem_year, q1_answer, q2_answer, q3_answer, recall_causes,
+from src.aggregate import (CATEGORIES, LAG_BUCKETS, NO_CAUSE, event_lag, phl_cases, problem_year, q1_answer, q2_answer, q3_answer, recall_causes,
                            recalls_table, top_problems, yearly, yearly_totals)
 from src.clean_events import build, event_rows, problem_rows
 
@@ -106,6 +106,30 @@ def test_c11_problem_year_requires_join_completeness():
     top = pd.DataFrame({"rank": [1], "problem": ["A"], "n_reports": [2]})
     with pytest.raises(ValueError):
         problem_year(_problems([("1", "A"), ("9", "A")]), events, top, 2020)
+
+
+def test_c12_lag_bucket_boundaries():
+    base = date(2024, 1, 1)
+    from datetime import timedelta
+    lags = [-349, -1, 0, 30, 31, 90, 91, 180, 181, 365, 366, 730, 731, 24311]
+    rows = [{"date_received": base, "date_of_event": base - timedelta(days=d)} for d in lags]
+    rows.append({"date_received": base, "date_of_event": None})
+    out = event_lag(pd.DataFrame(rows))
+    assert out["bucket"].tolist() == LAG_BUCKETS and out["bucket_order"].tolist() == list(range(1, 9))
+    # 손으로 센 기대값: 음수 2, 0–30 2, 31–90 2, 91–180 2, 181–365 2, 366–730 2, 731+ 2, 없음 1
+    assert out["n_reports"].tolist() == [2, 2, 2, 2, 2, 2, 2, 1]
+
+
+def test_c12_lag_zero_buckets_kept():
+    d = date(2024, 1, 1)
+    out = event_lag(pd.DataFrame([{"date_received": d, "date_of_event": d}]))
+    assert len(out) == 8 and out["n_reports"].tolist() == [0, 1, 0, 0, 0, 0, 0, 0]
+
+
+def test_c12_lag_file_sums_to_reports():
+    meta = json.loads((APP / "meta.json").read_text(encoding="utf-8"))
+    lag = pd.read_csv(APP / "nay_event_lag.csv")
+    assert len(lag) == 8 and int(lag["n_reports"].sum()) == meta["totals"]["NAY"]["after_r1"]
 
 
 def test_t16_two_cause_event_counts_in_each_and_null_category():

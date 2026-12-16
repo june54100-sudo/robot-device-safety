@@ -30,6 +30,9 @@ NOTICE_CAUSES = "한 리콜이 여러 원인에 들어갈 수 있어 합이 리�
 NO_RECALLS = "해당 없음(리콜 0건)"
 PROBLEM_YEAR_TITLE = "E. 문제 유형 × 접수 연도 (NAY)"
 PROBLEM_YEAR_CAPTION = "B의 Top 10 문제 유형을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
+LAG_TITLE = "F. 사건 발생 → FDA 접수 기간 (NAY)"
+LAG_CAPTION = ("사건 발생일(date_of_event)부터 FDA 접수일(date_received)까지 걸린 날짜 구간별 보고 수. "
+               "발생일은 보고자가 적은 값이며 제조사가 사건을 안 날과 다를 수 있다")
 EMPTY_CATEGORIES = "event_type을 하나 이상 고르면 차트가 보입니다."
 LOAD_ERROR = "앱 데이터 파일을 읽지 못해 화면을 그리지 않습니다."
 
@@ -75,6 +78,7 @@ def load_data(base: Path) -> dict:
         "recalls": read("recalls_table.csv"),
         "phl": read("phl_cases.csv"),
         "problem_year": read("nay_problem_year.csv"),
+        "event_lag": read("nay_event_lag.csv"),
     }
 
 
@@ -225,6 +229,34 @@ def show_problem_year(data: dict, snapshot: str) -> None:
         st.caption(f"\\* {partial.iloc[0]}년은 부분 연도(~{snapshot})")
 
 
+def show_event_lag(data: dict) -> None:
+    """C12 (D-029): 발생일→접수일 기간 구간별 보고 수. 고정 순서, 발생일 없음은 회색."""
+    st.subheader(LAG_TITLE)
+    st.caption(LAG_CAPTION)
+    df = data["event_lag"].assign(n_reports=lambda d: d["n_reports"].astype(int),
+                                  bucket_order=lambda d: d["bucket_order"].astype(int))
+    order = list(df.sort_values("bucket_order")["bucket"])
+    missing = order[-1]
+    df["kind"] = ["missing" if b == missing else "lag" for b in df["bucket"]]
+    y = alt.Y("bucket:N", sort=order, title=None, axis=alt.Axis(ticks=False, domain=False, labelLimit=220))
+    bars = alt.Chart(df).mark_bar(cornerRadiusTopRight=2, cornerRadiusBottomRight=2).encode(
+        y=y,
+        x=alt.X("n_reports:Q", title=None,
+                axis=alt.Axis(format="~s", gridColor="#eceff3", domain=False, ticks=False)),
+        color=alt.Color("kind:N", scale=alt.Scale(domain=["lag", "missing"], range=["#257de0", "#b8bec6"]),
+                        legend=None),
+        tooltip=[alt.Tooltip("bucket", title="기간"), alt.Tooltip("n_reports", title="보고 수", format=",")],
+    )
+    labels = alt.Chart(df).mark_text(align="left", dx=4, fontSize=11, color="#3d434b").encode(
+        y=y, x="n_reports:Q", text=alt.Text("n_reports:Q", format=",")
+    )
+    chart = (bars + labels).properties(height=300).configure(background="#ffffff").configure_view(
+        stroke=None).configure_axis(labelColor="#3d434b", labelFontSize=11)
+    st.altair_chart(chart, width="stretch")
+    n_missing = int(df.loc[df["bucket"] == missing, "n_reports"].iloc[0])
+    st.caption(f"발생일 없음 {n_missing:,}건. 731일 이상에는 발생일 입력 오류로 보이는 값도 그대로 들어 있다(D-029)")
+
+
 def show_recall_causes(data: dict) -> None:
     st.subheader("C. 리콜 원인 (NAY)")
     st.markdown("원인별 리콜 이벤트 수")
@@ -320,6 +352,8 @@ def main() -> None:
             show_recall_causes(data)
         with card("problem_year"):
             show_problem_year(data, snapshot_date(meta))
+        with card("event_lag"):
+            show_event_lag(data)
         with card("recalls"):
             show_recall_table(data, code)
     else:

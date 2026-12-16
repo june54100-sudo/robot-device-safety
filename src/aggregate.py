@@ -96,6 +96,37 @@ def problem_year(problems_nay: pd.DataFrame, events_nay: pd.DataFrame, top: pd.D
     return out[["rank", "problem", "year", "n_reports", "is_partial_year"]]
 
 
+# ---------- C12 (D-029): 사건 발생일 → FDA 접수일 기간 ----------
+LAG_BUCKETS = ["음수(발생일이 접수일보다 뒤)", "0–30일", "31–90일", "91–180일", "181–365일", "366–730일",
+               "731일 이상", "발생일 없음"]
+LAG_MISSING = LAG_BUCKETS[-1]
+
+
+def lag_bucket(days) -> str:
+    """D-029 구간. days가 None/NaN이면 발생일 없음."""
+    if days is None or pd.isna(days):
+        return LAG_MISSING
+    d = int(days)
+    if d < 0:
+        return LAG_BUCKETS[0]
+    for upper, name in [(30, 1), (90, 2), (180, 3), (365, 4), (730, 5)]:
+        if d <= upper:
+            return LAG_BUCKETS[name]
+    return LAG_BUCKETS[6]
+
+
+def event_lag(events_nay: pd.DataFrame) -> pd.DataFrame:
+    """구간별 보고 수. 8행 고정 순서, 0건 포함. 보고 1건 = 1."""
+    received = pd.to_datetime(events_nay["date_received"], errors="coerce")
+    occurred = pd.to_datetime(events_nay["date_of_event"], errors="coerce")
+    if received.isna().any():
+        raise ValueError("date_received 결측")
+    days = (received - occurred).dt.days
+    counts = days.map(lag_bucket).value_counts().reindex(LAG_BUCKETS, fill_value=0)
+    return pd.DataFrame({"bucket_order": range(1, len(LAG_BUCKETS) + 1), "bucket": LAG_BUCKETS,
+                         "n_reports": counts.astype(int).to_numpy()})
+
+
 # ---------- A5 ----------
 def recall_causes(recall_products_nay: pd.DataFrame) -> pd.DataFrame:
     """원인별 고유 res_event_number 수 (묶기 전 제품 단위 표). null·빈 값 → "(원인 없음)"."""
@@ -176,6 +207,7 @@ def main() -> None:
     top = top_problems(pr_nay)
     top.to_csv(APP / "nay_top_problems.csv", index=False)
     problem_year(pr_nay, ev_nay, top, y_last).to_csv(APP / "nay_problem_year.csv", index=False)
+    event_lag(ev_nay).to_csv(APP / "nay_event_lag.csv", index=False)
     recall_causes(rp[rp["product_code"] == "NAY"]).to_csv(APP / "nay_recall_causes.csv", index=False)
     recalls_table(recalls).to_csv(APP / "recalls_table.csv", index=False)
     phl_cases(events[events["product_code"] == "PHL"], problems[problems["product_code"] == "PHL"]).to_csv(
