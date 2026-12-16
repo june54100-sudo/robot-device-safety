@@ -127,6 +127,49 @@ def event_lag(events_nay: pd.DataFrame) -> pd.DataFrame:
                          "n_reports": counts.astype(int).to_numpy()})
 
 
+# ---------- C13 (D-030): 기기 종류 ----------
+NO_BRAND, MULTI, INSTRUMENT, UNKNOWN_MODEL, UNCLASSIFIED = (
+    "브랜드명 없음", "복수 표기", "EndoWrist·기구·부속", "da Vinci(모델 미표기)", "미분류")
+_MODELS = [("XI", "da Vinci Xi"), ("SP", "da Vinci SP"), ("SI", "da Vinci Si"), ("X", "da Vinci X"),
+           ("S", "da Vinci S"), ("5", "da Vinci 5")]
+# 표시 순서(D-030, 규칙 적용 순서와 별개)
+DEVICE_ORDER = ["da Vinci Xi", "da Vinci Si", "da Vinci SP", "da Vinci X", "da Vinci S", "da Vinci 5",
+                UNKNOWN_MODEL, INSTRUMENT, MULTI, NO_BRAND, UNCLASSIFIED]
+_INSTRUMENT_WORDS = ["ENDOWRIST", "INSTRUMENT", "FORCEPS", "SCISSORS", "GRASPER", "CLIP APPLIER", "STAPLER",
+                     "SEALER", "RETRACTOR", "CANNULA", "TROCAR"]
+
+
+def device_group(brand) -> str:
+    """D-030 규칙: 정규화 후 위에서부터 처음 맞는 규칙 1개."""
+    import re
+    if brand is None or (not isinstance(brand, str) and pd.isna(brand)):
+        return NO_BRAND
+    b = re.sub(r"\s+", " ", str(brand).upper().strip()).replace("DA VINCI", "DAVINCI")
+    if b in ("", "NONE", "N/A", "UNKNOWN"):
+        return NO_BRAND
+    if ";" in b:
+        return MULTI
+    if any(w in b for w in _INSTRUMENT_WORDS) or re.search(r"NEEDLE ?DRIVER", b):
+        return INSTRUMENT
+    if "DAVINCI" in b:
+        for token, name in _MODELS:
+            if re.search(rf"\b{token}\b", b):
+                return name
+        return UNKNOWN_MODEL
+    return UNCLASSIFIED
+
+
+def device_groups(events_nay: pd.DataFrame) -> pd.DataFrame:
+    """기기 종류별 보고 수와 원 브랜드명 종류 수. 11행 표시 순서 고정, 0건 포함."""
+    g = events_nay.assign(device_group=events_nay["brand_name"].map(device_group))
+    agg = g.groupby("device_group").agg(n_reports=("mdr_report_key", "size"),
+                                        n_raw_brands=("brand_name", "nunique"))
+    agg = agg.reindex(DEVICE_ORDER, fill_value=0)
+    return pd.DataFrame({"display_order": range(1, len(DEVICE_ORDER) + 1), "device_group": DEVICE_ORDER,
+                         "n_reports": agg["n_reports"].astype(int).to_numpy(),
+                         "n_raw_brands": agg["n_raw_brands"].astype(int).to_numpy()})
+
+
 # ---------- A5 ----------
 def recall_causes(recall_products_nay: pd.DataFrame) -> pd.DataFrame:
     """원인별 고유 res_event_number 수 (묶기 전 제품 단위 표). null·빈 값 → "(원인 없음)"."""
@@ -208,6 +251,7 @@ def main() -> None:
     top.to_csv(APP / "nay_top_problems.csv", index=False)
     problem_year(pr_nay, ev_nay, top, y_last).to_csv(APP / "nay_problem_year.csv", index=False)
     event_lag(ev_nay).to_csv(APP / "nay_event_lag.csv", index=False)
+    device_groups(ev_nay).to_csv(APP / "nay_device_groups.csv", index=False)
     recall_causes(rp[rp["product_code"] == "NAY"]).to_csv(APP / "nay_recall_causes.csv", index=False)
     recalls_table(recalls).to_csv(APP / "recalls_table.csv", index=False)
     phl_cases(events[events["product_code"] == "PHL"], problems[problems["product_code"] == "PHL"]).to_csv(

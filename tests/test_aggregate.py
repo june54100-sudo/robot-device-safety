@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.aggregate import (CATEGORIES, LAG_BUCKETS, NO_CAUSE, event_lag, phl_cases, problem_year, q1_answer, q2_answer, q3_answer, recall_causes,
+from src.aggregate import (CATEGORIES, DEVICE_ORDER, LAG_BUCKETS, NO_CAUSE, device_group, device_groups, event_lag, phl_cases, problem_year, q1_answer, q2_answer, q3_answer, recall_causes,
                            recalls_table, top_problems, yearly, yearly_totals)
 from src.clean_events import build, event_rows, problem_rows
 
@@ -130,6 +130,39 @@ def test_c12_lag_file_sums_to_reports():
     meta = json.loads((APP / "meta.json").read_text(encoding="utf-8"))
     lag = pd.read_csv(APP / "nay_event_lag.csv")
     assert len(lag) == 8 and int(lag["n_reports"].sum()) == meta["totals"]["NAY"]["after_r1"]
+
+
+@pytest.mark.parametrize("brand,group", [
+    ("ENDOWRIST;DAVINCI SI", "복수 표기"), ("ENDOWRIST SP", "EndoWrist·기구·부속"),
+    ("DA VINCI SI SURGICAL SYSTEM", "da Vinci Si"), ("DAVINCI XI", "da Vinci Xi"), ("davinci  xi ", "da Vinci Xi"),
+    ("DAVINCI 5", "da Vinci 5"), ("DAVINCI ENERGY", "da Vinci(모델 미표기)"), ("DAVINCI", "da Vinci(모델 미표기)"),
+    ("LARGE SUTURECUT NEEDLE DRIVERINSTRUMENT", "EndoWrist·기구·부속"),
+    ("FENESTRATED BIPOLAR FORCEPS INSTRUMENT", "EndoWrist·기구·부속"),
+    ("SUREFORM", "미분류"), ("SINGLE-SITE", "미분류"), ("XIPHOID", "미분류"),
+    ("NONE", "브랜드명 없음"), ("", "브랜드명 없음"), (None, "브랜드명 없음"),
+])
+def test_c13_device_group_rule(brand, group):
+    assert device_group(brand) == group
+
+
+def test_c13_device_groups_order_and_zero_rows():
+    events = pd.DataFrame([{"mdr_report_key": "1", "brand_name": "DAVINCI XI"},
+                           {"mdr_report_key": "2", "brand_name": "davinci xi"},
+                           {"mdr_report_key": "3", "brand_name": None}])
+    out = device_groups(events)
+    assert out["device_group"].tolist() == DEVICE_ORDER and len(out) == 11
+    got = out.set_index("device_group")
+    assert got.loc["da Vinci Xi", "n_reports"] == 2 and got.loc["da Vinci Xi", "n_raw_brands"] == 2
+    assert got.loc["브랜드명 없음", "n_reports"] == 1 and got.loc["미분류", "n_reports"] == 0
+
+
+def test_c13_device_file_sums_to_reports():
+    meta = json.loads((APP / "meta.json").read_text(encoding="utf-8"))
+    dev = pd.read_csv(APP / "nay_device_groups.csv")
+    assert dev["device_group"].tolist() == ["da Vinci Xi", "da Vinci Si", "da Vinci SP", "da Vinci X", "da Vinci S",
+                                            "da Vinci 5", "da Vinci(모델 미표기)", "EndoWrist·기구·부속", "복수 표기",
+                                            "브랜드명 없음", "미분류"]
+    assert int(dev["n_reports"].sum()) == meta["totals"]["NAY"]["after_r1"]
 
 
 def test_t16_two_cause_event_counts_in_each_and_null_category():

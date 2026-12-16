@@ -33,6 +33,8 @@ PROBLEM_YEAR_CAPTION = "B의 Top 10 문제 유형을 접수 연도(date_received
 LAG_TITLE = "F. 사건 발생 → FDA 접수 기간 (NAY)"
 LAG_CAPTION = ("사건 발생일(date_of_event)부터 FDA 접수일(date_received)까지 걸린 날짜 구간별 보고 수. "
                "발생일은 보고자가 적은 값이며 제조사가 사건을 안 날과 다를 수 있다")
+DEVICE_TITLE = "G. 기기 종류별 보고 수 (NAY)"
+DEVICE_CAPTION = "보고서의 브랜드명(brand_name)을 규칙으로 묶은 보고 수. 순서는 규칙에서 정한 고정 순서"
 EMPTY_CATEGORIES = "event_type을 하나 이상 고르면 차트가 보입니다."
 LOAD_ERROR = "앱 데이터 파일을 읽지 못해 화면을 그리지 않습니다."
 
@@ -79,6 +81,7 @@ def load_data(base: Path) -> dict:
         "phl": read("phl_cases.csv"),
         "problem_year": read("nay_problem_year.csv"),
         "event_lag": read("nay_event_lag.csv"),
+        "device_groups": read("nay_device_groups.csv"),
     }
 
 
@@ -257,6 +260,27 @@ def show_event_lag(data: dict) -> None:
     st.caption(f"발생일 없음 {n_missing:,}건. 731일 이상에는 발생일 입력 오류로 보이는 값도 그대로 들어 있다(D-029)")
 
 
+def show_device_groups(data: dict) -> None:
+    """C13 (D-030): 브랜드명 묶기 규칙에 따른 기기 종류별 보고 수. 표시 순서 고정(순위 강조 없음)."""
+    st.subheader(DEVICE_TITLE)
+    st.caption(DEVICE_CAPTION)
+    df = data["device_groups"][["device_group", "n_reports", "n_raw_brands"]].assign(
+        n_reports=lambda d: d["n_reports"].astype(int), n_raw_brands=lambda d: d["n_raw_brands"].astype(int))
+    st.dataframe(
+        df,
+        hide_index=True,
+        width="stretch",
+        height=423,
+        column_config={
+            "device_group": st.column_config.TextColumn("기기 종류", width=170),
+            "n_reports": count_column("보고 수", df["n_reports"]),
+            "n_raw_brands": st.column_config.NumberColumn("원 브랜드명 수", width=95, format="localized"),
+        },
+    )
+    n_unclassified = int(df.loc[df["device_group"] == "미분류", "n_reports"].iloc[0])
+    st.caption(f"미분류 {n_unclassified:,}건 · 묶기 규칙 D-030(브랜드명 글자로만 판단, 결과를 보고 규칙을 고치지 않음)")
+
+
 def show_recall_causes(data: dict) -> None:
     st.subheader("C. 리콜 원인 (NAY)")
     st.markdown("원인별 리콜 이벤트 수")
@@ -352,8 +376,11 @@ def main() -> None:
             show_recall_causes(data)
         with card("problem_year"):
             show_problem_year(data, snapshot_date(meta))
-        with card("event_lag"):
+        lag_col, dev_col = st.columns(2, gap="medium")
+        with lag_col, card("event_lag"):
             show_event_lag(data)
+        with dev_col, card("device_groups"):
+            show_device_groups(data)
         with card("recalls"):
             show_recall_table(data, code)
     else:

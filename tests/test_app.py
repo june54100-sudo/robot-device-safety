@@ -303,6 +303,22 @@ def test_c12_lag_chart_matches_file(nay):
     assert "기한" not in "\n".join(e.value for e in nay.caption)
 
 
+# ---- C13 (D-030): G 기기 종류 ------------------------------------------
+
+G_TITLE = "G. 기기 종류별 보고 수 (NAY)"
+
+
+def test_c13_device_table_matches_file(nay, phl):
+    df = frame_with(nay, ["device_group", "n_reports", "n_raw_brands"])
+    assert table_rows(df) == [[r["device_group"], r["n_reports"], r["n_raw_brands"]]
+                              for r in rows("nay_device_groups.csv")]
+    unclassified = [r for r in rows("nay_device_groups.csv") if r["device_group"] == "미분류"][0]
+    assert f"미분류 {int(unclassified['n_reports']):,}건" in all_text(nay)
+    assert G_TITLE in [e.value for e in nay.subheader]
+    assert G_TITLE not in all_text(phl)
+    assert len(chart_datasets(nay)[0]) == NAY_CHARTS  # 표라서 차트 수 불변
+
+
 # ---- T11: 빈 결과 -------------------------------------------------------
 
 @pytest.fixture
