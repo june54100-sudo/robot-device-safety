@@ -30,6 +30,30 @@ NOTICE_CAUSES = "한 리콜이 여러 원인에 들어갈 수 있어 합이 리�
 NO_RECALLS = "해당 없음(리콜 0건)"
 LOAD_ERROR = "앱 데이터 파일을 읽지 못해 화면을 그리지 않습니다."
 
+# 차트 범주 색: 1–3은 dataviz 기본 범주 팔레트 1·2·7번(명도대·CVD ΔE 26.6·일반 ΔE 35.2 검증 통과),
+# Other/Unknown은 맥락용 회색. 범주 순서 고정(누적 순서 = CATEGORIES).
+CATEGORY_COLORS = ["#257de0", "#f47230", "#6a4ce2", "#b8bec6"]
+SUBTITLE = "FDA openFDA의 이상사례(MAUDE) 보고와 리콜을 제품코드별로 모아 본 화면"
+
+# 다른 데이터 앱(Our World in Data 차트 카드, GOV.UK 경고 박스, Datawrapper 표)을 참고한 최소 스타일.
+# st.html 은 <style>만 있으면 화면 공간을 차지하지 않는다.
+CSS = """
+<style>
+.block-container {max-width: 1180px; padding-top: 2.2rem;}
+h1 {font-weight: 750; letter-spacing: -0.02em;}
+h3 {font-size: 1.12rem !important; font-weight: 700;}
+.rds-notice {border-left: 4px solid #e0a100; background: #fff8e6; border-radius: 6px;
+  padding: 0.85rem 1rem; margin: 0.4rem 0 0.2rem; line-height: 1.6; color: #3b3320;}
+.rds-notice strong {display: block; margin-bottom: 0.25rem; color: #2b2410;}
+.rds-notice .rds-sub {font-size: 0.92rem; color: #5c5238;}
+.rds-meta {color: #5f6670; font-size: 0.88rem; line-height: 1.7; margin-bottom: 0.6rem;}
+.rds-phl {border-left: 4px solid #6a4ce2; background: #f4f1fe; border-radius: 6px;
+  padding: 0.7rem 1rem; margin-bottom: 0.6rem; line-height: 1.6;}
+[class*="st-key-card_"] {background: #ffffff; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); padding: 1.1rem 1.25rem;}
+[class*="st-key-card_"] h3 {padding-top: 0.2rem;}
+</style>
+"""
+
 RECALL_COLUMNS = ["event_date_initiated", "root_cause_display", "reason_summary", "recall_status"]
 
 
@@ -63,74 +87,114 @@ def year_label(year: str, partial: str) -> str:
     return f"{year}*" if partial == "True" else year
 
 
+def snapshot_date(meta: dict) -> str:
+    return max(v["fetched_at"] for v in meta["snapshot"].values() if v.get("fetched_at"))[:10]
+
+
 def show_header(data: dict, code: str) -> None:
     meta = data["meta"]
     snap = meta["snapshot"]
-    fetched = max(v["fetched_at"] for v in snap.values() if v.get("fetched_at"))[:10]
     event_updated = (snap.get(f"event/{code}") or {}).get("last_updated") or "미상"
     recall_updated = (snap.get(f"recall/{code}") or {}).get("last_updated") or "미상"
     total = meta["totals"][code]["after_r1"]
     n_summary = meta["summary_reports"].get(code, 0)
 
-    st.markdown(f"**{NOTICE_SAFETY}**")
-    st.markdown(NOTICE_EVENT_TYPE)
-    st.caption(
-        f"스냅샷 {fetched} 수집 · openFDA 갱신일: 이상사례 {event_updated}, 리콜 {recall_updated}"
+    st.markdown(
+        f'<div class="rds-notice"><strong>⚠ {NOTICE_SAFETY}</strong>'
+        f'<span class="rds-sub">{NOTICE_EVENT_TYPE}</span></div>',
+        unsafe_allow_html=True,
     )
-    st.caption(f"{code} 보고 {total:,}건 (요약 보고 {n_summary:,}건 포함, 요약 보고도 1건으로 셈)")
+    st.markdown(
+        f'<div class="rds-meta">스냅샷 {snapshot_date(meta)} 수집 · openFDA 갱신일: '
+        f"이상사례 {event_updated}, 리콜 {recall_updated}<br>"
+        f"{code} 보고 {total:,}건 (요약 보고 {n_summary:,}건 포함, 요약 보고도 1건으로 셈)</div>",
+        unsafe_allow_html=True,
+    )
 
 
-def show_yearly(data: dict, snapshot_date: str) -> None:
+def show_yearly(data: dict, snapshot: str) -> None:
     st.subheader("A. 연도별 보고 추이 (NAY)")
+    st.caption("접수 연도(date_received)별 보고 수. 막대는 event_type별 누적, 막대 위 숫자는 연도 합계")
     yearly = data["yearly"].assign(n_reports=lambda d: d["n_reports"].astype(int))
     yearly["year_label"] = [year_label(y, p) for y, p in zip(yearly["year"], yearly["is_partial_year"])]
     totals = yearly_totals(data["yearly"])
     totals["year_label"] = [year_label(y, p) for y, p in zip(totals["year"], totals["is_partial_year"])]
     order = list(totals["year_label"])
 
-    x = alt.X("year_label:N", sort=order, title="접수 연도 (date_received)")
+    x = alt.X("year_label:N", sort=order, title=None,
+              axis=alt.Axis(labelAngle=0, ticks=False, domainColor="#c9ced6"))
     bars = (
         alt.Chart(yearly)
-        .mark_bar()
+        .mark_bar(stroke="#ffffff", strokeWidth=1, cornerRadiusTopLeft=2, cornerRadiusTopRight=2)
         .encode(
             x=x,
-            y=alt.Y("sum(n_reports):Q", title="보고 수"),
-            color=alt.Color("event_category:N", sort=CATEGORIES, scale=alt.Scale(domain=CATEGORIES),
-                            title="event_type"),
+            y=alt.Y("sum(n_reports):Q", title=None,
+                    axis=alt.Axis(format="~s", gridColor="#eceff3", domain=False, ticks=False)),
+            color=alt.Color("event_category:N", sort=CATEGORIES,
+                            scale=alt.Scale(domain=CATEGORIES, range=CATEGORY_COLORS),
+                            legend=alt.Legend(title="event_type", orient="top", direction="horizontal")),
             order=alt.Order("cat_order:Q"),
-            tooltip=["year", "event_category", "n_reports"],
+            tooltip=[alt.Tooltip("year", title="연도"), alt.Tooltip("event_category", title="event_type"),
+                     alt.Tooltip("n_reports", title="보고 수", format=",")],
         )
         .transform_calculate(cat_order=f"indexof({CATEGORIES}, datum.event_category)")
     )
-    labels = alt.Chart(totals).mark_text(dy=-6, fontSize=10).encode(
+    labels = alt.Chart(totals).mark_text(dy=-7, fontSize=11, color="#3d434b").encode(
         x=x, y="n_reports:Q", text=alt.Text("n_reports:Q", format=",")
     )
-    st.altair_chart(bars + labels, width="stretch")
+    chart = (bars + labels).properties(height=380).configure(background="#ffffff").configure_view(stroke=None).configure_axis(
+        labelColor="#5f6670", titleColor="#5f6670", labelFontSize=11, titleFontSize=12, titleFontWeight="normal"
+    ).configure_legend(labelColor="#3d434b", titleColor="#5f6670", symbolType="square")
+    st.altair_chart(chart, width="stretch")
     partial = totals.loc[totals["is_partial_year"] == "True", "year"]
     if not partial.empty:
-        st.caption(f"\\* {partial.iloc[0]}년은 부분 연도(~{snapshot_date})")
+        st.caption(f"\\* {partial.iloc[0]}년은 부분 연도(~{snapshot})")
     st.caption(NOTICE_ASR)
+
+
+def count_column(label: str, values: pd.Series) -> st.column_config.ProgressColumn:
+    """표 안 막대(Datawrapper 표 방식). 모든 행을 같은 방식으로 그린다."""
+    return st.column_config.ProgressColumn(
+        label, format="localized", min_value=0, max_value=int(values.max()), color="#257de0", width=175
+    )
 
 
 def show_top_problems(data: dict) -> None:
     st.subheader("B. 문제 유형 Top 10 (NAY)")
+    top = data["top"][["rank", "problem", "n_reports"]].assign(n_reports=lambda d: d["n_reports"].astype(int))
     st.dataframe(
-        data["top"][["rank", "problem", "n_reports"]],
+        top,
         hide_index=True,
-        column_config={"rank": "순위", "problem": "문제 유형", "n_reports": "보고 수"},
+        width="stretch",
+        column_config={
+            "rank": st.column_config.TextColumn("순위", width=48),
+            "problem": st.column_config.TextColumn("문제 유형", width=225),
+            "n_reports": count_column("보고 수", top["n_reports"]),
+        },
     )
 
 
-def show_recalls(data: dict, code: str) -> None:
+def show_recall_causes(data: dict) -> None:
+    st.subheader("C. 리콜 원인 (NAY)")
+    st.markdown("원인별 리콜 이벤트 수")
+    causes = data["causes"][["root_cause_description", "n_recall_events"]].assign(
+        n_recall_events=lambda d: d["n_recall_events"].astype(int)
+    )
+    st.dataframe(
+        causes,
+        hide_index=True,
+        width="stretch",
+        height=388,
+        column_config={
+            "root_cause_description": st.column_config.TextColumn("원인", width=260),
+            "n_recall_events": count_column("리콜 이벤트 수", causes["n_recall_events"]),
+        },
+    )
+    st.caption(NOTICE_CAUSES)
+
+
+def show_recall_table(data: dict, code: str) -> None:
     st.subheader(f"C. 리콜 ({code})")
-    if code == "NAY":
-        st.markdown("원인별 리콜 이벤트 수")
-        st.dataframe(
-            data["causes"][["root_cause_description", "n_recall_events"]],
-            hide_index=True,
-            column_config={"root_cause_description": "원인", "n_recall_events": "리콜 이벤트 수"},
-        )
-        st.caption(NOTICE_CAUSES)
     rows = data["recalls"][data["recalls"]["product_code"] == code]
     if rows.empty:
         st.markdown(NO_RECALLS)
@@ -139,43 +203,52 @@ def show_recalls(data: dict, code: str) -> None:
     st.dataframe(
         rows[RECALL_COLUMNS].reset_index(drop=True),
         hide_index=True,
+        width="stretch",
         column_config={
-            "event_date_initiated": "개시일",
-            "root_cause_display": "원인",
-            "reason_summary": "사유 요약",
-            "recall_status": "상태",
+            "event_date_initiated": st.column_config.TextColumn("개시일", width=100),
+            "root_cause_display": st.column_config.TextColumn("원인", width="medium"),
+            "reason_summary": st.column_config.TextColumn("사유 요약", width="large"),
+            "recall_status": st.column_config.TextColumn("상태", width=110),
         },
     )
 
 
 def show_phl_cases(data: dict) -> None:
     st.subheader("D. PHL 사례 목록")
-    st.markdown(f"**{NOTICE_PHL}**")
+    st.markdown(f'<div class="rds-phl"><strong>{NOTICE_PHL}</strong></div>', unsafe_allow_html=True)
     st.dataframe(
         data["phl"],
         hide_index=True,
+        width="stretch",
         column_config={
-            "date_received": "접수일",
-            "brand_name": "브랜드",
-            "manufacturer_norm": "제조사",
-            "event_type": "event_type",
-            "problems": "문제",
-            "summary_report_flag": "요약 보고",
+            "date_received": st.column_config.TextColumn("접수일", width=100),
+            "brand_name": st.column_config.TextColumn("브랜드", width="medium"),
+            "manufacturer_norm": st.column_config.TextColumn("제조사", width="medium"),
+            "event_type": st.column_config.TextColumn("event_type", width=110),
+            "problems": st.column_config.TextColumn("문제", width="large"),
+            "summary_report_flag": st.column_config.TextColumn("요약 보고", width=90),
         },
     )
 
 
+def card(name: str):
+    """흰 카드(OWID 차트 카드처럼 한 덩어리 = 한 질문). 키로 CSS를 붙인다."""
+    return st.container(border=True, key=f"card_{name}")
+
+
 def main() -> None:
-    st.set_page_config(page_title="로봇 의료기기 보고·리콜 현황", layout="wide")
+    st.set_page_config(page_title="로봇 의료기기 보고·리콜 현황", page_icon="🦾", layout="wide")
+    st.html(CSS)
     try:
         data = load_data(app_dir())
     except Exception:  # 파일 없음·깨짐: 오류 한 줄만, 숫자는 그리지 않는다 (PRD §5 상태 전이)
         st.error(LOAD_ERROR)
         return
 
-    st.title("로봇 의료기기 보고·리콜 현황")
     meta = data["meta"]
     devices = meta.get("devices", {})
+    st.title("로봇 의료기기 보고·리콜 현황")
+    st.caption(SUBTITLE)
     code = st.radio(
         "제품코드",
         CODES,
@@ -185,16 +258,24 @@ def main() -> None:
         format_func=lambda c: f"{c} — {devices[c]['device_name']}" if c in devices else c,
     )
     show_header(data, code)
-    snapshot_date = max(v["fetched_at"] for v in meta["snapshot"].values() if v.get("fetched_at"))[:10]
 
     if code == "NAY":
-        show_yearly(data, snapshot_date)
-        show_top_problems(data)
-        show_recalls(data, code)
+        with card("yearly"):
+            show_yearly(data, snapshot_date(meta))
+        left, right = st.columns(2, gap="medium")
+        with left, card("top"):
+            show_top_problems(data)
+        with right, card("causes"):
+            show_recall_causes(data)
+        with card("recalls"):
+            show_recall_table(data, code)
     else:
-        show_recalls(data, code)
-        show_phl_cases(data)
+        with card("recalls"):
+            show_recall_table(data, code)
+        with card("phl"):
+            show_phl_cases(data)
 
+    st.divider()
     st.caption(meta["attribution"])
 
 

@@ -3,3 +3,17 @@
 # ASGI(st.App)로 띄우면 STREAMLIT_* 환경 변수가 적용되지 않으므로 이 파일로 끈다.
 [browser]
 gatherUsageStats = false
+
+# 화면 테마 (D-026). 한국어 서비스에서 흔히 쓰는 Pretendard, 차분한 회색 바탕 + 흰 카드.
+[theme]
+base = "light"
+primaryColor = "#257de0"
+backgroundColor = "#f6f7f9"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1f2329"
+borderColor = "#e3e6ea"
+baseRadius = "medium"
+font = "'Pretendard Variable':https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css, sans-serif"
+
+[client]
+toolbarMode = "minimal"
