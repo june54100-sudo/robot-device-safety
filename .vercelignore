@@ -1,0 +1,10 @@
+.venv/
+.omc/
+.env
+data/raw/
+data/processed/
+data/interim/
+docs/
+tests/
+scripts/
+**/__pycache__/
