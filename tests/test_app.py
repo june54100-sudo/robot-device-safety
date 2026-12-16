@@ -85,8 +85,8 @@ def chart_datasets(at):
     return charts, out
 
 
-# NAY 화면 전체 차트 수(카드마다 갱신, D-028): A + E(C11) + F(C12)
-NAY_CHARTS = 3
+# NAY 화면 전체 차트 수(카드마다 갱신, D-028): A + E(C11) + F(C12) + H(C14). G(C13)는 표
+NAY_CHARTS = 4
 
 
 def chart_data(chart):
@@ -317,6 +317,27 @@ def test_c13_device_table_matches_file(nay, phl):
     assert G_TITLE in [e.value for e in nay.subheader]
     assert G_TITLE not in all_text(phl)
     assert len(chart_datasets(nay)[0]) == NAY_CHARTS  # 표라서 차트 수 불변
+
+
+# ---- C14: H 리콜 타임라인 ----------------------------------------------
+
+H_TITLE = "H. 리콜 개시 연도별 이벤트 수 (NAY)"
+
+
+def test_c14_timeline_matches_file(nay, phl):
+    charts, _ = chart_datasets(nay)
+    tl = [d for c in charts for d in chart_data(c) if "recall_status" in d.columns]
+    assert len(tl) == 1
+    got = {(str(r.year), r.recall_status): int(r.n_recall_events) for r in tl[0].itertuples()}
+    expected = {(r["year"], r["recall_status"]): int(r["n_recall_events"]) for r in rows("nay_recall_timeline.csv")}
+    assert got == expected
+    y_last = [r["year"] for r in rows("nay_recall_timeline.csv") if r["is_partial_year"] == "True"][0]
+    assert f"\\* {y_last}년은 부분 연도" in all_text(nay)
+    assert "개시일 없음 0건" in all_text(nay)
+    assert H_TITLE in [e.value for e in nay.subheader]
+    assert H_TITLE not in all_text(phl)
+    _, phl_data = chart_datasets(phl)
+    assert phl_data == []
 
 
 # ---- T11: 빈 결과 -------------------------------------------------------

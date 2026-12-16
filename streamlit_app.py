@@ -35,6 +35,11 @@ LAG_CAPTION = ("사건 발생일(date_of_event)부터 FDA 접수일(date_receive
                "발생일은 보고자가 적은 값이며 제조사가 사건을 안 날과 다를 수 있다")
 DEVICE_TITLE = "G. 기기 종류별 보고 수 (NAY)"
 DEVICE_CAPTION = "보고서의 브랜드명(brand_name)을 규칙으로 묶은 보고 수. 순서는 규칙에서 정한 고정 순서"
+TIMELINE_TITLE = "H. 리콜 개시 연도별 이벤트 수 (NAY)"
+TIMELINE_CAPTION = "리콜 개시일(event_date_initiated) 연도별 고유 리콜 이벤트 수. 막대는 현재 상태별 누적, 막대 위 숫자는 연도 합계"
+RECALL_STATUSES = ["Open, Classified", "Terminated", "Completed"]
+# dataviz 검증기(light, all pairs) 실패 0. #f2a600은 흰 바탕 대비 3:1 미만 경고 → 범례·툴팁·연도 합계로 보완
+STATUS_COLORS = ["#257de0", "#008a17", "#f2a600"]
 EMPTY_CATEGORIES = "event_type을 하나 이상 고르면 차트가 보입니다."
 LOAD_ERROR = "앱 데이터 파일을 읽지 못해 화면을 그리지 않습니다."
 
@@ -82,6 +87,7 @@ def load_data(base: Path) -> dict:
         "problem_year": read("nay_problem_year.csv"),
         "event_lag": read("nay_event_lag.csv"),
         "device_groups": read("nay_device_groups.csv"),
+        "recall_timeline": read("nay_recall_timeline.csv"),
     }
 
 
@@ -281,6 +287,50 @@ def show_device_groups(data: dict) -> None:
     st.caption(f"미분류 {n_unclassified:,}건 · 묶기 규칙 D-030(브랜드명 글자로만 판단, 결과를 보고 규칙을 고치지 않음)")
 
 
+def show_recall_timeline(data: dict) -> None:
+    """C14 (D-027): 리콜 개시 연도 × 상태별 고유 리콜 이벤트 수(R5). NAY 전용."""
+    st.subheader(TIMELINE_TITLE)
+    st.caption(TIMELINE_CAPTION)
+    df = data["recall_timeline"].assign(n_recall_events=lambda d: d["n_recall_events"].astype(int))
+    df["year_label"] = [year_label(y, p) for y, p in zip(df["year"], df["is_partial_year"])]
+    totals = df.groupby(["year", "year_label"], as_index=False)["n_recall_events"].sum()
+    order = list(dict.fromkeys(df.sort_values("year")["year_label"]))
+    x = alt.X("year_label:N", sort=order, title=None,
+              axis=alt.Axis(labelAngle=0, ticks=False, domainColor="#c9ced6"))
+    bars = (
+        alt.Chart(df)
+        .mark_bar(stroke="#ffffff", strokeWidth=1)
+        .encode(
+            x=x,
+            y=alt.Y("sum(n_recall_events):Q", title=None,
+                    axis=alt.Axis(tickMinStep=1, gridColor="#eceff3", domain=False, ticks=False)),
+            color=alt.Color("recall_status:N", sort=RECALL_STATUSES,
+                            scale=alt.Scale(domain=RECALL_STATUSES, range=STATUS_COLORS),
+                            legend=alt.Legend(title="상태", orient="top", direction="horizontal")),
+            order=alt.Order("status_order:Q"),
+            tooltip=[alt.Tooltip("year", title="개시 연도"), alt.Tooltip("recall_status", title="상태"),
+                     alt.Tooltip("n_recall_events", title="리콜 이벤트 수")],
+        )
+        .transform_calculate(status_order=f"indexof({RECALL_STATUSES}, datum.recall_status)")
+    )
+    labels = alt.Chart(totals).mark_text(dy=-7, fontSize=11, color="#3d434b").encode(
+        x=x, y="n_recall_events:Q", text="n_recall_events:Q"
+    )
+    chart = (bars + labels).properties(height=260).configure(background="#ffffff").configure_view(
+        stroke=None).configure_axis(labelColor="#5f6670", labelFontSize=11).configure_legend(
+        labelColor="#3d434b", titleColor="#5f6670", symbolType="square", titleFontWeight="normal")
+    st.altair_chart(chart, width="stretch")
+    notes = []
+    partial = df.loc[df["is_partial_year"] == "True", "year"]
+    if not partial.empty:
+        updated = (data["meta"]["snapshot"].get("recall/NAY") or {}).get("last_updated") or "미상"
+        notes.append(f"\\* {partial.iloc[0]}년은 부분 연도(리콜 갱신일 {updated})")
+    nay = data["recalls"][data["recalls"]["product_code"] == "NAY"]
+    n_no_date = int((nay["event_date_initiated"] == "").sum())
+    notes.append(f"개시일 없음 {n_no_date:,}건")
+    st.caption(" · ".join(notes))
+
+
 def show_recall_causes(data: dict) -> None:
     st.subheader("C. 리콜 원인 (NAY)")
     st.markdown("원인별 리콜 이벤트 수")
@@ -381,6 +431,8 @@ def main() -> None:
             show_event_lag(data)
         with dev_col, card("device_groups"):
             show_device_groups(data)
+        with card("recall_timeline"):
+            show_recall_timeline(data)
         with card("recalls"):
             show_recall_table(data, code)
     else:

@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.aggregate import (CATEGORIES, DEVICE_ORDER, LAG_BUCKETS, NO_CAUSE, device_group, device_groups, event_lag, phl_cases, problem_year, q1_answer, q2_answer, q3_answer, recall_causes,
+from src.aggregate import (CATEGORIES, DEVICE_ORDER, RECALL_STATUSES, recall_timeline, LAG_BUCKETS, NO_CAUSE, device_group, device_groups, event_lag, phl_cases, problem_year, q1_answer, q2_answer, q3_answer, recall_causes,
                            recalls_table, top_problems, yearly, yearly_totals)
 from src.clean_events import build, event_rows, problem_rows
 
@@ -163,6 +163,35 @@ def test_c13_device_file_sums_to_reports():
                                             "da Vinci 5", "da Vinci(모델 미표기)", "EndoWrist·기구·부속", "복수 표기",
                                             "브랜드명 없음", "미분류"]
     assert int(dev["n_reports"].sum()) == meta["totals"]["NAY"]["after_r1"]
+
+
+def _recall(num, day, status="Terminated"):
+    return {"res_event_number": num, "product_code": "NAY", "event_date_initiated": day, "recall_status": status}
+
+
+def test_c14_timeline_unique_events_zero_fill_and_partial_year():
+    rec = pd.DataFrame([_recall("1", date(2020, 5, 1)), _recall("1", date(2020, 5, 1)),
+                        _recall("2", date(2022, 1, 3), "Open, Classified"), _recall("3", None)])
+    out = recall_timeline(rec, 2023)
+    assert out["year"].unique().tolist() == [2020, 2021, 2022, 2023]
+    assert out["recall_status"].unique().tolist() == RECALL_STATUSES
+    got = {(r.year, r.recall_status): r.n_recall_events for r in out.itertuples()}
+    assert got[(2020, "Terminated")] == 1  # 같은 번호 2행 → 1
+    assert got[(2022, "Open, Classified")] == 1 and got[(2021, "Terminated")] == 0
+    assert int(out["n_recall_events"].sum()) == 2  # 개시일 없음은 행에 넣지 않음
+    assert out.loc[out["is_partial_year"], "year"].unique().tolist() == [2023]  # 그해 0건이어도 * 행
+
+
+def test_c14_unknown_status_raises():
+    with pytest.raises(ValueError):
+        recall_timeline(pd.DataFrame([_recall("1", date(2020, 1, 1), "Ongoing")]), 2020)
+
+
+def test_c14_timeline_file_sums_to_unique_recalls():
+    t = pd.read_csv(APP / "nay_recall_timeline.csv")
+    r = pd.read_csv(APP / "recalls_table.csv", dtype=str, keep_default_na=False)
+    nay = r[(r["product_code"] == "NAY") & (r["event_date_initiated"] != "")]
+    assert int(t["n_recall_events"].sum()) == nay["res_event_number"].nunique()
 
 
 def test_t16_two_cause_event_counts_in_each_and_null_category():

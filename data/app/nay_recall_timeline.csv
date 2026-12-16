@@ -1,0 +1,67 @@
+year,recall_status,n_recall_events,is_partial_year
+2005,"Open, Classified",0,False
+2005,Terminated,1,False
+2005,Completed,0,False
+2006,"Open, Classified",0,False
+2006,Terminated,1,False
+2006,Completed,0,False
+2007,"Open, Classified",0,False
+2007,Terminated,8,False
+2007,Completed,0,False
+2008,"Open, Classified",0,False
+2008,Terminated,3,False
+2008,Completed,0,False
+2009,"Open, Classified",0,False
+2009,Terminated,1,False
+2009,Completed,0,False
+2010,"Open, Classified",0,False
+2010,Terminated,0,False
+2010,Completed,0,False
+2011,"Open, Classified",0,False
+2011,Terminated,5,False
+2011,Completed,0,False
+2012,"Open, Classified",0,False
+2012,Terminated,5,False
+2012,Completed,0,False
+2013,"Open, Classified",0,False
+2013,Terminated,10,False
+2013,Completed,0,False
+2014,"Open, Classified",0,False
+2014,Terminated,11,False
+2014,Completed,0,False
+2015,"Open, Classified",0,False
+2015,Terminated,11,False
+2015,Completed,0,False
+2016,"Open, Classified",0,False
+2016,Terminated,7,False
+2016,Completed,0,False
+2017,"Open, Classified",0,False
+2017,Terminated,4,False
+2017,Completed,0,False
+2018,"Open, Classified",3,False
+2018,Terminated,6,False
+2018,Completed,0,False
+2019,"Open, Classified",2,False
+2019,Terminated,4,False
+2019,Completed,0,False
+2020,"Open, Classified",0,False
+2020,Terminated,0,False
+2020,Completed,0,False
+2021,"Open, Classified",2,False
+2021,Terminated,1,False
+2021,Completed,0,False
+2022,"Open, Classified",4,False
+2022,Terminated,0,False
+2022,Completed,2,False
+2023,"Open, Classified",4,False
+2023,Terminated,1,False
+2023,Completed,0,False
+2024,"Open, Classified",5,False
+2024,Terminated,0,False
+2024,Completed,0,False
+2025,"Open, Classified",8,False
+2025,Terminated,0,False
+2025,Completed,0,False
+2026,"Open, Classified",4,True
+2026,Terminated,0,True
+2026,Completed,0,True

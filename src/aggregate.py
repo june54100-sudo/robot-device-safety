@@ -170,6 +170,30 @@ def device_groups(events_nay: pd.DataFrame) -> pd.DataFrame:
                          "n_raw_brands": agg["n_raw_brands"].astype(int).to_numpy()})
 
 
+# ---------- C14 (D-027): 리콜 개시 연도 × 상태 ----------
+RECALL_STATUSES = ["Open, Classified", "Terminated", "Completed"]
+
+
+def recall_timeline(recalls_nay: pd.DataFrame, y_last_recall: int) -> pd.DataFrame:
+    """개시 연도 × 상태별 고유 res_event_number 수(R5). 연도 min..y_last_recall 0 채움, 상태 3값 고정.
+
+    개시일 결측은 행에 넣지 않는다(화면 캡션에서 리콜 표로 센다). 모르는 상태 값이면 예외.
+    """
+    unknown = set(recalls_nay["recall_status"].dropna()) - set(RECALL_STATUSES)
+    if unknown or recalls_nay["recall_status"].isna().any():
+        raise ValueError(f"정의되지 않은 리콜 상태: {sorted(map(str, unknown)) or ['(결측)']}")
+    year = pd.to_datetime(recalls_nay["event_date_initiated"], errors="coerce").dt.year
+    df = recalls_nay.assign(year=year)[year.notna()]
+    counts = df.groupby([df["year"].astype(int), "recall_status"])["res_event_number"].nunique()
+    y_min = int(df["year"].min()) if len(df) else y_last_recall
+    grid = pd.MultiIndex.from_product([range(y_min, y_last_recall + 1), RECALL_STATUSES],
+                                      names=["year", "recall_status"])
+    out = counts.reindex(grid, fill_value=0).rename("n_recall_events").reset_index()
+    out["n_recall_events"] = out["n_recall_events"].astype(int)
+    out["is_partial_year"] = out["year"] == y_last_recall
+    return out
+
+
 # ---------- A5 ----------
 def recall_causes(recall_products_nay: pd.DataFrame) -> pd.DataFrame:
     """원인별 고유 res_event_number 수 (묶기 전 제품 단위 표). null·빈 값 → "(원인 없음)"."""
@@ -252,6 +276,9 @@ def main() -> None:
     problem_year(pr_nay, ev_nay, top, y_last).to_csv(APP / "nay_problem_year.csv", index=False)
     event_lag(ev_nay).to_csv(APP / "nay_event_lag.csv", index=False)
     device_groups(ev_nay).to_csv(APP / "nay_device_groups.csv", index=False)
+    y_last_recall = int(manifest["recall/NAY"]["last_updated"][:4])
+    recall_timeline(recalls[recalls["product_code"] == "NAY"], y_last_recall).to_csv(
+        APP / "nay_recall_timeline.csv", index=False)
     recall_causes(rp[rp["product_code"] == "NAY"]).to_csv(APP / "nay_recall_causes.csv", index=False)
     recalls_table(recalls).to_csv(APP / "recalls_table.csv", index=False)
     phl_cases(events[events["product_code"] == "PHL"], problems[problems["product_code"] == "PHL"]).to_csv(
