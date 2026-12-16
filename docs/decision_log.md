@@ -13,5 +13,6 @@
 | D-009 | 2026-12-16 | 전제: 본 데이터 = openFDA device event·recall·classification(CC0). 다른 후보는 `data_candidates.md`에 참고로만 두고 범위에 넣지 않음 | PRD §9, data_candidates.md(조사일 2026-12-16). GMDN 용어는 CC0 아님 |
 | D-010 | 2026-12-16 | 운영 문서는 plan.md 하나로 유지. 지침서 §2의 sessions.md·action-plan.md는 만들지 않고, traceability.md는 필요할 때만 추가 | 사용자 선택. plan.md 교훈 6(기록 부담) |
 | D-011 | 2026-12-16 | `docs/prd-guideline.md` 도입. 이번에는 P-0과 기존 PRD↔14절 대조 보고만 하고 PRD 본문은 고치지 않음. P-1 이후 진행 여부는 대조 결과를 보고 따로 정함 | 사용자 선택. PRD는 Day 1 고정, 남은 일정 3일 |
+| D-012 | 2026-12-16 | PRD F1.0→F1.1 개정(Day 1 안): ① 주장을 "보고·리콜 현황"·"안전성 판단 불가"로 제한 ② Q1–Q3 답 정의(완전 연도만, 보고 단위, `res_event_number` 고유 수)와 비교 경로·측정·일치 기준 사전 등록 ③ Day 1 탐색에서 Q1–Q3 집계를 이미 봤음을 공개하고 판정 주장을 "n=1 시연 기록"으로 제한 ④ R2 부분 연도, R4 보고 단위 필드, R5 리콜 표 단위 보강, R7 요약 보고 추가 ⑤ API 키 필수 ⑥ 성공 기준 총계를 고정 manifest `total`과 비교 ⑦ 리스크·미결 절 추가. D-011의 "PRD 본문 미수정"을 대체 | 사용자 요청, `reviews/prd-evaluation-2026-12-16.md`(N1–N3, E1·E4·E5), recall 엔드포인트에 등급 필드 없음·event에 `summary_report_flag`·`noe_summarized` 있음(필드명만 확인) |
 
 데이터 기준: openFDA device/event last_updated 2026-12-09, recall 2026-12-12 (조회일 2026-12-16)
