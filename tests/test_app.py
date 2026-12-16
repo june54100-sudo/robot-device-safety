@@ -145,7 +145,8 @@ def test_t10_s02_categories_and_partial_year(nay):
     y_last = str(meta()["y_last"])
     partial_labels = set(bars.loc[bars["year"].astype(str) == y_last, "year_label"])
     assert partial_labels == {f"{y_last}*"}
-    assert f"{y_last}년은 부분 연도" in all_text(nay)
+    # "* " 그대로면 마크다운 목록이 되어 * 표시가 사라진다 (C8 배포 화면에서 발견)
+    assert f"\\* {y_last}년은 부분 연도" in all_text(nay)
     assert FIXED_ASR in all_text(nay)
 
 
@@ -233,3 +234,14 @@ def test_missing_files_show_one_error(tmp_path):
     assert len(at.dataframe) == 0
     assert chart_datasets(at) == ([], [])
     assert len(at.markdown) == 0 and len(at.caption) == 0
+
+
+def test_usage_stats_off_for_readonly_home():
+    """배포(Vercel)는 홈 폴더가 읽기 전용이다. 사용 통계가 켜지면 new_session이 빠져
+    코드 전환 때 이전 요소가 남는다(C8, D-022). ASGI는 환경 변수를 안 읽으므로 설정 파일로 끈다."""
+    import subprocess
+    import sys
+
+    code = "import app; from streamlit import config; print(config.get_option('browser.gatherUsageStats'))"
+    out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True)
+    assert out.stdout.strip().splitlines()[-1] == "False"

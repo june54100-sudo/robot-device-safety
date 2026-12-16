@@ -1,0 +1,5 @@
+# Vercel은 홈 폴더가 읽기 전용이라, 사용 통계가 켜져 있으면 ~/.streamlit/machine_id_v4 쓰기가 실패한다.
+# 그러면 new_session 메시지가 빠져 코드를 전환해도 이전 화면 요소가 남는다 (C8에서 발견, D-022).
+# ASGI(st.App)로 띄우면 STREAMLIT_* 환경 변수가 적용되지 않으므로 이 파일로 끈다.
+[browser]
+gatherUsageStats = false

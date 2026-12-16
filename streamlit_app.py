@@ -108,7 +108,7 @@ def show_yearly(data: dict, snapshot_date: str) -> None:
     st.altair_chart(bars + labels, width="stretch")
     partial = totals.loc[totals["is_partial_year"] == "True", "year"]
     if not partial.empty:
-        st.caption(f"* {partial.iloc[0]}년은 부분 연도(~{snapshot_date})")
+        st.caption(f"\\* {partial.iloc[0]}년은 부분 연도(~{snapshot_date})")
     st.caption(NOTICE_ASR)
 
 
