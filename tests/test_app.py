@@ -199,6 +199,42 @@ def test_t10_switch_hides_nay_only_parts(phl, nay):
     assert list(rows("phl_cases.csv")[0].keys()) not in [list(f.columns) for f in frames(nay)]
 
 
+# ---- C10 (D-027): A 차트 event_type 선택 ---------------------------------
+
+def test_c10_default_selects_all_categories(nay):
+    assert set(nay.button_group(key="event_types").value) == {"Malfunction", "Injury", "Death", "Other/Unknown"}
+
+
+@pytest.mark.parametrize("picked", [["Injury", "Death"], ["Death"], ["Malfunction", "Other/Unknown"]])
+def test_c10_subset_shows_only_picked_sums(picked):
+    at = run()
+    at.button_group(key="event_types").set_value(picked).run()
+    assert not at.exception
+    expected = defaultdict(int)
+    for r in rows("nay_yearly.csv"):
+        if r["event_category"] in picked:
+            expected[r["year"]] += int(r["n_reports"])
+    charts, data = chart_datasets(at)
+    assert len(charts) == 1
+    bars = [d for d in data if "event_category" in d.columns][0]
+    assert set(bars["event_category"]) == set(picked)
+    totals = [d for d in data if "event_category" not in d.columns][0]
+    assert {str(y): int(n) for y, n in zip(totals["year"], totals["n_reports"])} == dict(expected)
+    assert "선택한 event_type" in all_text(at)
+    assert FIXED_ASR in all_text(at)
+    for phrase in FIXED:  # 고정 문구는 선택과 무관
+        assert phrase in all_text(at)
+
+
+def test_c10_empty_selection_draws_no_chart():
+    at = run()
+    at.button_group(key="event_types").set_value([]).run()
+    assert not at.exception
+    assert chart_datasets(at)[0] == []
+    assert any("하나 이상" in i.value for i in at.info)
+    assert FIXED_ASR in all_text(at)
+
+
 # ---- T11: 빈 결과 -------------------------------------------------------
 
 @pytest.fixture

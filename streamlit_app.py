@@ -28,6 +28,7 @@ NOTICE_PHL = (
 )
 NOTICE_CAUSES = "한 리콜이 여러 원인에 들어갈 수 있어 합이 리콜 수보다 클 수 있다"
 NO_RECALLS = "해당 없음(리콜 0건)"
+EMPTY_CATEGORIES = "event_type을 하나 이상 고르면 차트가 보입니다."
 LOAD_ERROR = "앱 데이터 파일을 읽지 못해 화면을 그리지 않습니다."
 
 # 차트 범주 색: 1–3은 dataviz 기본 범주 팔레트 1·2·7번(명도대·CVD ΔE 26.6·일반 ΔE 35.2 검증 통과),
@@ -114,10 +115,23 @@ def show_header(data: dict, code: str) -> None:
 
 def show_yearly(data: dict, snapshot: str) -> None:
     st.subheader("A. 연도별 보고 추이 (NAY)")
-    st.caption("접수 연도(date_received)별 보고 수. 막대는 event_type별 누적, 막대 위 숫자는 연도 합계")
-    yearly = data["yearly"].assign(n_reports=lambda d: d["n_reports"].astype(int))
+    # C10 (D-027): 범주를 골라 보면 Malfunction에 묻힌 Injury·Death 규모가 보인다. 기본은 4범주 전부(값 불변).
+    picked = st.pills("보여 줄 event_type", CATEGORIES, selection_mode="multi", default=CATEGORIES,
+                      key="event_types")
+    cats = [c for c in CATEGORIES if c in (picked or [])]
+    if not cats:
+        st.info(EMPTY_CATEGORIES)
+        st.caption(NOTICE_ASR)  # 고정 문구는 선택과 무관하게 남긴다
+        return
+    if len(cats) == len(CATEGORIES):
+        st.caption("접수 연도(date_received)별 보고 수. 막대는 event_type별 누적, 막대 위 숫자는 연도 합계")
+    else:
+        st.caption(f"접수 연도(date_received)별 보고 수. 선택한 event_type({', '.join(cats)})만 보이며, "
+                   "막대 위 숫자는 선택한 범주의 연도 합계")
+    selected = data["yearly"][data["yearly"]["event_category"].isin(cats)]
+    yearly = selected.assign(n_reports=lambda d: d["n_reports"].astype(int))
     yearly["year_label"] = [year_label(y, p) for y, p in zip(yearly["year"], yearly["is_partial_year"])]
-    totals = yearly_totals(data["yearly"])
+    totals = yearly_totals(selected)
     totals["year_label"] = [year_label(y, p) for y, p in zip(totals["year"], totals["is_partial_year"])]
     order = list(totals["year_label"])
 
@@ -132,7 +146,7 @@ def show_yearly(data: dict, snapshot: str) -> None:
                     axis=alt.Axis(format="~s", gridColor="#eceff3", domain=False, ticks=False)),
             color=alt.Color("event_category:N", sort=CATEGORIES,
                             scale=alt.Scale(domain=CATEGORIES, range=CATEGORY_COLORS),
-                            legend=alt.Legend(title="event_type", orient="top", direction="horizontal")),
+                            legend=alt.Legend(title="event_type", orient="top", direction="horizontal", values=cats)),
             order=alt.Order("cat_order:Q"),
             tooltip=[alt.Tooltip("year", title="연도"), alt.Tooltip("event_category", title="event_type"),
                      alt.Tooltip("n_reports", title="보고 수", format=",")],
