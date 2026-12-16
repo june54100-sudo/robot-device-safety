@@ -23,7 +23,7 @@
 | C0 | 12-16 | 데이터 확인, PRD, R1–R6, D-001~005 | 커밋 f76fac8 | 완료 |
 | P-0 | 12-16 | PRD 지침서 도입, 전제 확정(D-006~011), 기존 PRD↔지침서 14절 대조 | 대조 결과 보고. P-1 이후 진행 여부는 미정 | 완료 |
 | C1 | 12-17 오전 | API 키를 `.env`에 넣고 NAY event·recall·classification을 수집한다(`fetch_openfda.py NAY`). | manifest의 `records` = `total`, `done: true`. **끝나면 사용량 재추정**(C절) | 완료 (12-16, NAY event 149,905 · recall 248 · classification 1, 모두 records = total·done) |
-| C2 | 12-17 오전 | `src/` 정제: R1 중복 제거, R2 연도, R3 제조사명, R4 device 필터 → `data/processed/events.parquet` | 합성 데이터 테스트로 R1–R4를 각각 단언, pytest 통과 | |
+| C2 | 12-17 오전 | `src/` 정제: R1 중복 제거, R2 연도, R3 제조사명, R4 device 필터 → `data/processed/events.parquet` | 합성 데이터 테스트로 R1–R4를 각각 단언, pytest 통과 | 완료 (12-16, NAY 149,905 · PHL 57행, R1 제거 0, D-019 대소문자 일치, 21 passed) |
 | C3 | 12-17 오후 | 리콜 R5 + classification → `recalls.parquet`, `devices.parquet` | 리콜 수 = `res_event_number` 고유 수, 테스트 통과 | |
 | C4 | 12-17 오후 | 집계(연도×event_type, 문제 유형 Top 10, 리콜 원인) → 앱용 작은 파일 + **원문 대조 테스트** | 총계 = API count(±0, R1 적용 전), 무작위 10건 일치 | |
 | C5 | 12-17 저녁 | 빈 Streamlit 앱(제목 + 스냅샷 날짜)을 Vercel에 배포 | 공개 URL이 열림 | |

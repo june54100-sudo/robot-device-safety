@@ -120,7 +120,7 @@ PK = (`mdr_report_key`, `product_code`) [제안값 S10]. 한 보고에 NAY와 PH
 | 필드 | 자료형 | 원천 | 규칙 |
 |---|---|---|---|
 | `mdr_report_key` | str | `mdr_report_key` | R1 중복 제거 키 |
-| `product_code` | str | `device[].device_report_product_code` | R4: 이 값이 일치하는 device가 하나라도 있는 보고만. 값 ∈ {NAY, PHL} |
+| `product_code` | str | `device[].device_report_product_code` | R4: 이 값이 일치하는 device가 하나라도 있는 보고만. 일치는 앞뒤 공백 제거 + 대문자로 비교(D-019). 값 ∈ {NAY, PHL} |
 | `date_received` | date, not null | `date_received` | R2 연도 기준. 결측 비율은 아직 [미확인](NAY는 C1 이후 05_fields로 확인). §3.0에 따라 파싱 실패 시 멈추므로 결측이 있으면 C2에서 드러난다 |
 | `year_received` | int | `date_received` | R2 |
 | `date_of_event` | date, nullable | `date_of_event` | 참고용, 집계에 쓰지 않음 |
