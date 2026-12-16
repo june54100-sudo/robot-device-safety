@@ -11,6 +11,9 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from src.labels_ko import (ATTRIBUTION_KO, DEVICE_NAME, EVENT_TYPE, PROBLEM, RECALL_STATUS, ROOT_CAUSE, YES_NO,
+                           ko, ko_joined)
+
 DEFAULT_APP_DIR = Path(__file__).resolve().parent / "data" / "app"
 CODES = ["NAY", "PHL"]
 CATEGORIES = ["Malfunction", "Injury", "Death", "Other/Unknown"]
@@ -132,20 +135,22 @@ def show_header(data: dict, code: str) -> None:
 def show_yearly(data: dict, snapshot: str) -> None:
     st.subheader("A. 연도별 보고 추이 (NAY)")
     # C10 (D-027): 범주를 골라 보면 Malfunction에 묻힌 Injury·Death 규모가 보인다. 기본은 4범주 전부(값 불변).
-    picked = st.pills("보여 줄 event_type", CATEGORIES, selection_mode="multi", default=CATEGORIES,
-                      key="event_types")
+    picked = st.pills("보여 줄 보고 유형(event_type)", CATEGORIES, selection_mode="multi", default=CATEGORIES,
+                      key="event_types", format_func=lambda c: ko(c, EVENT_TYPE))
     cats = [c for c in CATEGORIES if c in (picked or [])]
     if not cats:
         st.info(EMPTY_CATEGORIES)
         st.caption(NOTICE_ASR)  # 고정 문구는 선택과 무관하게 남긴다
         return
     if len(cats) == len(CATEGORIES):
-        st.caption("접수 연도(date_received)별 보고 수. 막대는 event_type별 누적, 막대 위 숫자는 연도 합계")
+        st.caption("접수 연도(date_received)별 보고 수. 막대는 보고 유형(event_type)별 누적, 막대 위 숫자는 연도 합계")
     else:
-        st.caption(f"접수 연도(date_received)별 보고 수. 선택한 event_type({', '.join(cats)})만 보이며, "
-                   "막대 위 숫자는 선택한 범주의 연도 합계")
+        st.caption(f"접수 연도(date_received)별 보고 수. 선택한 event_type"
+                   f"({', '.join(ko(c, EVENT_TYPE) for c in cats)})만 보이며, 막대 위 숫자는 선택한 범주의 연도 합계")
     selected = data["yearly"][data["yearly"]["event_category"].isin(cats)]
-    yearly = selected.assign(n_reports=lambda d: d["n_reports"].astype(int))
+    yearly = selected.assign(n_reports=lambda d: d["n_reports"].astype(int),
+                             event_label=lambda d: [ko(c, EVENT_TYPE) for c in d["event_category"]])
+    labels_all = [ko(c, EVENT_TYPE) for c in CATEGORIES]
     yearly["year_label"] = [year_label(y, p) for y, p in zip(yearly["year"], yearly["is_partial_year"])]
     totals = yearly_totals(selected)
     totals["year_label"] = [year_label(y, p) for y, p in zip(totals["year"], totals["is_partial_year"])]
@@ -160,11 +165,12 @@ def show_yearly(data: dict, snapshot: str) -> None:
             x=x,
             y=alt.Y("sum(n_reports):Q", title=None,
                     axis=alt.Axis(format="~s", gridColor="#eceff3", domain=False, ticks=False)),
-            color=alt.Color("event_category:N", sort=CATEGORIES,
-                            scale=alt.Scale(domain=CATEGORIES, range=CATEGORY_COLORS),
-                            legend=alt.Legend(title="event_type", orient="top", direction="horizontal", values=cats)),
+            color=alt.Color("event_label:N", sort=labels_all,
+                            scale=alt.Scale(domain=labels_all, range=CATEGORY_COLORS),
+                            legend=alt.Legend(title="보고 유형", orient="top", direction="horizontal",
+                                              values=[ko(c, EVENT_TYPE) for c in cats])),
             order=alt.Order("cat_order:Q"),
-            tooltip=[alt.Tooltip("year", title="연도"), alt.Tooltip("event_category", title="event_type"),
+            tooltip=[alt.Tooltip("year", title="연도"), alt.Tooltip("event_label", title="보고 유형"),
                      alt.Tooltip("n_reports", title="보고 수", format=",")],
         )
         .transform_calculate(cat_order=f"indexof({CATEGORIES}, datum.event_category)")
@@ -192,13 +198,15 @@ def count_column(label: str, values: pd.Series) -> st.column_config.ProgressColu
 def show_top_problems(data: dict) -> None:
     st.subheader("B. 문제 유형 Top 10 (NAY)")
     top = data["top"][["rank", "problem", "n_reports"]].assign(n_reports=lambda d: d["n_reports"].astype(int))
+    top.insert(1, "problem_ko", [ko(p, PROBLEM) for p in top["problem"]])
     st.dataframe(
         top,
         hide_index=True,
         width="stretch",
         column_config={
             "rank": st.column_config.TextColumn("순위", width=48),
-            "problem": st.column_config.TextColumn("문제 유형", width=225),
+            "problem_ko": st.column_config.TextColumn("문제 유형", width=190),
+            "problem": st.column_config.TextColumn("원문", width=150),
             "n_reports": count_column("보고 수", top["n_reports"]),
         },
     )
@@ -212,18 +220,20 @@ def show_problem_year(data: dict, snapshot: str) -> None:
                                      rank=lambda d: d["rank"].astype(int))
     df["year_label"] = [year_label(y, p) for y, p in zip(df["year"], df["is_partial_year"])]
     years = list(dict.fromkeys(df.sort_values("year")["year_label"]))
-    problems = list(dict.fromkeys(df.sort_values(["rank", "problem"])["problem"]))
+    df["problem_ko"] = [ko(p, PROBLEM) for p in df["problem"]]
+    problems = list(dict.fromkeys(df.sort_values(["rank", "problem"])["problem_ko"]))
     chart = (
         alt.Chart(df)
         .mark_rect(stroke="#ffffff", strokeWidth=1)
         .encode(
             x=alt.X("year_label:N", sort=years, title=None,
                     axis=alt.Axis(labelAngle=0, ticks=False, domain=False, labelFontSize=10)),
-            y=alt.Y("problem:N", sort=problems, title=None,
+            y=alt.Y("problem_ko:N", sort=problems, title=None,
                     axis=alt.Axis(ticks=False, domain=False, labelLimit=230)),
             color=alt.Color("n_reports:Q", scale=alt.Scale(type="symlog", range=["#eef4fc", "#0b4f9c"]),
                             legend=alt.Legend(title="보고 수", format="~s", orient="right")),
-            tooltip=[alt.Tooltip("problem", title="문제 유형"), alt.Tooltip("year", title="연도"),
+            tooltip=[alt.Tooltip("problem_ko", title="문제 유형"), alt.Tooltip("problem", title="원문"),
+                     alt.Tooltip("year", title="연도"),
                      alt.Tooltip("n_reports", title="보고 수", format=",")],
         )
         .properties(height=320)
@@ -291,7 +301,9 @@ def show_recall_timeline(data: dict) -> None:
     """C14 (D-027): 리콜 개시 연도 × 상태별 고유 리콜 이벤트 수(R5). NAY 전용."""
     st.subheader(TIMELINE_TITLE)
     st.caption(TIMELINE_CAPTION)
-    df = data["recall_timeline"].assign(n_recall_events=lambda d: d["n_recall_events"].astype(int))
+    df = data["recall_timeline"].assign(n_recall_events=lambda d: d["n_recall_events"].astype(int),
+                                        status_ko=lambda d: [ko(s, RECALL_STATUS) for s in d["recall_status"]])
+    statuses_ko = [ko(s, RECALL_STATUS) for s in RECALL_STATUSES]
     df["year_label"] = [year_label(y, p) for y, p in zip(df["year"], df["is_partial_year"])]
     totals = df.groupby(["year", "year_label"], as_index=False)["n_recall_events"].sum()
     order = list(dict.fromkeys(df.sort_values("year")["year_label"]))
@@ -304,11 +316,11 @@ def show_recall_timeline(data: dict) -> None:
             x=x,
             y=alt.Y("sum(n_recall_events):Q", title=None,
                     axis=alt.Axis(tickMinStep=1, gridColor="#eceff3", domain=False, ticks=False)),
-            color=alt.Color("recall_status:N", sort=RECALL_STATUSES,
-                            scale=alt.Scale(domain=RECALL_STATUSES, range=STATUS_COLORS),
+            color=alt.Color("status_ko:N", sort=statuses_ko,
+                            scale=alt.Scale(domain=statuses_ko, range=STATUS_COLORS),
                             legend=alt.Legend(title="상태", orient="top", direction="horizontal")),
             order=alt.Order("status_order:Q"),
-            tooltip=[alt.Tooltip("year", title="개시 연도"), alt.Tooltip("recall_status", title="상태"),
+            tooltip=[alt.Tooltip("year", title="개시 연도"), alt.Tooltip("status_ko", title="상태"),
                      alt.Tooltip("n_recall_events", title="리콜 이벤트 수")],
         )
         .transform_calculate(status_order=f"indexof({RECALL_STATUSES}, datum.recall_status)")
@@ -337,13 +349,15 @@ def show_recall_causes(data: dict) -> None:
     causes = data["causes"][["root_cause_description", "n_recall_events"]].assign(
         n_recall_events=lambda d: d["n_recall_events"].astype(int)
     )
+    causes.insert(0, "root_cause_ko", [ko(c, ROOT_CAUSE) for c in causes["root_cause_description"]])
     st.dataframe(
         causes,
         hide_index=True,
         width="stretch",
         height=388,
         column_config={
-            "root_cause_description": st.column_config.TextColumn("원인", width=260),
+            "root_cause_ko": st.column_config.TextColumn("원인", width=150),
+            "root_cause_description": st.column_config.TextColumn("원문", width=150),
             "n_recall_events": count_column("리콜 이벤트 수", causes["n_recall_events"]),
         },
     )
@@ -357,31 +371,39 @@ def show_recall_table(data: dict, code: str) -> None:
         st.markdown(NO_RECALLS)
         return
     st.markdown("리콜 표")
+    table = rows[RECALL_COLUMNS].reset_index(drop=True)
+    table["root_cause_display"] = [ko_joined(c, ROOT_CAUSE, " / ") for c in table["root_cause_display"]]
+    table["recall_status"] = [ko(s, RECALL_STATUS) for s in table["recall_status"]]
     st.dataframe(
-        rows[RECALL_COLUMNS].reset_index(drop=True),
+        table,
         hide_index=True,
         width="stretch",
         column_config={
             "event_date_initiated": st.column_config.TextColumn("개시일", width=100),
             "root_cause_display": st.column_config.TextColumn("원인", width="medium"),
-            "reason_summary": st.column_config.TextColumn("사유 요약", width="large"),
-            "recall_status": st.column_config.TextColumn("상태", width=110),
+            "reason_summary": st.column_config.TextColumn("사유 요약(원문)", width="large"),
+            "recall_status": st.column_config.TextColumn("상태", width=130),
         },
     )
+    st.caption("사유 요약은 FDA 원문(영어)이다. 원인·상태는 참고 번역(D-031)")
 
 
 def show_phl_cases(data: dict) -> None:
     st.subheader("D. PHL 사례 목록")
     st.markdown(f'<div class="rds-phl"><strong>{NOTICE_PHL}</strong></div>', unsafe_allow_html=True)
+    phl = data["phl"].copy()
+    phl["event_type"] = [ko(e, EVENT_TYPE) for e in phl["event_type"]]
+    phl["problems"] = [ko_joined(p, PROBLEM, "; ") for p in phl["problems"]]
+    phl["summary_report_flag"] = [ko(f, YES_NO) for f in phl["summary_report_flag"]]
     st.dataframe(
-        data["phl"],
+        phl,
         hide_index=True,
         width="stretch",
         column_config={
             "date_received": st.column_config.TextColumn("접수일", width=100),
             "brand_name": st.column_config.TextColumn("브랜드", width="medium"),
             "manufacturer_norm": st.column_config.TextColumn("제조사", width="medium"),
-            "event_type": st.column_config.TextColumn("event_type", width=110),
+            "event_type": st.column_config.TextColumn("보고 유형", width=90),
             "problems": st.column_config.TextColumn("문제", width="large"),
             "summary_report_flag": st.column_config.TextColumn("요약 보고", width=90),
         },
@@ -412,7 +434,7 @@ def main() -> None:
         index=0,
         horizontal=True,
         key="code",
-        format_func=lambda c: f"{c} — {devices[c]['device_name']}" if c in devices else c,
+        format_func=lambda c: f"{c} — {ko(devices[c]['device_name'], DEVICE_NAME)}" if c in devices else c,
     )
     show_header(data, code)
 
@@ -442,7 +464,8 @@ def main() -> None:
             show_phl_cases(data)
 
     st.divider()
-    st.caption(meta["attribution"])
+    st.caption(f"{ATTRIBUTION_KO} · {meta['attribution']}")
+    st.caption("문제 유형·리콜 원인·상태 등의 한국어는 이해를 돕는 참고 번역이며 FDA 공식 번역이 아니다(D-031)")
 
 
 main()

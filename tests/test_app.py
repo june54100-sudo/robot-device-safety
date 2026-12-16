@@ -13,6 +13,8 @@ import pyarrow as pa
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from src.labels_ko import EVENT_TYPE, PROBLEM, RECALL_STATUS, ROOT_CAUSE, YES_NO, ko, ko_joined
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = str(ROOT / "streamlit_app.py")
 APP_DIR = ROOT / "data" / "app"
@@ -166,15 +168,20 @@ def test_t10_s02_categories_and_partial_year(nay):
     assert FIXED_ASR in all_text(nay)
 
 
+TOP_COLS = ["rank", "problem_ko", "problem", "n_reports"]
+CAUSE_COLS = ["root_cause_ko", "root_cause_description", "n_recall_events"]
+
+
 def test_t10_s03_top_problems(nay):
-    df = frame_with(nay, ["rank", "problem", "n_reports"])
-    assert table_rows(df) == [[r["rank"], r["problem"], r["n_reports"]] for r in rows("nay_top_problems.csv")]
+    df = frame_with(nay, TOP_COLS)
+    assert table_rows(df) == [[r["rank"], PROBLEM[r["problem"]], r["problem"], r["n_reports"]]
+                              for r in rows("nay_top_problems.csv")]
 
 
 def test_t10_s04_nay_causes(nay):
-    df = frame_with(nay, ["root_cause_description", "n_recall_events"])
+    df = frame_with(nay, CAUSE_COLS)
     file_rows = [[r["root_cause_description"], r["n_recall_events"]] for r in rows("nay_recall_causes.csv")]
-    assert table_rows(df) == file_rows
+    assert table_rows(df) == [[ROOT_CAUSE[c], c, n] for c, n in file_rows]
     order = sorted(file_rows, key=lambda r: (-int(r[1]), r[0]))
     assert file_rows == order
     assert CAUSES_NOTE in all_text(nay)
@@ -187,7 +194,9 @@ RECALL_COLS = ["event_date_initiated", "root_cause_display", "reason_summary", "
 def test_t10_s04_recall_table(which, request):
     at = request.getfixturevalue(which)
     code = "NAY" if which == "nay" else "PHL"
-    expected = [[r[c] for c in RECALL_COLS] for r in rows("recalls_table.csv") if r["product_code"] == code]
+    expected = [[r["event_date_initiated"], ko_joined(r["root_cause_display"], ROOT_CAUSE, " / "),
+                 r["reason_summary"], RECALL_STATUS[r["recall_status"]]]
+                for r in rows("recalls_table.csv") if r["product_code"] == code]
     assert expected, "실데이터에서는 두 코드 모두 리콜이 있다"
     assert table_rows(frame_with(at, RECALL_COLS)) == expected
 
@@ -199,7 +208,9 @@ def test_t10_s05_phl_cases(phl):
     cols = list(file_rows[0].keys())
     df = frame_with(phl, cols)
     assert len(df) == 57
-    assert table_rows(df) == [[r[c] for c in cols] for r in file_rows]
+    tr = {"event_type": lambda v: EVENT_TYPE[v], "problems": lambda v: ko_joined(v, PROBLEM, "; "),
+          "summary_report_flag": lambda v: YES_NO[v]}
+    assert table_rows(df) == [[tr.get(c, str)(r[c]) for c in cols] for r in file_rows]
     assert FIXED_PHL in all_text(phl)
 
 
@@ -207,8 +218,8 @@ def test_t10_switch_hides_nay_only_parts(phl, nay):
     _, data = chart_datasets(phl)
     assert data == []  # S-02 없음
     cols = [list(f.columns) for f in frames(phl)]
-    assert ["rank", "problem", "n_reports"] not in cols  # S-03 없음
-    assert ["root_cause_description", "n_recall_events"] not in cols  # 원인별 표 없음
+    assert TOP_COLS not in cols  # S-03 없음
+    assert CAUSE_COLS not in cols  # 원인별 표 없음
     assert CAUSES_NOTE not in all_text(phl)
     # NAY에는 PHL 사례 목록과 PHL 문구가 없다
     assert FIXED_PHL not in all_text(nay)
@@ -386,3 +397,32 @@ def test_usage_stats_off_for_readonly_home():
     code = "import app; from streamlit import config; print(config.get_option('browser.gatherUsageStats'))"
     out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True)
     assert out.stdout.strip().splitlines()[-1] == "False"
+
+
+# ---- C15 (D-031): 화면 한국어 라벨 ----------------------------------------
+
+def test_c15_every_displayed_value_has_korean_label():
+    """앱 데이터의 영어 범주 값이 모두 사전에 있어야 한다(없으면 화면에 영어가 그대로 남는다)."""
+    missing = set()
+    missing |= {r["problem"] for f in ("nay_top_problems.csv", "nay_problem_year.csv") for r in rows(f)} - set(PROBLEM)
+    missing |= {r["root_cause_description"] for r in rows("nay_recall_causes.csv")} - set(ROOT_CAUSE)
+    for r in rows("recalls_table.csv"):
+        missing |= {c.strip() for c in r["root_cause_display"].split(" / ") if c.strip()} - set(ROOT_CAUSE)
+        missing |= {r["recall_status"]} - set(RECALL_STATUS)
+    for r in rows("phl_cases.csv"):
+        missing |= {p.strip() for p in r["problems"].split(";") if p.strip()} - set(PROBLEM)
+        missing |= {r["event_type"]} - set(EVENT_TYPE)
+        missing |= {r["summary_report_flag"]} - set(YES_NO)
+    missing |= {r["event_category"] for r in rows("nay_yearly.csv")} - set(EVENT_TYPE)
+    missing |= {r["recall_status"] for r in rows("nay_recall_timeline.csv")} - set(RECALL_STATUS)
+    assert missing == set()
+
+
+def test_c15_charts_use_korean_labels_and_keep_raw_values(nay):
+    charts, data = chart_datasets(nay)
+    bars = [d for d in data if "event_category" in d.columns][0]
+    assert set(bars["event_label"]) == set(EVENT_TYPE.values())
+    heat = [d for d in data if "problem_ko" in d.columns][0]
+    assert all(PROBLEM[p] == k for p, k in zip(heat["problem"], heat["problem_ko"]))
+    tl = [d for d in data if "status_ko" in d.columns][0]
+    assert all(RECALL_STATUS[s] == k for s, k in zip(tl["recall_status"], tl["status_ko"]))
