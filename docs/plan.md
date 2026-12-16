@@ -25,7 +25,7 @@
 | C1 | 12-17 오전 | API 키를 `.env`에 넣고 NAY event·recall·classification을 수집한다(`fetch_openfda.py NAY`). | manifest의 `records` = `total`, `done: true`. **끝나면 사용량 재추정**(C절) | 완료 (12-16, NAY event 149,905 · recall 248 · classification 1, 모두 records = total·done) |
 | C2 | 12-17 오전 | `src/` 정제: R1 중복 제거, R2 연도, R3 제조사명, R4 device 필터 → `data/processed/events.parquet` | 합성 데이터 테스트로 R1–R4를 각각 단언, pytest 통과 | 완료 (12-16, NAY 149,905 · PHL 57행, R1 제거 0, D-019 대소문자 일치, 21 passed) |
 | C3 | 12-17 오후 | 리콜 R5 + classification → `recalls.parquet`, `devices.parquet` | 리콜 수 = `res_event_number` 고유 수, 테스트 통과 | 완료 (12-16, recall_products NAY 248·PHL 3 = total, recalls NAY 113·PHL 3, 충돌 0, 28 passed) |
-| C4 | 12-17 오후 | 집계(연도×event_type, 문제 유형 Top 10, 리콜 원인) → 앱용 작은 파일 + **원문 대조 테스트** | 총계 = API count(±0, R1 적용 전), 무작위 10건 일치 | |
+| C4 | 12-17 오후 | 집계(연도×event_type, 문제 유형 Top 10, 리콜 원인) → 앱용 작은 파일 + **원문 대조 테스트** | 총계 = API count(±0, R1 적용 전), 무작위 10건 일치 | 완료 (12-16, data/app 6개 파일, T1 총계 = manifest ±0, T9 원문 10건 일치, 45 passed) |
 | C5 | 12-17 저녁 | 빈 Streamlit 앱(제목 + 스냅샷 날짜)을 Vercel에 배포 | 공개 URL이 열림 | |
 | C6 | 12-18 오전 | 판정 방법은 PRD F1.3 §2(D-012, D-015, D-016)에 등록됨. 미결 1(비교 경로)과 baseline 절차 확정, 독립 스크립트 `scripts/expected_answers.py`로 Q1–Q3 기대값을 구해 `expected_answers.json`에 고정, `count` 교차 확인(불일치 시 명세 §5 분기) | 화면을 만들기 전에 커밋됨 | |
 | C7 | 12-18 오전 | 화면 1개(PRD §5 기능 A–D + 공통 틀) + AppTest | AppTest: NAY와 PHL 전환, 고정 문구 표시, 화면 값 = 집계 파일 | |

@@ -1,0 +1,58 @@
+date_received,brand_name,manufacturer_norm,event_type,problems,summary_report_flag
+2026-09-28,ReWalk 7 Personal Exoskeleton,LIFEWARD LTD,Injury,Insufficient Device Problem Information,False
+2026-09-20,ReWalk Personal P6.0,LIFEWARD LTD,Injury,Adverse Event Without Identified Device or Use Problem; Insufficient Device Problem Information,False
+2026-07-30,ReWalk Personal P6.0,LIFEWARD LTD,Injury,Adverse Event Without Identified Device or Use Problem,False
+2025-12-19,ATALANTE X,WANDERCRAFT SAS,Injury,Improper or Incorrect Procedure or Method,False
+2025-10-07,KEEOGO-CLINICIAN KIT,B-TEMIA,Injury,Mechanical Problem,False
+2025-09-18,KEEOGO - CLINICIAN KIT,B-TEMIA INC,Injury,Retraction Problem,True
+2025-09-18,KEEOGO - CLINICIAN KIT,B-TEMIA INC,Injury,Retraction Problem,True
+2025-08-19,REWALK 7,LIFEWARD LTD,Injury,Adverse Event Without Identified Device or Use Problem,False
+2025-04-07,ATALANTE X,WANDERCRAFT,Injury,Device Tipped Over; Unstable,False
+2024-12-23,REWALK PERSONAL P6.0,LIFEWARD LTD,Injury,Adverse Event Without Identified Device or Use Problem; Insufficient Device Problem Information,False
+2024-11-14,REWALK PERSONAL P6.0,LIFEWARD LTD,Injury,Adverse Event Without Identified Device or Use Problem; Insufficient Device Problem Information,False
+2024-10-22,ATALANTE X,WANDERCRAFT,Injury,Adverse Event Without Identified Device or Use Problem,False
+2024-09-22,REWALK PERSONAL P6.0,LIFEWARD LTD,Injury,Adverse Event Without Identified Device or Use Problem; Insufficient Device Problem Information,False
+2024-09-15,REWALK PERSONAL P6.0,LIFEWARD LTD,Injury,Insufficient Device Problem Information,False
+2024-07-31,ATALANTE X,WANDERCRAFT,Injury,Adverse Event Without Identified Device or Use Problem,False
+2023-05-10,EKSONR,EKSO BIONICS,Injury,Use of Incorrect Control/Treatment Settings,False
+2022-09-21,EKSO BIONICS NR EXOSKELETON,EKSO BIONICS,Injury,Unexpected Therapeutic Results,False
+2022-04-01,EKSOGT,EKSO BIONICS,Injury,Adverse Event Without Identified Device or Use Problem,False
+2021-04-13,REWALK PERSONAL P6.0,REWALK ROBOTICS LTD,Malfunction,Battery Problem; Fire,False
+2021-04-13,REWALK PERSONAL P6.0,REWALK ROBOTICS LTD,Malfunction,Battery Problem; Fire,False
+2020-08-26,INDEGO,PARKER HUMAN MOTION & CONTROL,Injury,Adverse Event Without Identified Device or Use Problem,False
+2020-08-26,INDEGO,PARKER HUMAN MOTION & CONTROL,Injury,Adverse Event Without Identified Device or Use Problem,False
+2020-05-13,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Fracture,False
+2018-12-20,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Fracture,False
+2018-12-12,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Adverse Event Without Identified Device or Use Problem,False
+2018-12-09,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Adverse Event Without Identified Device or Use Problem,False
+2018-12-09,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Break,False
+2018-10-02,EKSO,EKSO BIONICS,Injury,Adverse Event Without Identified Device or Use Problem,False
+2018-06-21,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Adverse Event Without Identified Device or Use Problem,False
+2018-06-06,EKSO,EKSO BIONICS INC,Malfunction,Appropriate Device Problem Term/Code Not Available,False
+2018-06-06,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Patient-Device Incompatibility,False
+2018-05-01,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Adverse Event Without Identified Device or Use Problem,False
+2018-04-19,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Nonstandard Device,False
+2018-04-19,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Nonstandard Device; Patient-Device Incompatibility,False
+2018-04-19,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Nonstandard Device,False
+2018-04-19,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Adverse Event Without Identified Device or Use Problem,False
+2018-04-05,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Collapse,False
+2018-04-03,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Nonstandard Device,False
+2018-04-03,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Improper or Incorrect Procedure or Method,False
+2018-04-03,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Unintended Collision,False
+2018-04-03,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Break,False
+2018-03-30,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Crack; Nonstandard Device; Self-Activation or Keying; Unintended Movement,False
+2018-03-30,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Adverse Event Without Identified Device or Use Problem; Nonstandard Device,False
+2018-02-05,REWALK P5,REWALK ROBOTICS,Malfunction,Crack; Detachment Of Device Component,False
+2017-10-26,EKSO,EKSO BIONICS,Malfunction,Adverse Event Without Identified Device or Use Problem,False
+2017-09-12,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Human-Device Interface Problem,False
+2017-07-25,EKSO,EKSO BIONICS,Malfunction,Insufficient Device Problem Information,False
+2017-06-30,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Fracture,False
+2017-02-09,INDEGO,PARKER HANNIFIN HUMAN MOTION AND CONTROL,Malfunction,Component Missing,False
+2017-01-05,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,"Noise, Audible",False
+2017-01-04,REWALK PERSONAL 5.0,REWALK ROBOTICS LTD,Injury,Human-Device Interface Problem,False
+2017-01-04,REWALK (EITHER PERSONAL OR REHABILITATION),REWALK ROBOTICS LTD,Injury,Human-Device Interface Problem,False
+2016-12-09,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Human-Device Interface Problem,False
+2016-12-08,REWALK PERSONAL,REWALK ROBOTICS LTD,Injury,Human-Device Interface Problem,False
+2016-12-05,REWALK REHABILITATION,REWALK ROBOTICS LTD,Injury,Insufficient Device Problem Information,False
+2016-12-02,REWALK PERSONAL,REWALK ROBOTICS MARLBOROUGH MA,Injury,Human-Device Interface Problem,False
+2015-03-30,REWALK,REWALK ROBOTICS LTD,Injury,Human-Device Interface Problem; Misassembly by Users,False

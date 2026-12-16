@@ -1,0 +1,71 @@
+{
+ "snapshot": {
+  "event/PHL": {
+   "last_updated": "2026-12-09",
+   "fetched_at": "2026-12-16T02:23:48+00:00"
+  },
+  "recall/PHL": {
+   "last_updated": "2026-12-12",
+   "fetched_at": "2026-12-16T02:23:49+00:00"
+  },
+  "classification/PHL": {
+   "last_updated": "2026-12-07",
+   "fetched_at": "2026-12-16T02:23:50+00:00"
+  },
+  "event/NAY": {
+   "last_updated": "2026-12-09",
+   "fetched_at": "2026-12-16T04:51:34+00:00"
+  },
+  "recall/NAY": {
+   "last_updated": "2026-12-12",
+   "fetched_at": "2026-12-16T02:24:10+00:00"
+  },
+  "classification/NAY": {
+   "last_updated": "2026-12-07",
+   "fetched_at": "2026-12-16T02:24:11+00:00"
+  }
+ },
+ "y_last": 2026,
+ "totals": {
+  "NAY": {
+   "raw": 149905,
+   "after_r1": 149905
+  },
+  "PHL": {
+   "raw": 57,
+   "after_r1": 57
+  }
+ },
+ "summary_reports": {
+  "NAY": 0,
+  "PHL": 2
+ },
+ "r1_dropped": {
+  "NAY": 0,
+  "PHL": 0
+ },
+ "problems_missing": {
+  "NAY": 1212,
+  "PHL": 0
+ },
+ "date_parse_failures": {},
+ "recall_cause_conflicts": {
+  "NAY": 0,
+  "PHL": 0
+ },
+ "recall_status_conflicts": {
+  "NAY": 0,
+  "PHL": 0
+ },
+ "attribution": "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov)",
+ "devices": {
+  "NAY": {
+   "device_name": "System, Surgical, Computer Controlled Instrument",
+   "device_class": "2"
+  },
+  "PHL": {
+   "device_name": "Powered Exoskeleton",
+   "device_class": "2"
+  }
+ }
+}
