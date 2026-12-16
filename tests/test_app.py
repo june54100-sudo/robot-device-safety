@@ -1,0 +1,235 @@
+"""C7 화면 AppTest (명세 §7 T10·T11, PRD §5 상태 전이·V1·V2·V4).
+
+기대값은 앱 코드를 거치지 않고 data/app/ 파일을 csv/json으로 직접 읽어 만든다.
+"""
+import csv
+import json
+import os
+import shutil
+from collections import defaultdict
+from pathlib import Path
+
+import pyarrow as pa
+import pytest
+from streamlit.testing.v1 import AppTest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = str(ROOT / "streamlit_app.py")
+APP_DIR = ROOT / "data" / "app"
+
+FIXED = [
+    "안전성 판단 불가 — 이 도구는 FDA에 접수된 보고·리콜 건수만 보여 준다. "
+    "보고 수는 발생률이 아니며 보고 관행 변화(예: 2025년 NAY 급증)를 반영할 수 있다.",
+    "event_type은 보고자가 분류한 값이며 기기와의 인과관계를 뜻하지 않는다.",
+]
+FIXED_ASR = "2019년 6월 이전 요약 보고(ASR)는 MAUDE에 없다."
+FIXED_PHL = "57건은 통계가 아니다. PHL은 요약 보고(VMSR) 대상 코드라 보고 1건이 여러 사건을 담을 수 있다."
+CAUSES_NOTE = "한 리콜이 여러 원인에 들어갈 수 있어 합이 리콜 수보다 클 수 있다"
+
+
+def rows(name, base=APP_DIR):
+    with open(base / name, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def meta(base=APP_DIR):
+    return json.loads((base / "meta.json").read_text(encoding="utf-8"))
+
+
+def run(app_dir=None, code=None):
+    at = AppTest.from_file(SCRIPT, default_timeout=60)
+    if app_dir is not None:
+        os.environ["RDS_APP_DIR"] = str(app_dir)
+    try:
+        at.run()
+        if code is not None:
+            at.radio(key="code").set_value(code).run()
+    finally:
+        if app_dir is not None:
+            os.environ.pop("RDS_APP_DIR", None)
+    assert not at.exception, at.exception
+    return at
+
+
+def texts(at):
+    out = []
+    for kind in ("markdown", "caption", "error", "subheader", "title"):
+        out += [e.value for e in getattr(at, kind)]
+    return out
+
+
+def all_text(at):
+    return "\n".join(texts(at))
+
+
+def frames(at):
+    return [d.value for d in at.dataframe]
+
+
+def frame_with(at, columns):
+    found = [f for f in frames(at) if list(f.columns) == columns]
+    assert len(found) == 1, [list(f.columns) for f in frames(at)]
+    return found[0]
+
+
+def table_rows(df):
+    return [[str(v) for v in r] for r in df.astype(str).itertuples(index=False)]
+
+
+def chart_datasets(at):
+    charts = [e for e in at.main if getattr(e, "type", None) == "vega_lite_chart"]
+    out = []
+    for c in charts:
+        for d in c.proto.datasets:
+            out.append(pa.ipc.open_stream(d.data.data).read_all().to_pandas())
+    return charts, out
+
+
+@pytest.fixture(scope="module")
+def nay():
+    return run()
+
+
+@pytest.fixture(scope="module")
+def phl():
+    return run(code="PHL")
+
+
+# ---- T10: 공통 틀 -------------------------------------------------------
+
+def test_t10_default_is_nay(nay):
+    assert nay.radio(key="code").value == "NAY"
+
+
+@pytest.mark.parametrize("which", ["nay", "phl"])
+def test_t10_common_frame(which, request):
+    at = request.getfixturevalue(which)
+    code = "NAY" if which == "nay" else "PHL"
+    m = meta()
+    text = all_text(at)
+    for phrase in FIXED:
+        assert phrase in text
+    fetched = max(v["fetched_at"] for v in m["snapshot"].values())[:10]
+    assert f"스냅샷 {fetched}" in text
+    assert f"요약 보고 {m['summary_reports'][code]:,}건" in text
+    assert f"보고 {m['totals'][code]['after_r1']:,}건" in text
+    assert m["attribution"] in text
+
+
+def test_t10_no_answer_highlight(nay, phl):
+    for at in (nay, phl):
+        assert len(at.metric) == 0
+        assert len(at.get("badge")) == 0
+
+
+# ---- T10: NAY 화면 = 파일 ----------------------------------------------
+
+def test_t10_s02_year_totals(nay):
+    expected = defaultdict(int)
+    for r in rows("nay_yearly.csv"):
+        expected[r["year"]] += int(r["n_reports"])
+    charts, data = chart_datasets(nay)
+    assert len(charts) == 1
+    totals = [d for d in data if "event_category" not in d.columns]
+    assert len(totals) == 1
+    got = {str(y): int(n) for y, n in zip(totals[0]["year"], totals[0]["n_reports"])}
+    assert got == dict(expected)
+    # 막대 위 숫자 층이 이 데이터를 쓴다
+    assert '"text"' in charts[0].proto.spec
+
+
+def test_t10_s02_categories_and_partial_year(nay):
+    _, data = chart_datasets(nay)
+    bars = [d for d in data if "event_category" in d.columns][0]
+    assert set(bars["event_category"]) == {"Malfunction", "Injury", "Death", "Other/Unknown"}
+    y_last = str(meta()["y_last"])
+    partial_labels = set(bars.loc[bars["year"].astype(str) == y_last, "year_label"])
+    assert partial_labels == {f"{y_last}*"}
+    assert f"{y_last}년은 부분 연도" in all_text(nay)
+    assert FIXED_ASR in all_text(nay)
+
+
+def test_t10_s03_top_problems(nay):
+    df = frame_with(nay, ["rank", "problem", "n_reports"])
+    assert table_rows(df) == [[r["rank"], r["problem"], r["n_reports"]] for r in rows("nay_top_problems.csv")]
+
+
+def test_t10_s04_nay_causes(nay):
+    df = frame_with(nay, ["root_cause_description", "n_recall_events"])
+    file_rows = [[r["root_cause_description"], r["n_recall_events"]] for r in rows("nay_recall_causes.csv")]
+    assert table_rows(df) == file_rows
+    order = sorted(file_rows, key=lambda r: (-int(r[1]), r[0]))
+    assert file_rows == order
+    assert CAUSES_NOTE in all_text(nay)
+
+
+RECALL_COLS = ["event_date_initiated", "root_cause_display", "reason_summary", "recall_status"]
+
+
+@pytest.mark.parametrize("which", ["nay", "phl"])
+def test_t10_s04_recall_table(which, request):
+    at = request.getfixturevalue(which)
+    code = "NAY" if which == "nay" else "PHL"
+    expected = [[r[c] for c in RECALL_COLS] for r in rows("recalls_table.csv") if r["product_code"] == code]
+    assert expected, "실데이터에서는 두 코드 모두 리콜이 있다"
+    assert table_rows(frame_with(at, RECALL_COLS)) == expected
+
+
+# ---- T10: PHL 화면과 전환 ----------------------------------------------
+
+def test_t10_s05_phl_cases(phl):
+    file_rows = rows("phl_cases.csv")
+    cols = list(file_rows[0].keys())
+    df = frame_with(phl, cols)
+    assert len(df) == 57
+    assert table_rows(df) == [[r[c] for c in cols] for r in file_rows]
+    assert FIXED_PHL in all_text(phl)
+
+
+def test_t10_switch_hides_nay_only_parts(phl, nay):
+    _, data = chart_datasets(phl)
+    assert data == []  # S-02 없음
+    cols = [list(f.columns) for f in frames(phl)]
+    assert ["rank", "problem", "n_reports"] not in cols  # S-03 없음
+    assert ["root_cause_description", "n_recall_events"] not in cols  # 원인별 표 없음
+    assert CAUSES_NOTE not in all_text(phl)
+    # NAY에는 PHL 사례 목록과 PHL 문구가 없다
+    assert FIXED_PHL not in all_text(nay)
+    assert list(rows("phl_cases.csv")[0].keys()) not in [list(f.columns) for f in frames(nay)]
+
+
+# ---- T11: 빈 결과 -------------------------------------------------------
+
+@pytest.fixture
+def empty_phl_dir(tmp_path):
+    for p in APP_DIR.iterdir():
+        shutil.copy(p, tmp_path / p.name)
+    kept = [r for r in rows("recalls_table.csv") if r["product_code"] != "PHL"]
+    with open(tmp_path / "recalls_table.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows("recalls_table.csv")[0].keys()))
+        w.writeheader()
+        w.writerows(kept)
+    m = meta()
+    m["snapshot"]["recall/PHL"]["last_updated"] = None
+    m["snapshot"]["event/PHL"]["last_updated"] = None
+    (tmp_path / "meta.json").write_text(json.dumps(m), encoding="utf-8")
+    return tmp_path
+
+
+def test_t11_zero_recalls_and_null_last_updated(empty_phl_dir):
+    at = run(empty_phl_dir, code="PHL")
+    text = all_text(at)
+    assert "해당 없음(리콜 0건)" in text
+    assert RECALL_COLS not in [list(f.columns) for f in frames(at)]
+    assert "이상사례 미상, 리콜 미상" in text
+    assert len(at.dataframe) == 1  # D 사례 목록만
+
+
+# ---- 상태 전이: 앱 파일 없음 → 오류 한 줄 ---------------------------------
+
+def test_missing_files_show_one_error(tmp_path):
+    at = run(tmp_path)
+    assert len(at.error) == 1
+    assert len(at.dataframe) == 0
+    assert chart_datasets(at) == ([], [])
+    assert len(at.markdown) == 0 and len(at.caption) == 0
