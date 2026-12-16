@@ -7,5 +7,11 @@
 | D-003 | 2026-12-16 | 연도 기준 date_received, 중복 제거 mdr_report_key | date_of_event NAY 결측 0.8%; follow-up 보고 존재(2025 NAY 30,948건) |
 | D-004 | 2026-12-16 | 2025 NAY 급증(12,872→49,306)은 발생률로 해석하지 않음, 화면에 경고 문구 | 원인 미확인(보고 관행 변화 가능성). 제조사 97%가 Intuitive |
 | D-005 | 2026-12-16 | 전체 수집은 search_after + API 키 | skip ≤ 25,000, 키 없음 1,000회/일 |
+| D-006 | 2026-12-16 | 전제: 목표 = 포트폴리오 산출물. 완료 기준은 "시연 가능 + 재현 가능 + 한계 공개", 사업 트랙(BM·수요)은 "향후 과제" | 메모리 project-overview("success = portfolio"), plan.md 교훈 5·7 |
+| D-007 | 2026-12-16 | 전제: 마감 = Day 3(2026-12-18)로 가정 | plan.md 머리 "일정 가정". 날짜가 바뀌면 plan.md 표만 고친다 |
+| D-008 | 2026-12-16 | 전제: 1인 프로젝트. 외부 검토·인터뷰·동료 평가를 필수 경로에 두지 않고, 사전 등록·자기 점검·새 세션 재평가·한계 공개로 대체 | 사용자 진술(2026-12-15), 가설 판정도 본인이 수행 |
+| D-009 | 2026-12-16 | 전제: 본 데이터 = openFDA device event·recall·classification(CC0). 다른 후보는 `data_candidates.md`에 참고로만 두고 범위에 넣지 않음 | PRD §9, data_candidates.md(조사일 2026-12-16). GMDN 용어는 CC0 아님 |
+| D-010 | 2026-12-16 | 운영 문서는 plan.md 하나로 유지. 지침서 §2의 sessions.md·action-plan.md는 만들지 않고, traceability.md는 필요할 때만 추가 | 사용자 선택. plan.md 교훈 6(기록 부담) |
+| D-011 | 2026-12-16 | `docs/prd-guideline.md` 도입. 이번에는 P-0과 기존 PRD↔14절 대조 보고만 하고 PRD 본문은 고치지 않음. P-1 이후 진행 여부는 대조 결과를 보고 따로 정함 | 사용자 선택. PRD는 Day 1 고정, 남은 일정 3일 |
 
 데이터 기준: openFDA device/event last_updated 2026-12-09, recall 2026-12-12 (조회일 2026-12-16)
