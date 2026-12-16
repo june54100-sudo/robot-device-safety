@@ -1,0 +1,227 @@
+{
+ "generated_by": "scripts/expected_answers.py (src/ 미사용)",
+ "generated_at": "2026-12-16T05:17:53+00:00",
+ "code": "NAY",
+ "definitions": "PRD §2, 명세 §5 A1-Q1·A3-Q2·A5",
+ "last_updated": {
+  "event/NAY": "2026-12-09",
+  "recall/NAY": "2026-12-12"
+ },
+ "manifest_total": {
+  "event/NAY": 149905,
+  "recall/NAY": 248
+ },
+ "event_stats": {
+  "raw_records": 149905,
+  "r4_excluded": 0,
+  "r1_removed": 0,
+  "reports": 149905
+ },
+ "Q1": {
+  "year": 2025,
+  "delta": 36434,
+  "ratio": 2.8305,
+  "n_prev": 12872,
+  "n_year": 49306,
+  "y_last_partial": 2026,
+  "missing_year": 0,
+  "by_year": {
+   "2000": 1,
+   "2001": 42,
+   "2002": 82,
+   "2003": 55,
+   "2004": 76,
+   "2005": 55,
+   "2006": 23,
+   "2007": 133,
+   "2008": 224,
+   "2009": 381,
+   "2010": 623,
+   "2011": 501,
+   "2012": 1552,
+   "2013": 6217,
+   "2014": 6135,
+   "2015": 1722,
+   "2016": 1077,
+   "2017": 1049,
+   "2018": 1074,
+   "2019": 1154,
+   "2020": 1558,
+   "2021": 1997,
+   "2022": 5727,
+   "2023": 10898,
+   "2024": 12872,
+   "2025": 49306,
+   "2026": 45371
+  }
+ },
+ "Q2": {
+  "c3": 11785,
+  "confirmed": [
+   "Break",
+   "Material Split, Cut or Torn"
+  ],
+  "boundary": [
+   "Material Frayed"
+  ],
+  "tie_at_boundary": false,
+  "top": [
+   {
+    "problem": "Material Split, Cut or Torn",
+    "reports": 47270
+   },
+   {
+    "problem": "Break",
+    "reports": 15191
+   },
+   {
+    "problem": "Material Frayed",
+    "reports": 11785
+   },
+   {
+    "problem": "Material Fragmentation",
+    "reports": 8236
+   },
+   {
+    "problem": "Visual Prompts will not Clear",
+    "reports": 7851
+   },
+   {
+    "problem": "Detachment of Device or Device Component",
+    "reports": 7286
+   },
+   {
+    "problem": "Difficult to Open or Close",
+    "reports": 6747
+   },
+   {
+    "problem": "Output Problem",
+    "reports": 5562
+   },
+   {
+    "problem": "Unintended System Motion",
+    "reports": 3022
+   },
+   {
+    "problem": "Unintended Movement",
+    "reports": 2980
+   }
+  ]
+ },
+ "Q3": {
+  "causes": [
+   "Device Design"
+  ],
+  "k": 24,
+  "product_records": 248,
+  "table": {
+   "Device Design": 24,
+   "Nonconforming Material/Component": 17,
+   "Process control": 16,
+   "Software design": 14,
+   "Other": 5,
+   "Under Investigation by firm": 5,
+   "Use error": 5,
+   "Process change control": 4,
+   "Labeling Change Control": 3,
+   "Equipment maintenance": 2,
+   "Error in labeling": 2,
+   "Labeling False and Misleading": 2,
+   "Software Design Change": 2,
+   "Software design (manufacturing process)": 2,
+   "Component change control": 1,
+   "Component design/selection": 1,
+   "Employee error": 1,
+   "Labeling design": 1,
+   "Manufacturing material removal": 1,
+   "Mixed-up of materials/components": 1,
+   "No Marketing Application": 1,
+   "Package design/selection": 1,
+   "Packaging change control": 1,
+   "Process design": 1
+  }
+ },
+ "count_check": {
+  "Q1": {
+   "url": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:\"NAY\"&count=date_received&limit=1000",
+   "last_updated": "2026-12-09",
+   "year": 2025,
+   "delta": 36434,
+   "by_year": {
+    "2000": 1,
+    "2001": 42,
+    "2002": 82,
+    "2003": 55,
+    "2004": 76,
+    "2005": 55,
+    "2006": 23,
+    "2007": 133,
+    "2008": 224,
+    "2009": 381,
+    "2010": 623,
+    "2011": 501,
+    "2012": 1552,
+    "2013": 6217,
+    "2014": 6135,
+    "2015": 1722,
+    "2016": 1077,
+    "2017": 1049,
+    "2018": 1074,
+    "2019": 1154,
+    "2020": 1558,
+    "2021": 1997,
+    "2022": 5727,
+    "2023": 10898,
+    "2024": 12872,
+    "2025": 49306,
+    "2026": 45371
+   },
+   "last_updated_matches_manifest": true
+  },
+  "Q2": {
+   "url": "https://api.fda.gov/device/event.json?search=device.device_report_product_code:\"NAY\"&count=product_problems.exact&limit=1000",
+   "last_updated": "2026-12-09",
+   "confirmed": [
+    "Break",
+    "Material Split, Cut or Torn"
+   ],
+   "boundary": [
+    "Material Frayed"
+   ],
+   "top": [
+    {
+     "problem": "Material Split, Cut or Torn",
+     "reports": 47270
+    },
+    {
+     "problem": "Break",
+     "reports": 15191
+    },
+    {
+     "problem": "Material Frayed",
+     "reports": 11785
+    },
+    {
+     "problem": "Material Fragmentation",
+     "reports": 8236
+    },
+    {
+     "problem": "Visual Prompts will not Clear",
+     "reports": 7851
+    }
+   ],
+   "last_updated_matches_manifest": true
+  },
+  "Q3": {
+   "url": "https://api.fda.gov/device/recall.json?search=product_code:\"NAY\"&count=root_cause_description.exact&limit=1000",
+   "last_updated": "2026-12-12",
+   "causes": [
+    "Device Design"
+   ],
+   "k": 67,
+   "unit": "제품 레코드 수",
+   "last_updated_matches_manifest": true
+  }
+ },
+ "discrepancies": []
+}

@@ -27,7 +27,7 @@
 | C3 | 12-17 오후 | 리콜 R5 + classification → `recalls.parquet`, `devices.parquet` | 리콜 수 = `res_event_number` 고유 수, 테스트 통과 | 완료 (12-16, recall_products NAY 248·PHL 3 = total, recalls NAY 113·PHL 3, 충돌 0, 28 passed) |
 | C4 | 12-17 오후 | 집계(연도×event_type, 문제 유형 Top 10, 리콜 원인) → 앱용 작은 파일 + **원문 대조 테스트** | 총계 = API count(±0, R1 적용 전), 무작위 10건 일치 | 완료 (12-16, data/app 6개 파일, T1 총계 = manifest ±0, T9 원문 10건 일치, 45 passed) |
 | C5 | 12-17 저녁 | 빈 Streamlit 앱(제목 + 스냅샷 날짜)을 Vercel에 배포 | 공개 URL이 열림 | 완료 (12-16, https://robot-device-safety.vercel.app, `st.App` ASGI, 비로그인 200·WebSocket 렌더 확인, D-020) |
-| C6 | 12-18 오전 | 판정 방법은 PRD F1.3 §2(D-012, D-015, D-016)에 등록됨. 미결 1(비교 경로)과 baseline 절차 확정, 독립 스크립트 `scripts/expected_answers.py`로 Q1–Q3 기대값을 구해 `expected_answers.json`에 고정, `count` 교차 확인(불일치 시 명세 §5 분기) | 화면을 만들기 전에 커밋됨 | |
+| C6 | 12-18 오전 | 판정 방법은 PRD F1.3 §2(D-012, D-015, D-016)에 등록됨. 미결 1(비교 경로)과 baseline 절차 확정, 독립 스크립트 `scripts/expected_answers.py`로 Q1–Q3 기대값을 구해 `expected_answers.json`에 고정, `count` 교차 확인(불일치 시 명세 §5 분기) | 화면을 만들기 전에 커밋됨 | 완료 (12-16, 독립 스크립트 기대값 Q1 2025(+36,434)·Q2 확정 2 + 경계 1(동점 없음)·Q3 Device Design 24, count 교차 확인 3개 모두 일치(Q3 건수 67은 제품 레코드 단위), T13 추가 49 passed, 미결 1 → D-021) |
 | C7 | 12-18 오전 | 화면 1개(PRD §5 기능 A–D + 공통 틀) + AppTest | AppTest: NAY와 PHL 전환, 고정 문구 표시, 화면 값 = 집계 파일 | |
 | C8 | 12-18 점심 | 재배포 + 공개 URL 체크리스트(열림, 코드 전환, 그래프 3개, 리콜 표, 고정 문구, 출처 표기) | 체크리스트 전 항목 결과 기록 | |
 | C9 | 12-18 오후 | 가설 판정 실행(원문 검색 vs 대시보드) → README(문제 → 방법 → 결과 → 판정 → 한계) → 새 클론 재현 → 태그 | README에 판정(지지/기존 경로 미응답/기각)과 질문별 측정값·사유, 스냅샷 날짜(R6), `git status` 깨끗함 | |

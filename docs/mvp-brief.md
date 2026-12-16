@@ -39,5 +39,5 @@ R1 `mdr_report_key` 중복 제거 · R2 연도 = `date_received`, 마지막 해�
 절을 찾을 때는 `grep -n "^## \|^### " docs/dev-spec-data-model.md`로 줄 번호를 확인한 뒤 그 범위만 읽는다.
 
 ## 미결 (직접 정해야 하는 것)
-- 미결 1 비교 경로와 baseline 절차: C9 전
+- ~~미결 1 비교 경로와 baseline 절차~~: TPLC → MAUDE·cfRES 단계 목록으로 확정(D-021). 기대값은 `tests/fixtures/expected_answers.json`
 - ~~미결 2 배포 대상~~: Vercel로 확정(D-020). 재배포는 `npx vercel deploy --prod --yes`
