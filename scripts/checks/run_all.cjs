@@ -22,6 +22,7 @@ const SCRIPTS = [
   ['check33_summary.cjs', URL],
   ['check35_usability.cjs', URL],
   ['check36_official_roles.cjs', URL],
+  ['check41_ortho.cjs', URL],
 ].filter(([f]) => only.length === 0 || only.some(o => f.includes(o)));
 
 function run(file, url) {
