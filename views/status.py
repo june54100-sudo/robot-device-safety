@@ -12,6 +12,7 @@ import streamlit as st
 from src.labels_ko import DEVICE_NAME, EVENT_TYPE, PROBLEM, RECALL_STATUS, ROOT_CAUSE, YES_NO, ko, ko_joined
 from src.narratives import ROW_GROUP, ROW_NONE, ROW_OTHER, maude_url
 from src.report_xlsx import MIME, build_report
+from src import share
 from src.ui_common import (CODES, LOAD_ERROR, NOTICE_ASR, NOTICE_PHL, REPORT_HELP, REPORT_NOTICES, REPORT_PATH,
                            REPORT_ROUTE_ENV, app_dir, load_data, report_filename, show_footer, show_notice,
                            snapshot_date)
@@ -108,7 +109,8 @@ def show_header(data: dict, code: str) -> None:
 def show_yearly(data: dict, snapshot: str) -> None:
     heading("연도별 보고 추이 (NAY)", "group")
     # C10 (D-027): 범주를 골라 보면 Malfunction에 묻힌 Injury·Death 규모가 보인다. 기본은 4범주 전부(값 불변).
-    picked = st.pills("보여 줄 보고 유형(event_type)", CATEGORIES, selection_mode="multi", default=CATEGORIES,
+    # C23: 기본값(4범주 전부)·링크 값은 main()에서 세션에 채운다(share.init)
+    picked = st.pills("보여 줄 보고 유형(event_type)", CATEGORIES, selection_mode="multi",
                       key="event_types", format_func=lambda c: ko(c, EVENT_TYPE))
     cats = [c for c in CATEGORIES if c in (picked or [])]
     if not cats:
@@ -452,6 +454,8 @@ def main() -> None:
     devices = meta.get("devices", {})
     st.title("로봇 의료기기 보고·리콜 현황")
     st.caption(SUBTITLE)
+    # C23 공유 링크: 링크의 code·group·types를 위젯 기본값으로(잘못된 값은 기본값)
+    share.init("code", share.parse_choice(share.param("code"), CODES), CODES[0])
     code = st.radio(
         "제품코드",
         CODES,
@@ -484,7 +488,13 @@ def main() -> None:
     if code == "NAY":
         # C19 (D-040): 기기 종류 필터. '전체'면 기존 파일 그대로, 그룹이면 구역 1·2·4·5만 재집계 값으로
         dev = data["device_groups"]  # 0건 그룹은 빈 표·차트가 되므로 선택지에서 뺀다(D-041)
-        group = st.selectbox("기기 종류 (브랜드명 묶기 규칙 D-030, 제조사 아님)", [ALL_GROUPS, *dev.loc[dev["n_reports"].astype(int) > 0, "device_group"]],
+        group_options = [ALL_GROUPS, *dev.loc[dev["n_reports"].astype(int) > 0, "device_group"]]
+        linked = (share.param("code") or CODES[0]) == code  # 다른 코드의 링크 값은 쓰지 않는다
+        share.init("device_group", share.parse_choice(share.param("group"), group_options) if linked else None,
+                   ALL_GROUPS)
+        share.init("event_types", share.parse_list(share.param("types"), CATEGORIES) if linked else None,
+                   list(CATEGORIES))
+        group = st.selectbox("기기 종류 (브랜드명 묶기 규칙 D-030, 제조사 아님)", group_options,
                              index=0, key="device_group",
                              help="1 연도별 추이·2 문제 유형 Top 10·4 문제 유형 × 연도·5 기간을 이 기기 종류의 보고만으로 "
                                   "다시 센다. 리콜 구역과 6 기기 종류는 전체 기준")
@@ -519,6 +529,12 @@ def main() -> None:
         with card("phl"):
             show_phl_cases(data)
 
+    params = {"code": None if code == CODES[0] else code}
+    if code == "NAY":
+        params["group"] = None if group == ALL_GROUPS else group
+        types = [c for c in CATEGORIES if c in (st.session_state.get("event_types") or [])]
+        params["types"] = None if types == CATEGORIES else share.encode_list(types) or share.SEP
+    share.show_share(share.sync(params))
     show_footer(meta)
 
 

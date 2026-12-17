@@ -8,6 +8,7 @@ import pandas as pd
 import streamlit as st
 
 from src.labels_ko import DEVICE_NAME, RECALL_STATUS, ROOT_CAUSE, ko, ko_joined
+from src import share
 from src.recall_links import NO_LINK, event_groups
 from src.ui_common import CODES, LOAD_ERROR, app_dir, load_data, show_footer, show_notice, snapshot_date
 
@@ -119,8 +120,10 @@ def main() -> None:
     meta = data["meta"]
     devices = meta.get("devices", {})
     st.caption(INTRO)
+    share.init("r_code", share.parse_choice(share.param("code"), CODES), CODES[0])  # C23 공유 링크
     code = st.radio("제품코드", CODES, horizontal=True, key="r_code",
                     format_func=lambda c: f"{c} — {ko(devices[c]['device_name'], DEVICE_NAME)}" if c in devices else c)
+    share.show_share(share.sync({"code": None if code == CODES[0] else code}))
     recalls = data["recalls"]
     table = recall_table(recalls, products, code)
     if table.empty:

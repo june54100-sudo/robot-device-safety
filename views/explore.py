@@ -7,6 +7,7 @@ import streamlit as st
 
 from src.labels_ko import DEVICE_NAME, EVENT_TYPE, PROBLEM, YES_NO, ko, ko_joined
 from src.narratives import maude_url
+from src import share
 from src.reports_list import ALL, filter_reports, problem_options
 from src.ui_common import CODES, LOAD_ERROR, app_dir, show_footer, show_notice
 from src.aggregate import CATEGORIES, DEVICE_ORDER
@@ -79,24 +80,47 @@ def main() -> None:
     devices = meta.get("devices", {})
     y_last = int(meta.get("y_last") or df_all["year_received"].max())
 
+    # C23 공유 링크: 링크 값을 위젯 기본값으로(잘못된 값은 기본값). 다른 코드의 링크 값은 쓰지 않는다
+    share.init("x_code", share.parse_choice(share.param("code"), CODES), CODES[0])
     code = st.radio("제품코드", CODES, horizontal=True, key="x_code",
                     format_func=lambda c: f"{c} — {ko(devices[c]['device_name'], DEVICE_NAME)}" if c in devices else c)
     df = df_all[df_all["product_code"] == code]
     y_min, y_max = int(df["year_received"].min()), int(df["year_received"].max())
+    linked = (share.param("code") or CODES[0]) == code
+    q = (lambda v: v) if linked else (lambda v: None)
+    group_options = [ALL]
+    if code == "NAY":
+        present = set(df["device_group"])
+        group_options += [g for g in DEVICE_ORDER if g in present]
+    problems = problem_options(df)
+    share.init(f"x_years_{code}", q(share.parse_years(share.param("from"), share.param("to"), y_min, y_max)),
+               (y_min, y_max))
+    if code == "NAY":
+        share.init("x_group", q(share.parse_choice(share.param("group"), group_options)), ALL)
+    share.init(f"x_types_{code}", q(share.parse_list(share.param("types"), CATEGORIES)), list(CATEGORIES))
+    share.init(f"x_problem_{code}", q(share.parse_choice(share.param("problem"), problems)), None)
 
     c1, c2 = st.columns(2, gap="medium")
-    years = c1.slider("접수 연도(date_received)", y_min, y_max, (y_min, y_max), key=f"x_years_{code}") \
+    years = c1.slider("접수 연도(date_received)", y_min, y_max, key=f"x_years_{code}") \
         if y_min < y_max else (y_min, y_max)
     group = ALL
     if code == "NAY":
-        present = set(df["device_group"])
-        group = c2.selectbox("기기 종류 (브랜드명 묶기 규칙 D-030, 제조사 아님)",
-                             [ALL, *[g for g in DEVICE_ORDER if g in present]], key="x_group")
-    types = st.pills("보고 유형(event_type)", CATEGORIES, selection_mode="multi", default=CATEGORIES,
+        group = c2.selectbox("기기 종류 (브랜드명 묶기 규칙 D-030, 제조사 아님)", group_options, key="x_group")
+    types = st.pills("보고 유형(event_type)", CATEGORIES, selection_mode="multi",
                      key=f"x_types_{code}", format_func=lambda c: ko(c, EVENT_TYPE))
-    problem = st.selectbox("문제 유형", problem_options(df), index=None, key=f"x_problem_{code}",
+    problem = st.selectbox("문제 유형", problems, index=None, key=f"x_problem_{code}",
                            placeholder="전체 (하나를 고르면 그 문제 유형이 적힌 보고만)",
                            format_func=lambda p: f"{ko(p, PROBLEM)} ({p})" if ko(p, PROBLEM) != p else p)
+    years = tuple(int(y) for y in years)
+    picked_types = [c for c in CATEGORIES if c in (types or [])]
+    share.show_share(share.sync({
+        "code": None if code == CODES[0] else code,
+        "from": None if years[0] == y_min else years[0],
+        "to": None if years[1] == y_max else years[1],
+        "group": None if group == ALL else group,
+        "types": None if picked_types == CATEGORIES else share.encode_list(picked_types) or share.SEP,
+        "problem": problem,
+    }))
     if not types:
         st.info(EMPTY_TYPES)
         show_footer(meta)
