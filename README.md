@@ -103,7 +103,7 @@ MVP 화면은 '현황' 페이지가 되었고, 여러 페이지 앱으로 넓혔
 
 정식 판정은 보류했다. 이번 확인은 답을 이미 아는 에이전트 1회의 점검으로, FDA 검색은 중간에 막혔고 대시보드 시간은 코드로 데이터를 추출하는 데 걸린 시간이다. PRD의 `no_answer`는 검색 절차를 끝까지 마친 경우에만 적용되므로, 이번 FDA 응답은 측정표에 입력하지 않았다. 판정 보류와 그 사유는 [D-024](docs/decision_log.md)에 기록했다.
 
-**정식 측정 (C31, 측정 대기):** 사람이 브라우저로 D-021 절차를 질문별 600초 상한으로 수행한다. 측정 전에 FDA 차단 처리를 등록했다(D-056: 검증·차단 페이지는 `no_answer`가 아니며 600초까지 재시도 후 `timed_out`, 차단 사실은 그대로 공개). 절차표는 [docs/c31-measurement-procedure.md](docs/c31-measurement-procedure.md), 기록 양식은 [results/judgment.csv](results/judgment.csv)(6행, 아직 빈 값), 판정 계산은 `scripts/judge.py`(PRD §2 판정식)다. 측정 후 질문별 결과와 사유를 이 절에 그대로 적는다. 측정해도 주장 상한은 같다: 측정자 1인이 답을 미리 아는 상태의 시연이다.
+**정식 측정 (C31, 하지 않음):** 사람이 브라우저로 D-021 절차를 질문별 600초 상한으로 수행하는 측정을 준비했으나(절차표 [docs/c31-measurement-procedure.md](docs/c31-measurement-procedure.md), FDA 차단 처리 D-056, 판정 계산 `scripts/judge.py`) 측정하지 않기로 했다(D-060). 따라서 가설 판정은 **보류**로 남고, 이 앱이 기존 FDA 경로보다 답을 빨리 찾게 해 준다는 주장은 하지 않는다. [results/judgment.csv](results/judgment.csv)는 빈 양식 그대로다. 앱이 주는 것은 속도 주장이 아니라 화면과 내려받는 파일 자체다: 출처가 붙은 조회 화면, 기종 근거 요약(Excel 1장), 검토 열이 있는 리포트.
 
 ## 한계
 
