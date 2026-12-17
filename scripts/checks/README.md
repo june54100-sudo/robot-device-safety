@@ -38,3 +38,4 @@ node scripts/checks/run_all.cjs <url> check21     # 이름 일부로 골라 돌�
 | check35_usability | C35 | 모바일 결과 위치·세부 필터, 리콜 연도별 표, 보유 현황 링크, 현황 공유 링크 위치 |
 | check36_official_roles | C36 | 기종 카드 공식 역할 원문·참고 번역·출처 |
 | check41_ortho | C41·C42 | 정형·신경 로봇 페이지: OLO·HAW 로봇·미분류 건수(ortho_meta.json), 리콜 요약(expected.json), 구역 1–4·코드·플랫폼 선택 |
+| check_review_draft | D-070·C43 | 근거 부록 검토 의견: 새로고침 복원, 조사 범위별 분리, 복원 후 다운로드(PK), 지우기, 저장 실패 안내 |

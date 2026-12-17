@@ -19,8 +19,10 @@ const text = '검토 초안\n원문 확인 <img src=x onerror=alert(1)> & "인�
     await waitForm();
   };
   const field = name => page.getByLabel(name, { exact: true });
+  let passed = 0;  // run_all.cjs는 마지막 'N/M PASS' 줄로 판정한다. 실패는 예외로 끝나 결과 줄이 남지 않는다
   const equal = (actual, expected, name) => {
     if (actual !== expected) throw new Error(name);
+    passed += 1;
     console.log('PASS', name);
   };
   try {
@@ -91,7 +93,9 @@ const text = '검토 초안\n원문 확인 <img src=x onerror=alert(1)> & "인�
     await waitForm();
     await field('최종 검토 의견').fill('storage failure test');
     await page.getByText('이 브라우저에서 자동 저장을 사용할 수 없습니다. 부록을 내려받아 보관하세요.', { exact: true }).waitFor();
+    passed += 1;
     console.log('PASS storage failure is visible');
+    console.log(`\n${passed}/${passed} PASS`);
   } finally {
     clearTimeout(timer);
     await browser.close();
