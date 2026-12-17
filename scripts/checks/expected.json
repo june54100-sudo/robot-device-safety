@@ -1,0 +1,27 @@
+{
+ "fixed": [
+  "안전성 판단 불가 — 이 도구는 FDA에 접수된 보고·리콜 건수만 보여 준다. 보고 수는 발생률이 아니며 보고 관행 변화(예: 2025년 NAY 급증)를 반영할 수 있다.",
+  "event_type은 보고자가 분류한 값이며 기기와의 인과관계를 뜻하지 않는다."
+ ],
+ "fixed_phl": "57건은 통계가 아니다. PHL은 요약 보고(VMSR) 대상 코드라 보고 1건이 여러 사건을 담을 수 있다.",
+ "attribution": "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov)",
+ "totals": {
+  "NAY": 149905,
+  "PHL": 57
+ },
+ "keyword": "instrument",
+ "keyword_nay": 50897,
+ "no_text_nay": 6633,
+ "recalls": {
+  "NAY": 113,
+  "PHL": 3
+ },
+ "kr": {
+  "rows": 201,
+  "institutions": 120,
+  "devices": 218
+ },
+ "card_group": "da Vinci Xi",
+ "card_510k": 22,
+ "card_ifu_pdf": "https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231224.pdf"
+}

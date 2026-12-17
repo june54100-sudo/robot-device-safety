@@ -8,3 +8,7 @@ data/interim/
 .omc/
 
 .vercel
+
+# 공개 URL 체크 스크립트 의존성·결과물
+scripts/checks/node_modules/
+scripts/checks/out/

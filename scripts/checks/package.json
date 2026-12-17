@@ -1,0 +1,7 @@
+{
+  "name": "rds-public-check",
+  "private": true,
+  "description": "C39 public URL regression check (Edge headless via playwright-core)",
+  "scripts": { "check": "node public_check.cjs" },
+  "dependencies": { "playwright-core": "^1.50.0" }
+}
