@@ -45,10 +45,12 @@ def select(at, code, i):
     return at
 
 
-def charts(at):
+def charts(at, *, timeline=False):
     out = []
     for c in [e for e in at.main if getattr(e, "type", None) == "vega_lite_chart"]:
-        out.append([pa.ipc.open_stream(d.data.data).read_all().to_pandas() for d in c.proto.datasets])
+        datasets = [pa.ipc.open_stream(d.data.data).read_all().to_pandas() for d in c.proto.datasets]
+        if any("510(k) 결정" in dataset.columns for dataset in datasets) == timeline:
+            out.append(datasets)
     return out
 
 
@@ -98,6 +100,35 @@ def test_notice_and_hint_without_selection(nay):
     assert all(n in nay.markdown[0].value for n in FIXED)
     assert "리콜 한 건을 고르면" in "\n".join(c.value for c in nay.caption)
     assert charts(nay) == [] and len(nay.get("metric")) == 0
+
+
+@pytest.mark.parametrize("code", ["NAY", "PHL"])
+def test_product_timeline_matches_all_three_snapshots(code, nay):
+    at = nay if code == "NAY" else open_recalls(code)
+    (datasets,) = charts(at, timeline=True)
+    (table,) = datasets
+    entry = json.loads((APP_DIR / "clearances_yearly.json").read_text(encoding="utf-8"))[code]
+    recalls = defaultdict(set)
+    for r in rows("recalls_table.csv"):
+        if r["product_code"] == code and r["event_date_initiated"]:
+            recalls[int(r["event_date_initiated"][:4])].add(r["res_event_number"])
+    reports = defaultdict(int)
+    if code == "NAY":
+        for r in rows("nay_yearly.csv"):
+            reports[int(r["year"])] += int(r["n_reports"])
+    else:
+        for r in rows("phl_cases.csv"):
+            reports[int(r["date_received"][:4])] += 1
+    decisions = {int(year): n for year, n in entry["years"].items()}
+    assert int(table["510(k) 결정"].sum()) == entry["api_total"]
+    assert table.year.tolist() == list(range(min(reports.keys() | recalls.keys() | decisions.keys()),
+                                             max(reports.keys() | recalls.keys() | decisions.keys()) + 1))
+    for row in table.to_dict("records"):
+        year = row["year"]
+        assert row["reports"] == reports.get(year, 0)
+        assert row["리콜 개시"] == len(recalls.get(year, ()))
+        assert row["510(k) 결정"] == decisions.get(year, 0)
+    assert any("인과관계를 뜻하지 않는다" in caption.value for caption in at.caption)
 
 
 def first_index(code, want_link):

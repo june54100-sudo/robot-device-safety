@@ -3,12 +3,15 @@
 리콜 표는 현황 '리콜 목록'과 같은 행·같은 순서. 기기 종류 연결은 D-045(제품 설명 다중 연결, NAY만).
 보고 수는 nay_group_yearly.csv 값 그대로(4범주 합). 리콜과 보고 사이의 원인·시간 관계를 주장하지 않는다.
 """
+import json
+
 import altair as alt
 import pandas as pd
 import streamlit as st
 
 from src.labels_ko import DEVICE_NAME, RECALL_STATUS, ROOT_CAUSE, ko, ko_joined
 from src import share
+from src.device_timeline import annual_counts, timeline_chart
 from src.recall_links import NO_LINK, event_groups
 from src.ui_common import (CODES, HELP_RECALL_GROUP, LOAD_ERROR, app_dir, load_data, recall_scope, show_footer,
                            show_notice,
@@ -23,6 +26,7 @@ LINK_NOTE = ("같은 기기 종류의 보고 건수를 나란히 둘 뿐, 리콜
 NO_LINK_TEXT = "이 리콜의 제품 설명에서 기기 종류를 찾지 못했다('연결 없음'). 보고 수를 나란히 두지 않는다."
 PHL_NOTE = "PHL은 기기 종류 구분이 없어(NAY에만 있음) 보고 수를 나란히 두지 않는다."
 BAR_COLOR, MARK_COLOR = "#257de0", "#e0a100"
+TIMELINE_NOTE = "제품코드와 연도를 기준으로 나란히 표시했다. 개별 허가·리콜·보고 간 연결이나 인과관계를 뜻하지 않는다."
 
 
 def load() -> tuple[dict, pd.DataFrame]:
@@ -30,6 +34,25 @@ def load() -> tuple[dict, pd.DataFrame]:
     data = load_data(base)
     products = pd.read_csv(base / "recall_products.csv", dtype=str, keep_default_na=False)
     return data, products
+
+
+def show_timeline(data: dict, code: str) -> None:
+    st.subheader("510(k) 허가·리콜·보고 타임라인")
+    try:
+        path = app_dir() / "clearances_yearly.json"
+        entry = json.loads(path.read_text(encoding="utf-8"))[code]
+    except (OSError, ValueError, KeyError):
+        st.info("510(k) 스냅샷을 불러올 수 없습니다.")
+        return
+    st.caption(TIMELINE_NOTE)
+    st.caption(
+        f"510(k) 실질적 동등 결정 {entry['api_total']:,}건 · openFDA 갱신일 {entry['last_updated']} · "
+        f"보고·리콜 스냅샷 {snapshot_date(data['meta'])}"
+    )
+    st.caption("막대는 FDA 접수 연도별 보고 건수이며 옅은 막대는 부분 연도입니다. "
+               "기호의 높이는 종류를 구분하며, 기호에 마우스를 올리면 해당 연도의 건수를 볼 수 있습니다.")
+    st.altair_chart(timeline_chart(annual_counts(data, code, entry)), width="stretch", key="recall_code_timeline")
+    st.link_button("openFDA 510(k) 데이터 출처", "https://open.fda.gov/apis/device/510k/")
 
 
 def group_year_totals(group_yearly: pd.DataFrame, group: str) -> pd.DataFrame:
@@ -131,6 +154,7 @@ def main() -> None:
     table = recall_table(recalls, products, code)
     if table.empty:
         st.markdown(NO_RECALLS)
+        show_timeline(data, code)
         show_footer(meta)
         return
     st.markdown(f"**{code} 리콜 {len(table):,}건** (고유 리콜 이벤트, R5) · 스냅샷 {snapshot_date(meta)}")
@@ -154,6 +178,7 @@ def main() -> None:
     else:
         st.caption(SELECT_HINT)
     st.caption("원인·상태는 참고 번역, 사유 요약·제품 설명은 FDA 원문(영어)이다")
+    show_timeline(data, code)
     show_footer(meta)
 
 

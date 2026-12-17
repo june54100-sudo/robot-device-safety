@@ -1,0 +1,53 @@
+{
+  "NAY": {
+    "search": "product_code:\"NAY\" AND (decision_code:\"SE\" OR decision_code:\"SEKD\" OR decision_code:\"SESD\" OR decision_code:\"SESE\" OR decision_code:\"SESK\" OR decision_code:\"SESP\" OR decision_code:\"SESU\")",
+    "api_total": 167,
+    "last_updated": "2026-12-07",
+    "years": {
+      "2000": 1,
+      "2001": 4,
+      "2002": 3,
+      "2003": 1,
+      "2004": 4,
+      "2005": 4,
+      "2006": 3,
+      "2008": 4,
+      "2009": 3,
+      "2010": 1,
+      "2011": 7,
+      "2012": 4,
+      "2013": 4,
+      "2014": 9,
+      "2015": 3,
+      "2016": 8,
+      "2017": 16,
+      "2018": 15,
+      "2019": 8,
+      "2020": 9,
+      "2021": 11,
+      "2022": 6,
+      "2023": 5,
+      "2024": 10,
+      "2025": 16,
+      "2026": 8
+    }
+  },
+  "PHL": {
+    "search": "product_code:\"PHL\" AND (decision_code:\"SE\" OR decision_code:\"SEKD\" OR decision_code:\"SESD\" OR decision_code:\"SESE\" OR decision_code:\"SESK\" OR decision_code:\"SESP\" OR decision_code:\"SESU\")",
+    "api_total": 25,
+    "last_updated": "2026-12-07",
+    "years": {
+      "2016": 4,
+      "2017": 2,
+      "2018": 2,
+      "2019": 2,
+      "2020": 4,
+      "2021": 1,
+      "2022": 3,
+      "2023": 2,
+      "2024": 1,
+      "2025": 2,
+      "2026": 2
+    }
+  }
+}
