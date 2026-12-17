@@ -1,0 +1,143 @@
+"""보고 탐색 페이지 (C21, D-044): 조건으로 좁히기 → 보고 목록 → 한 건의 원문 앞부분과 MAUDE 링크.
+
+data/app/reports_list.parquet 하나만 읽는다(1행 = 보고 1건, R1·R4 적용 후). 건수만 보이고 비율·순위 강조는 없다.
+"""
+import pandas as pd
+import streamlit as st
+
+from src.labels_ko import DEVICE_NAME, EVENT_TYPE, PROBLEM, YES_NO, ko, ko_joined
+from src.narratives import maude_url
+from src.reports_list import ALL, filter_reports, problem_options
+from src.ui_common import CODES, LOAD_ERROR, app_dir, show_footer, show_notice
+from src.aggregate import CATEGORIES, DEVICE_ORDER
+
+TITLE = "보고 탐색"
+INTRO = "조건을 골라 보고를 좁히고, 한 건을 골라 보고자가 쓴 원문 앞부분과 FDA MAUDE 원문 링크를 본다."
+MAX_ROWS = 1_000  # D-044: 목록은 앞 1,000행까지만 그린다
+EMPTY_TYPES = "보고 유형을 하나 이상 고르세요."
+NO_MATCH = "조건에 맞는 보고가 없습니다."
+SELECT_HINT = "목록에서 행을 하나 고르면 아래에 상세가 보입니다."
+TEXT_NOTE = "보고자가 쓴 영어 원문의 앞 300자(번역·요약 없음). 전체는 MAUDE 원문에서 본다"
+
+
+@st.cache_data(show_spinner=False)
+def read_list(path: str, mtime: float) -> pd.DataFrame:
+    return pd.read_parquet(path)
+
+
+def load_list() -> tuple[pd.DataFrame, dict]:
+    import json
+    base = app_dir()
+    path = base / "reports_list.parquet"
+    df = read_list(str(path), path.stat().st_mtime)
+    meta = json.loads((base / "meta.json").read_text(encoding="utf-8"))
+    return df, meta
+
+
+def table_view(rows: pd.DataFrame, code: str) -> pd.DataFrame:
+    view = pd.DataFrame({
+        "date_received": rows["date_received"],
+        "brand_name": rows["brand_name"],
+        "event_category": [ko(c, EVENT_TYPE) for c in rows["event_category"]],
+        "problems": [ko_joined(p, PROBLEM, "; ") for p in rows["problems"]],
+        "summary_report_flag": [ko(str(f), YES_NO) for f in rows["summary_report_flag"]],
+        "mdr_report_key": rows["mdr_report_key"],
+    })
+    if code == "NAY":
+        view.insert(2, "device_group", rows["device_group"].to_numpy())
+    return view.reset_index(drop=True)
+
+
+def show_detail(row: pd.Series, code: str) -> None:
+    with st.container(border=True, key="card_report_detail"):
+        st.markdown(f"**보고 상세 — MDR {row['mdr_report_key']}**")
+        items = [("접수일", row["date_received"]), ("제품코드", code), ("브랜드명", row["brand_name"] or "(없음)")]
+        if code == "NAY":
+            items.append(("기기 종류(D-030)", row["device_group"]))
+        items += [("보고 유형", f"{ko(row['event_category'], EVENT_TYPE)} ({row['event_category']})"),
+                  ("문제 유형", "; ".join(f"{ko(p, PROBLEM)} ({p})" if ko(p, PROBLEM) != p else p
+                                         for p in row["problems"].split("; ") if p) or "(없음)"),
+                  ("요약 보고", ko(str(row["summary_report_flag"]), YES_NO))]
+        st.markdown("\n".join(f"- **{k}:** {v}" for k, v in items))
+        st.caption(TEXT_NOTE)
+        if row["text_head"]:
+            st.text(row["text_head"])  # 원문은 마크다운으로 해석하지 않는다
+        else:
+            st.text("(원문 없음)")
+        st.link_button("MAUDE 원문 보기", maude_url(row["mdr_report_key"], code), icon=":material/open_in_new:")
+
+
+def main() -> None:
+    st.title(TITLE)
+    show_notice()
+    try:
+        df_all, meta = load_list()
+    except Exception:
+        st.error(LOAD_ERROR)
+        return
+    st.caption(INTRO)
+    devices = meta.get("devices", {})
+    y_last = int(meta.get("y_last") or df_all["year_received"].max())
+
+    code = st.radio("제품코드", CODES, horizontal=True, key="x_code",
+                    format_func=lambda c: f"{c} — {ko(devices[c]['device_name'], DEVICE_NAME)}" if c in devices else c)
+    df = df_all[df_all["product_code"] == code]
+    y_min, y_max = int(df["year_received"].min()), int(df["year_received"].max())
+
+    c1, c2 = st.columns(2, gap="medium")
+    years = c1.slider("접수 연도(date_received)", y_min, y_max, (y_min, y_max), key=f"x_years_{code}") \
+        if y_min < y_max else (y_min, y_max)
+    group = ALL
+    if code == "NAY":
+        present = set(df["device_group"])
+        group = c2.selectbox("기기 종류 (브랜드명 묶기 규칙 D-030, 제조사 아님)",
+                             [ALL, *[g for g in DEVICE_ORDER if g in present]], key="x_group")
+    types = st.pills("보고 유형(event_type)", CATEGORIES, selection_mode="multi", default=CATEGORIES,
+                     key=f"x_types_{code}", format_func=lambda c: ko(c, EVENT_TYPE))
+    problem = st.selectbox("문제 유형", problem_options(df), index=None, key=f"x_problem_{code}",
+                           placeholder="전체 (하나를 고르면 그 문제 유형이 적힌 보고만)",
+                           format_func=lambda p: f"{ko(p, PROBLEM)} ({p})" if ko(p, PROBLEM) != p else p)
+    if not types:
+        st.info(EMPTY_TYPES)
+        show_footer(meta)
+        return
+
+    found = filter_reports(df, years, group, list(types), problem)
+    n = len(found)
+    st.markdown(f"**조건에 맞는 보고 {n:,}건**")
+    notes = []
+    if years[1] == y_last:
+        notes.append(f"{y_last}년은 부분 연도(스냅샷까지)")
+    if n > MAX_ROWS:
+        notes.append(f"목록에는 접수일이 최근인 {MAX_ROWS:,}건만 보인다. 조건을 좁히면 나머지도 볼 수 있다")
+    if notes:
+        st.caption(" · ".join(notes))
+    if n == 0:
+        st.info(NO_MATCH)
+        show_footer(meta)
+        return
+
+    shown = found.head(MAX_ROWS).reset_index(drop=True)
+    event = st.dataframe(
+        table_view(shown, code), hide_index=True, width="stretch", height=420,
+        on_select="rerun", selection_mode="single-row", key=f"x_table_{code}",
+        column_config={
+            "date_received": st.column_config.TextColumn("접수일", width=95),
+            "brand_name": st.column_config.TextColumn("브랜드명", width="medium"),
+            "device_group": st.column_config.TextColumn("기기 종류", width=130),
+            "event_category": st.column_config.TextColumn("보고 유형", width=80),
+            "problems": st.column_config.TextColumn("문제 유형", width="medium"),
+            "summary_report_flag": st.column_config.TextColumn("요약 보고", width=70),
+            "mdr_report_key": st.column_config.TextColumn("MDR 번호", width=95),
+        },
+    )
+    picked = event.selection.rows if event is not None and hasattr(event, "selection") else []
+    if picked:
+        show_detail(shown.iloc[picked[0]], code)
+    else:
+        st.caption(SELECT_HINT)
+    st.caption("문제 유형 한국어는 참고 번역이며, 번역이 없는 값은 FDA 원문 그대로 보인다(D-031)")
+    show_footer(meta)
+
+
+main()

@@ -15,6 +15,7 @@ CAN = [
     "수술 로봇(NAY) 보고가 해마다 몇 건 접수됐는지, 어떤 문제 유형이 많이 보고됐는지 보기",
     "리콜이 어떤 원인으로 몇 번 있었는지, 리콜 목록 보기",
     "동력 외골격(PHL) 보고 57건을 한 건씩 보기",
+    "조건(연도·기기 종류·보고 유형·문제 유형)으로 보고를 좁혀 한 건씩 원문 앞부분과 FDA 원문 링크 보기",
     "화면의 표를 Excel 하나로 내려받기",
 ]
 CANNOT = [
@@ -81,6 +82,7 @@ def main() -> None:
 
     st.subheader("어디로 갈까요")
     st.page_link("views/status.py", label="현황: 차트와 표로 보기", icon=":material/bar_chart:")
+    st.page_link("views/explore.py", label="보고 탐색: 조건으로 좁혀 원문 보기", icon=":material/search:")
     st.page_link("views/guide.py", label="읽는 법·용어집: 숫자를 읽기 전에", icon=":material/menu_book:")
     show_footer(data["meta"])
 

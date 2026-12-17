@@ -1,0 +1,189 @@
+"""C21 (D-044): 보고 탐색 페이지.
+
+건수 기대값은 현황 화면이 쓰는 기존 앱 파일(csv/json)에서 만든다. 화면의 '조건에 맞는 보고 N건' = 현황 집계 값.
+"""
+import csv
+import json
+import os
+import re
+from pathlib import Path
+
+import pandas as pd
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from tests.test_app import FIXED
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = str(ROOT / "streamlit_app.py")
+APP_DIR = ROOT / "data" / "app"
+META = json.loads((APP_DIR / "meta.json").read_text(encoding="utf-8"))
+MAUDE = "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id={key}&pc={code}"
+
+
+def rows(name):
+    with open(APP_DIR / name, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def open_explore(app_dir=None):
+    at = AppTest.from_file(SCRIPT, default_timeout=60)
+    if app_dir is not None:
+        os.environ["RDS_APP_DIR"] = str(app_dir)
+    try:
+        at.run()
+        at.switch_page("views/explore.py")
+        at.run()
+    finally:
+        os.environ.pop("RDS_APP_DIR", None)
+    assert not at.exception, at.exception
+    return at
+
+
+def shown_count(at):
+    found = [int(m.group(1).replace(",", "")) for e in at.markdown
+             for m in [re.search(r"조건에 맞는 보고 ([\d,]+)건", e.value)] if m]
+    assert len(found) == 1, [e.value for e in at.markdown]
+    return found[0]
+
+
+def table(at):
+    assert len(at.dataframe) == 1
+    return at.dataframe[0].value
+
+
+@pytest.fixture(scope="module")
+def nay():
+    return open_explore()
+
+
+# ---- 기본 상태 ---------------------------------------------------------------
+
+def test_default_is_nay_all_reports(nay):
+    assert nay.radio(key="x_code").value == "NAY"
+    assert shown_count(nay) == META["totals"]["NAY"]["after_r1"]
+    assert len(table(nay)) == 1000  # D-044: 앞 1,000행만
+    text = "\n".join(c.value for c in nay.caption)
+    assert "1,000건만 보인다" in text and "부분 연도" in text
+
+
+def test_notice_title_and_no_metric(nay):
+    assert [t.value for t in nay.title] == ["보고 탐색"]
+    assert all(n in nay.markdown[0].value for n in FIXED)
+    assert len(nay.get("metric")) == 0
+
+
+def test_list_is_newest_first(nay):
+    df = table(nay)
+    keys = list(zip(df["date_received"], df["mdr_report_key"]))
+    assert keys == sorted(keys, reverse=True)
+    assert list(df.columns) == ["date_received", "brand_name", "device_group", "event_category", "problems",
+                                "summary_report_flag", "mdr_report_key"]
+
+
+# ---- 필터 건수 = 현황 집계 -----------------------------------------------
+
+def test_year_filter_equals_yearly_total():
+    at = open_explore()
+    at.slider(key="x_years_NAY").set_value((2025, 2025)).run()
+    expected = sum(int(r["n_reports"]) for r in rows("nay_yearly.csv") if r["year"] == "2025")
+    assert shown_count(at) == expected
+
+
+@pytest.mark.parametrize("picked", [["Injury"], ["Death", "Other/Unknown"]])
+def test_type_filter_equals_category_totals(picked):
+    at = open_explore()
+    at.button_group(key="x_types_NAY").set_value(picked).run()
+    expected = sum(int(r["n_reports"]) for r in rows("nay_yearly.csv") if r["event_category"] in picked)
+    assert shown_count(at) == expected
+
+
+def test_group_filter_equals_device_table():
+    at = open_explore()
+    group = rows("nay_device_groups.csv")[0]
+    at.selectbox(key="x_group").set_value(group["device_group"]).run()
+    assert shown_count(at) == int(group["n_reports"])
+    assert set(table(at)["device_group"]) == {group["device_group"]}
+
+
+@pytest.mark.parametrize("rank", [0, 2])
+def test_problem_filter_equals_top10(rank):
+    top = rows("nay_top_problems.csv")[rank]
+    at = open_explore()
+    at.selectbox(key="x_problem_NAY").set_value(top["problem"]).run()
+    assert shown_count(at) == int(top["n_reports"])
+
+
+def test_combined_filters_match_independent_count():
+    """연도·기기 종류·보고 유형·문제 유형을 함께: 목록 파일을 토큰 분리로 직접 센 값과 같다."""
+    lst = pd.read_parquet(APP_DIR / "reports_list.parquet")
+    group = rows("nay_device_groups.csv")[0]["device_group"]
+    problem = rows("nay_top_problems.csv")[0]["problem"]
+    m = ((lst["product_code"] == "NAY") & lst["year_received"].between(2023, 2025)
+         & (lst["device_group"] == group) & lst["event_category"].isin(["Malfunction", "Injury"])
+         & lst["problems"].str.split("; ").map(lambda ps: problem in ps))
+    at = open_explore()
+    at.slider(key="x_years_NAY").set_value((2023, 2025))
+    at.selectbox(key="x_group").set_value(group)
+    at.button_group(key="x_types_NAY").set_value(["Malfunction", "Injury"])
+    at.selectbox(key="x_problem_NAY").set_value(problem).run()
+    assert shown_count(at) == int(m.sum())
+
+
+def test_empty_type_selection_shows_info_and_no_table():
+    at = open_explore()
+    at.button_group(key="x_types_NAY").set_value([]).run()
+    assert len(at.dataframe) == 0 and len(at.info) == 1
+
+
+# ---- PHL -------------------------------------------------------------------
+
+def test_phl_lists_all_57_without_group_filter():
+    at = open_explore()
+    at.radio(key="x_code").set_value("PHL").run()
+    assert shown_count(at) == 57 == len(rows("phl_cases.csv"))
+    df = table(at)
+    assert len(df) == 57 and "device_group" not in df.columns
+    assert sorted(df["date_received"]) == sorted(r["date_received"] for r in rows("phl_cases.csv"))
+    assert all(s.key != "x_group" for s in at.selectbox)
+
+
+# ---- 상세 ------------------------------------------------------------------
+
+def test_row_selection_shows_detail_text_and_maude_link():
+    at = open_explore()
+    first = table(at).iloc[0]
+    at.session_state["x_table_NAY"] = {"selection": {"rows": [0], "columns": [], "cells": []}}
+    at.run()
+    assert any(f"보고 상세 — MDR {first['mdr_report_key']}" in m.value for m in at.markdown)
+    lst = pd.read_parquet(APP_DIR / "reports_list.parquet").set_index("mdr_report_key")
+    text = lst.loc[first["mdr_report_key"], "text_head"] or "(원문 없음)"
+    assert [t.value for t in at.text] == [text]
+    links = at.get("link_button")
+    assert [b.proto.url for b in links] == [MAUDE.format(key=first["mdr_report_key"], code="NAY")]
+
+
+def test_no_selection_shows_hint(nay):
+    assert "행을 하나 고르면" in "\n".join(c.value for c in nay.caption)
+    assert len(nay.get("link_button")) == 0
+
+
+# ---- 오류 상태 ---------------------------------------------------------------
+
+def test_missing_list_file_shows_one_error(tmp_path):
+    (tmp_path / "meta.json").write_text(json.dumps(META), encoding="utf-8")
+    at = open_explore(tmp_path)
+    assert len(at.error) == 1 and len(at.dataframe) == 0
+
+
+# ---- filter_reports 단위 -------------------------------------------------------
+
+def test_problem_match_is_exact_token():
+    from src.reports_list import filter_reports
+    df = pd.DataFrame({"year_received": [2024] * 4, "event_category": ["Injury"] * 4, "device_group": ["g"] * 4,
+                       "problems": ["Break", "Breakage", "Arcing; Break", "Fall (x)"],
+                       "date_received": ["2024-01-01"] * 4, "mdr_report_key": ["1", "2", "3", "4"]})
+    got = filter_reports(df, (2024, 2024), "전체", ["Injury"], "Break")
+    assert sorted(got["mdr_report_key"]) == ["1", "3"]
+    assert list(filter_reports(df, (2024, 2024), "전체", ["Injury"], "Fall (x)")["mdr_report_key"]) == ["4"]
+    assert filter_reports(df, (2025, 2025), "전체", ["Injury"], None).empty

@@ -23,7 +23,7 @@ KEY_LEN = 200       # 묶음 키 길이 (D-038)
 REP_LEN = 300       # 대표 원문 표시 길이 (D-038)
 TOP_GROUPS = 10     # 단위별 행으로 두는 원문 묶음 수 (D-038)
 ROW_GROUP, ROW_OTHER, ROW_NONE = "group", "other", "none"
-MAUDE_URL = "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id={key}&pc=NAY"
+MAUDE_URL = "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id={key}&pc={code}"
 COLUMNS = ["problem", "year", "row_type", "group_rank", "n_reports", "n_groups",
            "rep_mdr_report_key", "rep_date_received", "rep_text"]
 
@@ -50,8 +50,8 @@ def rep_text(text: str) -> str:
     return text if len(text) <= REP_LEN else text[:REP_LEN] + "…"
 
 
-def maude_url(mdr_report_key) -> str:
-    return MAUDE_URL.format(key=mdr_report_key)
+def maude_url(mdr_report_key, code: str = "NAY") -> str:
+    return MAUDE_URL.format(key=mdr_report_key, code=code)
 
 
 def narrative_frame(records: Iterable[dict], keys: set[str]) -> pd.DataFrame:
