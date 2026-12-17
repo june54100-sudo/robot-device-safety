@@ -43,6 +43,25 @@ const text = '검토 초안\n원문 확인 <img src=x onerror=alert(1)> & "인�
     equal(await field('최종 검토 의견').inputValue(), '', 'different products have separate drafts');
     await open('PHL', 2020);
     equal(await field('최종 검토 의견').inputValue(), text, 'returning to scope restores its draft');
+    const [draftFile] = await Promise.all([
+      page.waitForEvent('download'), page.getByRole('button', { name: '초안 파일 내려받기', exact: true }).click(),
+    ]);
+    const draftPath = OUT + 'review_transfer.json';
+    await draftFile.saveAs(draftPath);
+    const otherContext = await browser.newContext();
+    try {
+      const other = await otherContext.newPage();
+      await other.goto(`${base}/appendix?code=NAY&from=2021&to=2026`);
+      await other.waitForFunction(() => document.getElementById('evidence-review-form')?.dataset.draftReady === 'true');
+      equal(await other.getByLabel('최종 검토 의견', { exact: true }).inputValue(), '', 'new browser context starts empty');
+      await other.locator('[data-import-draft]').setInputFiles(draftPath);
+      await other.getByText('초안 파일을 불러와 이 브라우저에 저장했습니다.', { exact: true }).waitFor({ timeout: 30000 });
+      equal(await other.getByLabel('최종 검토 의견', { exact: true }).inputValue(), text, 'draft opens on another browser context');
+      equal(await other.getByLabel('승인 상태', { exact: true }).inputValue(), '검토 중', 'import restores approval state');
+      equal(new URL(other.url()).searchParams.get('from'), '2020', 'import opens original scope');
+    } finally {
+      await otherContext.close();
+    }
     const downloaded = new Promise(resolve => {
       page.once('download', resolve);
       context.once('page', popup => popup.once('download', resolve));

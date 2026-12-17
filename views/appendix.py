@@ -43,12 +43,15 @@ def review_download_form(scope: Scope) -> str:
         background:white;color:#142c39;font:inherit}}
     .evidence-review-form button {{margin-top:22px;padding:12px 18px;background:#087f79;color:white;
       border:0;border-radius:6px;font:inherit;cursor:pointer}}
-    .evidence-review-form button[data-clear-draft] {{background:white;color:#142c39;border:1px solid #abbcc4;margin-left:12px}}
+    .evidence-review-form button[type=button] {{background:white;color:#142c39;border:1px solid #abbcc4;margin-left:12px}}
     </style>
     <form id="evidence-review-form" class="evidence-review-form" action="{APPENDIX_PATH}" method="post" target="_blank" accept-charset="UTF-8" autocomplete="off">
       {hidden}<div class="evidence-review-fields">{''.join(fields)}</div>
       <p data-draft-status role="status" aria-live="polite">이 브라우저에 자동 저장됩니다.</p>
       <button type="submit">검토 의견 포함해 부록 내려받기 (Excel)</button>
+      <button type="button" data-export-draft>초안 파일 내려받기</button>
+      <button type="button" data-open-draft>초안 파일 열기</button>
+      <input type="file" data-import-draft accept=".json,application/json" hidden>
       <button type="button" data-clear-draft>저장된 의견 지우기</button>
     </form><script>{script}</script>'''
 
@@ -58,8 +61,8 @@ def show_review_download(inputs: dict, scope: Scope):
     st.caption("아래 내용은 부록의 ‘검토 의견’ 시트에 포함됩니다. 근거 번호를 적으면 해당 보고·리콜과 연결해 검토할 수 있습니다. "
                "항목별 최대 3,000자이며 빈 항목도 내려받을 수 있습니다.")
     if os.environ.get(REPORT_ROUTE_ENV) == "1":
-        st.caption("기기·기간별로 이 브라우저에 자동 저장하며 새로고침 후 복원합니다. "
-                   "다른 기기나 브라우저에서 사용할 때는 내려받은 부록을 보관하세요.")
+        st.caption("기기·기간별로 이 브라우저에 자동 저장합니다. 다른 기기에서 이어서 작성하려면 "
+                   "‘초안 파일 내려받기’로 파일을 옮긴 뒤 ‘초안 파일 열기’를 누르세요. 초안 파일에는 입력한 의견이 담깁니다.")
         st.html(review_download_form(scope), unsafe_allow_javascript=True)
     else:
         review = {}
