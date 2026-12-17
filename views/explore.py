@@ -17,7 +17,8 @@ INTRO = "조건을 골라 보고를 좁히고, 한 건을 골라 보고자가 �
 MAX_ROWS = 1_000  # D-044: 목록은 앞 1,000행까지만 그린다
 EMPTY_TYPES = "보고 유형을 하나 이상 고르세요."
 NO_MATCH = "조건에 맞는 보고가 없습니다."
-SELECT_HINT = "목록에서 행을 하나 고르면 아래에 상세가 보입니다."
+RESET_LABEL = "필터 초기화"
+SELECT_HINT ="목록에서 행을 하나 고르면 아래에 상세가 보입니다."
 TEXT_NOTE = "보고자가 쓴 영어 원문의 앞 300자(번역·요약 없음). 전체는 MAUDE 원문에서 본다"
 
 
@@ -66,6 +67,14 @@ def show_detail(row: pd.Series, code: str) -> None:
         else:
             st.text("(원문 없음)")
         st.link_button("MAUDE 원문 보기", maude_url(row["mdr_report_key"], code), icon=":material/open_in_new:")
+
+
+def reset_button(defaults: dict) -> None:
+    """빈 결과일 때만: 이 제품코드의 필터를 처음 값으로 되돌린다(C27). 제품코드는 그대로."""
+    def reset() -> None:
+        for key, value in defaults.items():
+            st.session_state[key] = value
+    st.button(RESET_LABEL, on_click=reset, icon=":material/restart_alt:", key="x_reset")
 
 
 def main() -> None:
@@ -122,8 +131,12 @@ def main() -> None:
         "types": None if picked_types == CATEGORIES else share.encode_list(picked_types) or share.SEP,
         "problem": problem,
     }))
+    defaults = {f"x_years_{code}": (y_min, y_max), f"x_types_{code}": list(CATEGORIES), f"x_problem_{code}": None}
+    if code == "NAY":
+        defaults["x_group"] = ALL
     if not types:
         st.info(EMPTY_TYPES)
+        reset_button(defaults)
         show_footer(meta)
         return
 
@@ -139,6 +152,7 @@ def main() -> None:
         st.caption(" · ".join(notes))
     if n == 0:
         st.info(NO_MATCH)
+        reset_button(defaults)
         show_footer(meta)
         return
 

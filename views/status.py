@@ -15,7 +15,7 @@ from src.report_xlsx import MIME, build_report
 from src import share
 from src.ui_common import (CODES, HELP_DEVICE_GROUP, LOAD_ERROR, NOTICE_ASR, NOTICE_PHL, REPORT_HELP, REPORT_NOTICES,
                            REPORT_PATH,
-                           REPORT_ROUTE_ENV, app_dir, load_data, report_filename, show_footer, show_notice,
+                           REPORT_ROUTE_ENV, app_dir, load_data, recall_scope, report_filename, show_footer, show_notice,
                            snapshot_date)
 
 CATEGORIES = ["Malfunction", "Injury", "Death", "Other/Unknown"]
@@ -400,6 +400,7 @@ def show_recall_table(data: dict, code: str) -> None:
         st.markdown(NO_RECALLS)
         return
     st.markdown("리콜 표")
+    st.caption(recall_scope(rows, code, data["meta"]))
     table = rows[RECALL_COLUMNS].reset_index(drop=True)
     table["root_cause_display"] = [ko_joined(c, ROOT_CAUSE, " / ") for c in table["root_cause_display"]]
     table["recall_status"] = [ko(s, RECALL_STATUS) for s in table["recall_status"]]

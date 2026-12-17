@@ -93,6 +93,16 @@ def snapshot_date(meta: dict) -> str:
     return max(v["fetched_at"] for v in meta["snapshot"].values() if v.get("fetched_at"))[:10]
 
 
+def recall_scope(rows, code: str, meta: dict) -> str:
+    """리콜 목록이 무엇을 담고 있는지 한 줄로(C27). rows = 그 제품코드의 리콜 표 행."""
+    dates = sorted(d for d in rows["event_date_initiated"] if d)
+    span = f"개시일 {dates[0]} – {dates[-1]}" if dates else "개시일 없음"
+    updated = meta.get("snapshot", {}).get(f"recall/{code}", {}).get("last_updated", "?")
+    return (f"범위: openFDA 리콜 중 제품코드 {code}가 붙은 리콜 전부, 상태 무관(진행 중·완료·종료 포함) · "
+            f"{span} · 고유 리콜 이벤트 {rows['res_event_number'].nunique():,}건 · 리콜 갱신일 {updated}. "
+            "다른 제품코드로 등록된 리콜은 들어 있지 않다")
+
+
 def report_filename(snapshot: str) -> str:
     return f"robot-device-safety_{snapshot}.xlsx"
 

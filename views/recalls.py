@@ -10,7 +10,8 @@ import streamlit as st
 from src.labels_ko import DEVICE_NAME, RECALL_STATUS, ROOT_CAUSE, ko, ko_joined
 from src import share
 from src.recall_links import NO_LINK, event_groups
-from src.ui_common import (CODES, HELP_RECALL_GROUP, LOAD_ERROR, app_dir, load_data, show_footer, show_notice,
+from src.ui_common import (CODES, HELP_RECALL_GROUP, LOAD_ERROR, app_dir, load_data, recall_scope, show_footer,
+                           show_notice,
                            snapshot_date)
 
 TITLE = "리콜"
@@ -133,6 +134,7 @@ def main() -> None:
         show_footer(meta)
         return
     st.markdown(f"**{code} 리콜 {len(table):,}건** (고유 리콜 이벤트, R5) · 스냅샷 {snapshot_date(meta)}")
+    st.caption(recall_scope(recalls[recalls["product_code"] == code], code, meta))
     event = st.dataframe(
         table, hide_index=True, width="stretch", height=380, on_select="rerun", selection_mode="single-row",
         key=f"r_table_{code}",
