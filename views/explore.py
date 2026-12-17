@@ -2,6 +2,8 @@
 
 data/app/reports_list.parquet 하나만 읽는다(1행 = 보고 1건, R1·R4 적용 후). 건수만 보이고 비율·순위 강조는 없다.
 """
+import re
+
 import pandas as pd
 import streamlit as st
 
@@ -108,6 +110,8 @@ def main() -> None:
         share.init("x_group", q(share.parse_choice(share.param("group"), group_options)), ALL)
     share.init(f"x_types_{code}", q(share.parse_list(share.param("types"), CATEGORIES)), list(CATEGORIES))
     share.init(f"x_problem_{code}", q(share.parse_choice(share.param("problem"), problems)), None)
+    keyword_key = f"x_keyword_{code}"
+    share.init(keyword_key, q(share.param("q")), "")
 
     c1, c2 = st.columns(2, gap="medium")
     years = c1.slider("접수 연도(date_received)", y_min, y_max, key=f"x_years_{code}") \
@@ -121,6 +125,10 @@ def main() -> None:
     problem = st.selectbox("문제 유형", problems, index=None, key=f"x_problem_{code}",
                            placeholder="전체 (하나를 고르면 그 문제 유형이 적힌 보고만)",
                            format_func=lambda p: f"{ko(p, PROBLEM)} ({p})" if ko(p, PROBLEM) != p else p)
+    keyword = st.text_input(
+        "원문 키워드", key=keyword_key,
+        help="보고자가 쓴 영어 원문의 앞 300자에서 대소문자를 구분하지 않고 입력한 문자열을 찾습니다.",
+    ).strip()
     years = tuple(int(y) for y in years)
     picked_types = [c for c in CATEGORIES if c in (types or [])]
     share.show_share(share.sync({
@@ -130,8 +138,10 @@ def main() -> None:
         "group": None if group == ALL else group,
         "types": None if picked_types == CATEGORIES else share.encode_list(picked_types) or share.SEP,
         "problem": problem,
+        "q": keyword,
     }))
     defaults = {f"x_years_{code}": (y_min, y_max), f"x_types_{code}": list(CATEGORIES), f"x_problem_{code}": None}
+    defaults[keyword_key] = ""
     if code == "NAY":
         defaults["x_group"] = ALL
     if not types:
@@ -141,6 +151,9 @@ def main() -> None:
         return
 
     found = filter_reports(df, years, group, list(types), problem)
+    pattern = re.compile(re.escape(keyword), re.IGNORECASE) if keyword else None
+    if pattern:
+        found = found[found["text_head"].str.contains(pattern, na=False)]
     n = len(found)
     st.markdown(f"**조건에 맞는 보고 {n:,}건**")
     notes = []
@@ -157,10 +170,18 @@ def main() -> None:
         return
 
     shown = found.head(MAX_ROWS).reset_index(drop=True)
+    table = table_view(shown, code)
+    if pattern:
+        evidence = []
+        for original in shown["text_head"]:
+            match = pattern.search(original)
+            start, end = match.span()
+            evidence.append(f"{original[max(0, start - 30):start]}【{match[0]}】{original[end:end + 30]}")
+        table["keyword_match"] = evidence
     event = st.dataframe(
-        table_view(shown, code), hide_index=True, width="stretch", height=420,
+        table, hide_index=True, width="stretch", height=420,
         on_select="rerun", selection_mode="single-row",
-        key=table_key(code, years, group, picked_types, problem),
+        key=table_key(code, years, group, picked_types, problem, keyword),
         column_config={
             "date_received": st.column_config.TextColumn("접수일", width=95),
             "brand_name": st.column_config.TextColumn("브랜드명", width="medium"),
@@ -169,6 +190,7 @@ def main() -> None:
             "problems": st.column_config.TextColumn("문제 유형", width="medium"),
             "summary_report_flag": st.column_config.TextColumn("요약 보고", width=70),
             "mdr_report_key": st.column_config.TextColumn("MDR 번호", width=95),
+            "keyword_match": st.column_config.TextColumn("원문 일치 구절", width="large"),
         },
     )
     picked = event.selection.rows if event is not None and hasattr(event, "selection") else []

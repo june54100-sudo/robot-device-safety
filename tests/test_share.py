@@ -157,3 +157,33 @@ def test_recalls_link_code_and_invalid():
     at = open_with("views/recalls.py", code="bad")
     assert at.radio(key="r_code").value == "NAY"
     assert dict(at.query_params) == {}
+
+def test_explore_keyword_matches_snapshot_and_shows_evidence():
+    keyword = "  InStRuMeNt  "
+    at = open_with("views/explore.py", code="NAY", types="Injury", q=keyword)
+    reports = pd.read_parquet(APP_DIR / "reports_list.parquet")
+    candidates = reports[(reports.product_code == "NAY") & (reports.event_category == "Injury")]
+    expected = candidates[candidates.text_head.map(lambda value: "instrument" in value.lower())]
+    expected = expected.sort_values(["date_received", "mdr_report_key"], ascending=False)
+    assert 0 < len(expected) < len(candidates)
+    assert count(at) == len(expected)
+    assert dict(at.query_params) == {"types": "Injury", "q": "InStRuMeNt"}
+    table = at.dataframe[0].value
+    assert table.mdr_report_key.tolist() == expected.head(1000).mdr_report_key.tolist()
+    assert table["keyword_match"].str.contains("instrument", case=False, regex=False).all()
+
+
+def test_explore_blank_keyword_preserves_list_and_reset_clears_query():
+    at = open_with("views/explore.py", code="PHL")
+    original = at.dataframe[0].value.copy()
+    keyword = at.text_input(key="x_keyword_PHL")
+    keyword.set_value("   ").run()
+    pd.testing.assert_frame_equal(at.dataframe[0].value, original)
+    assert dict(at.query_params) == {"code": "PHL"}
+    at.text_input(key="x_keyword_PHL").set_value(".*").run()
+    reports = pd.read_parquet(APP_DIR / "reports_list.parquet")
+    assert count(at) == sum(".*" in value for value in reports.loc[reports.product_code == "PHL", "text_head"])
+    next(button for button in at.button if button.key == "x_reset").click().run()
+    assert at.text_input(key="x_keyword_PHL").value == ""
+    assert dict(at.query_params) == {"code": "PHL"}
+    pd.testing.assert_frame_equal(at.dataframe[0].value, original)
