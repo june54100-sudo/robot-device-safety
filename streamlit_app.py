@@ -32,6 +32,7 @@ NOTICE_PHL = (
     "57건은 통계가 아니다. PHL은 요약 보고(VMSR) 대상 코드라 "
     "보고 1건이 여러 사건을 담을 수 있다."
 )
+REPORT_NOTICES = [NOTICE_SAFETY, NOTICE_EVENT_TYPE, NOTICE_ASR, NOTICE_PHL]  # 리포트 안내 시트 (D-037)
 NOTICE_CAUSES = "한 리콜이 여러 원인에 들어갈 수 있어 합이 리콜 수보다 클 수 있다"
 NO_RECALLS = "해당 없음(리콜 0건)"
 PROBLEM_YEAR_TITLE = "문제 유형 × 접수 연도 (NAY)"
@@ -116,6 +117,15 @@ def yearly_totals(yearly: pd.DataFrame) -> pd.DataFrame:
 
 def year_label(year: str, partial: str) -> str:
     return f"{year}*" if partial == "True" else year
+
+
+REPORT_ROUTE_ENV = "RDS_REPORT_ROUTE"  # app.py(ASGI)가 1로 설정 (D-043)
+REPORT_PATH = "/report.xlsx"
+REPORT_HELP = "NAY·PHL 전 구역 표 + 규칙 + 고정 문구·출처. 한국어 열은 참고 번역, 원문 열 포함"
+
+
+def report_filename(snapshot: str) -> str:
+    return f"robot-device-safety_{snapshot}.xlsx"
 
 
 def snapshot_date(meta: dict) -> str:
@@ -532,17 +542,22 @@ def main() -> None:
     )
     show_header(data, code)
     # C17 (D-037): 화면의 모든 구역(NAY·PHL)을 한 Excel로. 누를 때만 만들고 앱을 다시 그리지 않는다.
+    # C17b (D-043): ASGI 배포에서는 서버 메모리(/media) 대신 app.py의 /report.xlsx 경로로 받는다.
     snap = snapshot_date(meta)
-    st.download_button(
-        "리포트 내보내기 (Excel)",
-        data=partial(build_report, data, [NOTICE_SAFETY, NOTICE_EVENT_TYPE, NOTICE_ASR, NOTICE_PHL], snap),
-        file_name=f"robot-device-safety_{snap}.xlsx",
-        mime=MIME,
-        on_click="ignore",
-        icon=":material/download:",
-        key="report_xlsx",
-        help="NAY·PHL 전 구역 표 + 규칙 + 고정 문구·출처. 한국어 열은 참고 번역, 원문 열 포함",
-    )
+    if os.environ.get(REPORT_ROUTE_ENV) == "1":
+        st.link_button("리포트 내보내기 (Excel)", REPORT_PATH, icon=":material/download:", key="report_xlsx",
+                       help=REPORT_HELP)
+    else:
+        st.download_button(
+            "리포트 내보내기 (Excel)",
+            data=partial(build_report, data, REPORT_NOTICES, snap),
+            file_name=report_filename(snap),
+            mime=MIME,
+            on_click="ignore",
+            icon=":material/download:",
+            key="report_xlsx",
+            help=REPORT_HELP,
+        )
     _section_no[0] = 0
     _group[0] = None
 
@@ -589,4 +604,5 @@ def main() -> None:
     st.caption("문제 유형·리콜 원인·상태 등의 한국어는 이해를 돕는 참고 번역이며 FDA 공식 번역이 아니다(D-031)")
 
 
-main()
+if __name__ == "__main__":  # app.py가 import할 때는 화면을 그리지 않는다 (D-043)
+    main()

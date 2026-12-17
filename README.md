@@ -72,7 +72,7 @@ Q1의 증가(2024년 12,872건 → 2025년 49,306건, +36,434건)가 어떤 보�
 
 ### 리포트 내보내기 (D-037)
 
-화면 위 **리포트 내보내기 (Excel)** 버튼은 NAY·PHL 전 구역 표를 xlsx 파일 하나로 내려 준다. 시트 번호는 화면 구역 번호와 같다. 안내 시트에 스냅샷 날짜·고정 문구·출처를, 규칙 시트에 R1–R7과 D-029~031 요약을 담는다. 한국어 열은 참고 번역이며 원문 열을 함께 둔다. 차트 이미지는 넣지 않는다.
+화면 위 **리포트 내보내기 (Excel)** 버튼은 NAY·PHL 전 구역 표를 xlsx 파일 하나로 내려 준다. 시트 번호는 화면 구역 번호와 같다. 안내 시트에 스냅샷 날짜·고정 문구·출처를, 규칙 시트에 R1–R7과 D-029~031 요약을 담는다. 한국어 열은 참고 번역이며 원문 열을 함께 둔다. 차트 이미지는 넣지 않는다. 배포(ASGI)에서는 버튼이 `/report.xlsx` 경로로 연결되어 요청 때마다 같은 파일을 만든다(D-043, 서버리스에서 Streamlit 다운로드 파일이 사라지는 문제 대응). `streamlit run` 로컬 실행에서는 기존 다운로드 버튼을 쓴다.
 
 ### 원문 묶음 보기 (D-038, D-039)
 
@@ -99,7 +99,7 @@ uv run --no-project --with-requirements requirements.txt python -m pytest -q
 uv run --no-project --with-requirements requirements.txt streamlit run streamlit_app.py
 ```
 
-C9 준비 시점의 새 로컬 클론에서 테스트 62개가 통과했다. C19 이후 로컬 전체 테스트는 155개 통과. Git에 포함되지 않는 `data/raw/`와 `data/processed/`가 필요한 검사 2개는 건너뛰었다.
+C9 준비 시점의 새 로컬 클론에서 테스트 62개가 통과했다. C17b 이후 로컬 전체 테스트는 161개 통과. Git에 포함되지 않는 `data/raw/`와 `data/processed/`가 필요한 검사 2개는 건너뛰었다.
 
 - 기획: [docs/prd.md](docs/prd.md) (운영 기준, Day 1 고정) · [제출본 PRD](docs/prd-submission.md) (같은 범위를 제출용으로 정리)
 - 결정 기록: [docs/decision_log.md](docs/decision_log.md)
