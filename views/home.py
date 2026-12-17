@@ -84,6 +84,7 @@ def main() -> None:
     st.page_link("views/status.py", label="현황: 차트와 표로 보기", icon=":material/bar_chart:")
     st.page_link("views/explore.py", label="보고 탐색: 조건으로 좁혀 원문 보기", icon=":material/search:")
     st.page_link("views/recalls.py", label="리콜: 한 건씩 상세 보기", icon=":material/assignment_return:")
+    st.page_link("views/kr_holdings.py", label="국내 보유 현황: 심평원 신고 기준 로봇수술기", icon=":material/local_hospital:")
     st.page_link("views/guide.py", label="읽는 법·용어집: 숫자를 읽기 전에", icon=":material/menu_book:")
     show_footer(data["meta"])
 

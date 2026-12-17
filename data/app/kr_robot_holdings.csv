@@ -1,0 +1,202 @@
+institution_id,institution_name,institution_type,sido,sigungu,model_raw,model_code,model_label,permit_no,n_devices
+JDQ4MTYyMiM3MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQ0NjEwMDIjODEjJDEjJDIjJDgz,화순전남대학교병원,상급종합병원,전라남도,화순군,"da Vinci S Surgical System, Model: IS2000, EndoWrist Instruments, InSite Vision System and Endoscope",IS2000,da Vinci S,수허09-13호,1
+JDQ4MTYyMiM1MSMkMSMkOCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjEyMjIjODEjJDEjJDIjJDgz,충북대학교병원,상급종합병원,충청북도,청주시 서원구,"da Vinci S Surgical System, Model: IS2000, EndoWrist Instruments, InSite Vision System and Endoscope",IS2000,da Vinci S,수허09-13호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQyNjEwMDIjNDEjJDEjJDgjJDgz,차의과학대학교분당차병원,종합병원,경기도,성남시 분당구,"da Vinci Si Surgical System, Model IS3000 Intuitive Surgical da Vinci Si Endoscopic Instrument Control System and accessories",IS3000,da Vinci Si,수허09-1358호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEyMjIjNDEjJDEjJDgjJDgz,부산대학교병원,상급종합병원,부산광역시,서구,"da Vinci Si Surgical System, Model IS3000 Intuitive Surgical da Vinci Si Endoscopic Instrument Control System and accessories",IS3000,da Vinci Si,수허09-1358호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjEwMDIjNTEjJDEjJDIjJDgz,중앙대학교병원,상급종합병원,서울특별시,동작구,"da Vinci Si Surgical System, Model IS3000 Intuitive Surgical da Vinci Si Endoscopic Instrument Control System and accessories",IS3000,da Vinci Si,수허09-1358호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjEwMDIjNzEjJDEjJDgjJDgz,학교법인 고려중앙학원 고려대학교의과대학부속병원(안암병원),상급종합병원,서울특별시,성북구,"da Vinci Si Surgical System, Model IS3000 Intuitive Surgical da Vinci Si Endoscopic Instrument Control System and accessories",IS3000,da Vinci Si,수허09-1358호,1
+JDQ4MTYyMiM1MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQ0NjEwMDIjNDEjJDEjJDgjJDgz,강릉아산병원,상급종합병원,강원특별자치도,강릉시,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjE4MzIjNjEjJDEjJDQjJDgz,연세대학교 원주세브란스기독병원,상급종합병원,강원특별자치도,원주시,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjEyMjIjNjEjJDEjJDAjJDgz,한림대학교춘천성심병원,종합병원,강원특별자치도,춘천시,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjEwMDIjODEjJDEjJDIjJDgz,가톨릭대학교 성빈센트병원,상급종합병원,경기도,수원시 팔달구,IS4000,IS4000,da Vinci Xi,수허14-2817호,2
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjEwMDIjNDEjJDEjJDQjJDgz,가톨릭대학교부천성모병원,종합병원,경기도,부천시 원미구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQ0NjEwMDIjNjEjJDEjJDQjJDgz,가톨릭대학교의정부성모병원,종합병원,경기도,의정부시,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQzNjEwMDIjNTEjJDEjJDIjJDgz,고려대학교의과대학부속안산병원,상급종합병원,경기도,안산시 단원구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5MiQzNjE0ODEjNDEjJDEjJDgjJDgz,국립암센터,종합병원,경기도,고양시 일산동구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4MiQzNjE4MzIjODEjJDEjJDIjJDgz,국민건강보험공단일산병원,종합병원,경기도,고양시 일산동구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQ0NjE0ODEjNDEjJDEjJDgjJDgz,동국대학교일산불교병원,종합병원,경기도,고양시 일산동구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkMTMkMzgxMTkxIzExIyQxIyQzIyQ4MiQyNjE4MzIjNTEjJDEjJDIjJDgz,동국대학교일산불교한방병원,한방병원,경기도,고양시 일산동구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQyNjEwMDIjNTEjJDEjJDYjJDgz,분당서울대학교병원,상급종합병원,경기도,성남시 분당구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQyNjEwMDIjNTEjJDEjJDYjJDgz,분당서울대학교병원,상급종합병원,경기도,성남시 분당구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5MiQzNjEyMjIjNzEjJDEjJDgjJDgz,순천향대학교부속부천병원,상급종합병원,경기도,부천시 원미구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjE4MzIjNTEjJDEjJDYjJDgz,아주대학교병원,상급종합병원,경기도,수원시 영통구,IS4000,IS4000,da Vinci Xi,수허14-2817호,2
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjE4MzIjNTEjJDEjJDYjJDgz,아주대학교병원,상급종합병원,경기도,수원시 영통구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQyNjE4MzIjNDEjJDEjJDgjJDgz,연세대학교 의과대학 용인세브란스병원,종합병원,경기도,용인시 기흥구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQzNjE4MzIjNjEjJDEjJDgjJDgz,의료법인명지의료재단명지병원,종합병원,경기도,고양시 덕양구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQ3IyQwMCQzNjE4MzIjNTEjJDEjJDIjJDgz,의료법인성광의료재단일산차병원,종합병원,경기도,고양시 일산동구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ3OSQ0NjE0ODEjODEjJDEjJDYjJDgz,의료법인우리의료재단김포우리병원,종합병원,경기도,김포시,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ2MiQzNjE0ODEjNjEjJDEjJDQjJDgz,중앙대학교광명병원,종합병원,경기도,광명시,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQyNjEwMDIjNDEjJDEjJDgjJDgz,차의과학대학교분당차병원,종합병원,경기도,성남시 분당구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ2MiQyNjEwMDIjNDEjJDEjJDgjJDgz,학교법인 을지학원 의정부을지대학교병원,종합병원,경기도,의정부시,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ3OSQ0NjEwMDIjNzEjJDEjJDgjJDgz,한림대학교동탄성심병원,종합병원,경기도,화성시,"Model IS4000(380677,380652,381121,372340,951300,372601)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4MiQyNjEyMjIjNzEjJDEjJDgjJDgz,한림대학교성심병원,상급종합병원,경기도,안양시 동안구,"Model IS4000(380677,380652,381121,372340,951300,372601)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQyNjE4MzIjODEjJDEjJDIjJDgz,한양대학교구리병원,종합병원,경기도,구리시,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ4OSQyNjEyMjIjNzEjJDEjJDgjJDgz,효산의료재단 지샘병원,종합병원,경기도,군포시,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjEwMDIjNjEjJDEjJDQjJDgz,경상국립대학교병원,상급종합병원,경상남도,진주시,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQyNjE0ODEjODEjJDEjJDYjJDgz,양산부산대학교병원,상급종합병원,경상남도,양산시,"Model IS4000(380677,380652,381121,372340,951300,372601)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4MiQyNjE4MzIjNDEjJDEjJDgjJDgz,창원경상국립대학교병원,종합병원,경상남도,창원시 성산구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQyNjEyMjIjNjEjJDEjJDQjJDgz,학교법인성균관대학삼성창원병원,상급종합병원,경상남도,창원시 마산회원구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjEwMDIjNDEjJDEjJDgjJDgz,의료법인한성재단포항세명기독병원,종합병원,경상북도,포항시 남구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM3MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjE4MzIjNzEjJDEjJDgjJDgz,광주보훈병원,종합병원,광주광역시,광산구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM3MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEyMjIjNDEjJDEjJDgjJDgz,조선대학교병원,상급종합병원,광주광역시,동구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEwMDIjNzEjJDEjJDgjJDgz,경북대학교병원,상급종합병원,대구광역시,중구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEyMjIjNjEjJDEjJDQjJDgz,계명대학교동산병원,상급종합병원,대구광역시,달서구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQ0NjEwMDIjNTEjJDEjJDIjJDgz,대구가톨릭대학교병원,상급종합병원,대구광역시,남구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQyNjE4MzIjNDEjJDEjJDQjJDgz,삼일병원,종합병원,대구광역시,달서구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQyNjEyMjIjNzEjJDEjJDgjJDgz,의료법인구의료재단 구병원,종합병원,대구광역시,달서구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjEyMjIjNzEjJDEjJDgjJDgz,칠곡경북대학교병원,상급종합병원,대구광역시,북구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjEyMjIjNzEjJDEjJDgjJDgz,칠곡경북대학교병원,상급종합병원,대구광역시,북구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM2MSMkMSMkMiMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEwMDIjNjEjJDEjJDgjJDgz,충남대학교병원,상급종합병원,대전광역시,중구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM2MSMkMSMkMiMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjE4MzIjNTEjJDEjJDIjJDgz,학교법인 가톨릭학원 가톨릭대학교 대전성모병원,종합병원,대전광역시,중구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM2MSMkMSMkMiMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQzNjE0ODEjNjEjJDEjJDQjJDgz,학교법인 건양교육재단 건양대학교병원,상급종합병원,대전광역시,서구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjE4MzIjODEjJDEjJDYjJDgz,고신대학교복음병원,상급종합병원,부산광역시,서구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQ0NjEwMDIjNDEjJDEjJDQjJDgz,동아대학교병원,상급종합병원,부산광역시,서구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEyMjIjNDEjJDEjJDgjJDgz,부산대학교병원,상급종합병원,부산광역시,서구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4MiQyNjE0ODEjODEjJDEjJDIjJDgz,인제대학교 해운대백병원,종합병원,부산광역시,해운대구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjEyMjIjNTEjJDEjJDYjJDgz,인제대학교부산백병원,상급종합병원,부산광역시,부산진구,"Model IS4000(380677,380652,381121,372340,951300,372601)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEyMjIjODEjJDEjJDIjJDgz,가톨릭대학교 여의도성모병원,종합병원,서울특별시,영등포구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQzNjEwMDIjNDEjJDEjJDQjJDgz,가톨릭대학교 은평성모병원,종합병원,서울특별시,은평구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQzNjEwMDIjNDEjJDEjJDQjJDgz,가톨릭대학교 은평성모병원,종합병원,서울특별시,은평구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ5OSQzNjE4MzIjNDEjJDEjJDQjJDgz,강동경희대학교의대병원,종합병원,서울특별시,강동구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQ0NjEwMDIjNjEjJDEjJDQjJDgz,강북삼성병원,상급종합병원,서울특별시,종로구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQyNjE4MzIjNjEjJDEjJDQjJDgz,건국대학교병원,상급종합병원,서울특별시,광진구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQ0NjEwMDIjNjEjJDEjJDAjJDgz,고려대학교의과대학부속구로병원,상급종합병원,서울특별시,구로구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQ3IyQwMCQyNjEwMDIjODEjJDEjJDIjJDgz,국립중앙의료원,종합병원,서울특별시,중구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ2MiQyNjEyMjIjNTEjJDEjJDYjJDgz,기쁨병원,종합병원,서울특별시,서초구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQzNjEwMDIjODEjJDEjJDIjJDgz,삼성서울병원,상급종합병원,서울특별시,강남구,IS4000,IS4000,da Vinci Xi,수허14-2817호,3
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQzNjEwMDIjODEjJDEjJDIjJDgz,삼성서울병원,상급종합병원,서울특별시,강남구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,3
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQzNjEwMDIjODEjJDEjJDIjJDgz,삼성서울병원,상급종합병원,서울특별시,강남구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjE4MzIjODEjJDEjJDYjJDgz,서울대학교병원,상급종합병원,서울특별시,종로구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjE4MzIjODEjJDEjJDYjJDgz,서울대학교병원,상급종합병원,서울특별시,종로구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,2
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjE4MzIjODEjJDEjJDYjJDgz,서울대학교병원,상급종합병원,서울특별시,종로구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5MiQyNjEyMjIjODEjJDEjJDYjJDgz,성심의료재단강동성심병원,종합병원,서울특별시,강동구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjEyMjIjNTEjJDEjJDIjJDgz,순천향대학교 부속 서울병원,종합병원,서울특별시,용산구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjE0ODEjNTEjJDEjJDYjJDgz,연세대학교의과대학 강남세브란스병원,상급종합병원,서울특별시,강남구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjE0ODEjNTEjJDEjJDYjJDgz,연세대학교의과대학 강남세브란스병원,상급종합병원,서울특별시,강남구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjE0ODEjNjEjJDEjJDgjJDgz,연세대학교의과대학세브란스병원,상급종합병원,서울특별시,서대문구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjE0ODEjNjEjJDEjJDgjJDgz,연세대학교의과대학세브란스병원,상급종합병원,서울특별시,서대문구,"Model IS4000(380677,380652,381121,372340,951300,372601)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjE0ODEjNjEjJDEjJDgjJDgz,연세대학교의과대학세브란스병원,상급종합병원,서울특별시,서대문구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQyNjEwMDIjNjEjJDEjJDQjJDgz,이화여자대학교의과대학부속목동병원,상급종합병원,서울특별시,양천구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQ3IyQwMCQzNjEyMjIjODEjJDEjJDYjJDgz,이화여자대학교의과대학부속서울병원,종합병원,서울특별시,강서구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQyNjE0ODEjNDEjJDEjJDQjJDgz,재단법인아산사회복지재단 서울아산병원,상급종합병원,서울특별시,송파구,IS4000,IS4000,da Vinci Xi,수허14-2817호,4
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQyNjE0ODEjNDEjJDEjJDQjJDgz,재단법인아산사회복지재단 서울아산병원,상급종합병원,서울특별시,송파구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQyNjE0ODEjNDEjJDEjJDQjJDgz,재단법인아산사회복지재단 서울아산병원,상급종합병원,서울특별시,송파구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjEwMDIjNTEjJDEjJDIjJDgz,중앙대학교병원,상급종합병원,서울특별시,동작구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQzNjE0ODEjNTEjJDEjJDIjJDgz,차의과학대학교 강남차병원,종합병원,서울특별시,강남구,IS4000,IS4000,da Vinci Xi,수허14-2817호,3
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjEwMDIjNzEjJDEjJDgjJDgz,학교법인 고려중앙학원 고려대학교의과대학부속병원(안암병원),상급종합병원,서울특별시,성북구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjEwMDIjNzEjJDEjJDgjJDgz,학교법인 고려중앙학원 고려대학교의과대학부속병원(안암병원),상급종합병원,서울특별시,성북구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQyNjE4MzIjODEjJDEjJDIjJDgz,학교법인가톨릭학원가톨릭대학교서울성모병원,상급종합병원,서울특별시,서초구,IS4000,IS4000,da Vinci Xi,수허14-2817호,2
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQyNjE4MzIjODEjJDEjJDIjJDgz,학교법인가톨릭학원가톨릭대학교서울성모병원,상급종합병원,서울특별시,서초구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQyNjE4MzIjODEjJDEjJDIjJDgz,학교법인가톨릭학원가톨릭대학교서울성모병원,상급종합병원,서울특별시,서초구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjE4MzIjNDEjJDEjJDgjJDgz,한국보훈복지의료공단 중앙보훈병원,종합병원,서울특별시,강동구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQyNjE0ODEjNTEjJDEjJDYjJDgz,한림대학교 강남성심병원,종합병원,서울특별시,영등포구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQyNjE0ODEjNTEjJDEjJDYjJDgz,한림대학교 강남성심병원,종합병원,서울특별시,영등포구,"Model IS4000(380677,380652,381121,372340,951300,372601)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQ0NjE0ODEjNjEjJDEjJDAjJDgz,한양대학교병원,상급종합병원,서울특별시,성동구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM2MSMkMSMkMiMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQyNjEwMDIjNjEjJDEjJDQjJDgz,세종충남대학교병원,종합병원,세종특별자치시,세종특별자치시,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM4MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjE4MzIjNDEjJDEjJDgjJDgz,학교법인 울산공업학원 울산대학교병원,상급종합병원,울산광역시,동구,"Model IS4000(380677,380652,381121,372340,951300,372601)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQyNjE0ODEjODEjJDEjJDYjJDgz,의료법인 길의료재단 길병원,상급종합병원,인천광역시,남동구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQyNjE0ODEjODEjJDEjJDYjJDgz,의료법인 길의료재단 길병원,상급종합병원,인천광역시,남동구,Model IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkOTkkMzgxMzUxIzUxIyQxIyQxIyQ5OSQzNjE0ODEjNDEjJDEjJDQjJDgz,의료법인 아인의료재단 아인병원,병원,인천광역시,미추홀구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQzNjEwMDIjNjEjJDEjJDAjJDgz,인하대학교의과대학부속병원,상급종합병원,인천광역시,중구,"Model IS4000(380677,380652,381121,372340,951300,372601,480322)",IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQyNjE4MzIjNDEjJDEjJDQjJDgz,한림병원,종합병원,인천광역시,계양구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM2MSMkMSMkNiMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEwMDIjNDEjJDEjJDQjJDgz,전북대학교병원,상급종합병원,전북특별자치도,전주시 덕진구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM2MSMkMSMkMiMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQ0NjEwMDIjODEjJDEjJDYjJDgz,단국대학교의과대학부속병원,상급종합병원,충청남도,천안시 동남구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM2MSMkMSMkMiMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQ0NjEwMDIjNjEjJDEjJDgjJDgz,순천향대학교부속 천안병원,종합병원,충청남도,천안시 동남구,IS4000,IS4000,da Vinci Xi,수허14-2817호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5MiQzNjE0ODEjNDEjJDEjJDgjJDgz,국립암센터,종합병원,경기도,고양시 일산동구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkOTkkMzgxMzUxIzIxIyQxIyQxIyQ3MiQyNjEyMjIjNzEjJDEjJDgjJDgz,그레이스병원,병원,경기도,고양시 일산동구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjEyMjIjNDEjJDEjJDgjJDgz,부천세종병원,종합병원,경기도,부천시 소사구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQyNjEwMDIjNTEjJDEjJDYjJDgz,분당서울대학교병원,상급종합병원,경기도,성남시 분당구,Model IS4200,IS4200,da Vinci X,수허17-464호,1
+JDU4MTI3MSM1MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEyMjIjNDEjJDEjJDQjJDgz,의료법인 덕산의료재단 수원덕산병원,종합병원,경기도,수원시 권선구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ5OSQyNjEyMjIjNjEjJDEjJDAjJDgz,의료법인 양진의료재단 평택성모병원,종합병원,경기도,평택시,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM4MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQ0NjE0ODEjNzEjJDEjJDgjJDgz,창원한마음병원,종합병원,경상남도,창원시 의창구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjE0ODEjNTEjJDEjJDYjJDgz,동국대학교의과대학경주병원,종합병원,경상북도,경주시,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjEyMjIjNTEjJDEjJDIjJDgz,의료법인안동병원,종합병원,경상북도,안동시,Model IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM3MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjE4MzIjNDEjJDEjJDQjJDgz,광주기독병원,종합병원,광주광역시,남구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEyMjIjNjEjJDEjJDQjJDgz,계명대학교동산병원,상급종합병원,대구광역시,달서구,Model IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQzNjE0ODEjODEjJDEjJDYjJDgz,영남대학교병원,상급종합병원,대구광역시,남구,Model IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4MiQyNjEyMjIjNjEjJDEjJDAjJDgz,동남권원자력의학원원자력병원,종합병원,부산광역시,기장군,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQ0NjE0ODEjNjEjJDEjJDgjJDgz,의료법인 은성의료재단 좋은강안병원,종합병원,부산광역시,수영구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQzNjE0ODEjNTEjJDEjJDYjJDgz,좋은문화병원,종합병원,부산광역시,동구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMiMkNCMkMDAkNDgxNzAyIzQxIyQxIyQ3IyQ5MiQzNjEwMDIjODEjJDEjJDYjJDgz,강남권산부인과의원,의원,서울특별시,서초구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQzNjEyMjIjODEjJDEjJDIjJDgz,경희대학교병원,상급종합병원,서울특별시,동대문구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ3OSQyNjEwMDIjNjEjJDEjJDgjJDgz,노원을지대학교병원,종합병원,서울특별시,노원구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkOTkkMzgxMzUxIzMxIyQxIyQzIyQxMyQyNjEyMjIjNDEjJDEjJDQjJDgz,린여성병원,병원,서울특별시,동대문구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ4OSQ0NjE0ODEjNDEjJDEjJDgjJDgz,미즈메디병원,종합병원,서울특별시,강서구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkOTkkMzgxMzUxIzQxIyQxIyQ3IyQ4OSQyNjE4MzIjNTEjJDEjJDIjJDgz,민트병원,병원,서울특별시,송파구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkOTkkMzgxMzUxIzMxIyQxIyQ3IyQ3OSQ0NjE0ODEjNDEjJDEjJDQjJDgz,삼성미래여성병원,병원,서울특별시,구로구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkOTkkMzgxMzUxIzQxIyQxIyQ3IyQxMyQzNjE4MzIjNTEjJDEjJDYjJDgz,서울미즈병원,병원,서울특별시,강동구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQzNjE0ODEjODEjJDEjJDYjJDgz,서울특별시보라매병원,종합병원,서울특별시,동작구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkOTkkMzgxMzUxIzQxIyQxIyQ3IyQ3MiQyNjE0ODEjNzEjJDEjJDgjJDgz,연세사랑모아여성병원,병원,서울특별시,구로구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQ3IyQwMCQ0NjEwMDIjNTEjJDEjJDYjJDgz,의료법인서울효천의료재단 에이치플러스양지병원,종합병원,서울특별시,관악구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQyNjE0ODEjNDEjJDEjJDQjJDgz,재단법인아산사회복지재단 서울아산병원,상급종합병원,서울특별시,송파구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMiMkNCMkMDAkNDgxMTkxIzMxIyQxIyQ3IyQ5OSQyNjE4MzIjNjEjJDEjJDAjJDgz,청담산부인과의원,의원,서울특별시,강남구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTg4MSM1MSMkMiMkNCMkMDAkNDgxNzAyIzIxIyQxIyQxIyQ4OSQyNjE4MzIjNzEjJDEjJDgjJDgz,최상산부인과의원,의원,서울특별시,서초구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjE4MzIjNDEjJDEjJDgjJDgz,가톨릭대학교인천성모병원,상급종합병원,인천광역시,부평구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5MiQyNjEyMjIjNjEjJDEjJDAjJDgz,의료법인루가의료재단 나은병원,종합병원,인천광역시,서구,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM2MSMkMSMkNiMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjEyMjIjNDEjJDEjJDgjJDgz,원광대학교병원,상급종합병원,전북특별자치도,익산시,IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM4MSMkMSMkOCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjE0ODEjNTEjJDEjJDYjJDgz,제주대학교병원,종합병원,제주특별자치도,제주시,Model IS4200,IS4200,da Vinci X,수허17-464호,1
+JDQ4MTYyMiM1MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjEwMDIjNTEjJDEjJDYjJDgz,강원대학교병원,종합병원,강원특별자치도,춘천시,IS5000,IS5000,da Vinci 5,수허24-20호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4MiQzNjEwMDIjNDEjJDEjJDgjJDgz,인제대학교일산백병원,종합병원,경기도,고양시 일산서구,IS5000,IS5000,da Vinci 5,수허24-20호,1
+JDQ4MTYyMiM4MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQyNjE0ODEjODEjJDEjJDYjJDgz,양산부산대학교병원,상급종합병원,경상남도,양산시,IS5000,IS5000,da Vinci 5,수허24-20호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjEyMjIjNzEjJDEjJDgjJDgz,칠곡경북대학교병원,상급종합병원,대구광역시,북구,IS5000,IS5000,da Vinci 5,수허24-20호,1
+JDQ4MTYyMiM2MSMkMSMkMiMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjE0ODEjNDEjJDEjJDgjJDgz,학교법인 을지학원 대전을지대학교병원,종합병원,대전광역시,서구,IS5000,IS5000,da Vinci 5,수허24-20호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQyNjE4MzIjNjEjJDEjJDQjJDgz,건국대학교병원,상급종합병원,서울특별시,광진구,IS5000,IS5000,da Vinci 5,수허24-20호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQzNjEwMDIjODEjJDEjJDIjJDgz,삼성서울병원,상급종합병원,서울특별시,강남구,IS5000,IS5000,da Vinci 5,수허24-20호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQyNjE0ODEjNDEjJDEjJDQjJDgz,재단법인아산사회복지재단 서울아산병원,상급종합병원,서울특별시,송파구,IS5000,IS5000,da Vinci 5,수허24-20호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjEwMDIjNzEjJDEjJDgjJDgz,학교법인 고려중앙학원 고려대학교의과대학부속병원(안암병원),상급종합병원,서울특별시,성북구,IS5000,IS5000,da Vinci 5,수허24-20호,1
+JDQ4MTYyMiM1MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjE4MzIjNjEjJDEjJDQjJDgz,연세대학교 원주세브란스기독병원,상급종합병원,강원특별자치도,원주시,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjEwMDIjODEjJDEjJDIjJDgz,가톨릭대학교 성빈센트병원,상급종합병원,경기도,수원시 팔달구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQzNjEwMDIjNTEjJDEjJDIjJDgz,고려대학교의과대학부속안산병원,상급종합병원,경기도,안산시 단원구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5MiQzNjE0ODEjNDEjJDEjJDgjJDgz,국립암센터,종합병원,경기도,고양시 일산동구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4MiQzNjE4MzIjODEjJDEjJDIjJDgz,국민건강보험공단일산병원,종합병원,경기도,고양시 일산동구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5MiQzNjEyMjIjNzEjJDEjJDgjJDgz,순천향대학교부속부천병원,상급종합병원,경기도,부천시 원미구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjE4MzIjNTEjJDEjJDYjJDgz,아주대학교병원,상급종합병원,경기도,수원시 영통구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQyNjE4MzIjNDEjJDEjJDgjJDgz,연세대학교 의과대학 용인세브란스병원,종합병원,경기도,용인시 기흥구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQ3IyQwMCQzNjE4MzIjNTEjJDEjJDIjJDgz,의료법인성광의료재단일산차병원,종합병원,경기도,고양시 일산동구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ2MiQzNjE0ODEjNjEjJDEjJDQjJDgz,중앙대학교광명병원,종합병원,경기도,광명시,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ3OSQ0NjEwMDIjNzEjJDEjJDgjJDgz,한림대학교동탄성심병원,종합병원,경기도,화성시,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4MiQyNjEyMjIjNzEjJDEjJDgjJDgz,한림대학교성심병원,상급종합병원,경기도,안양시 동안구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM4MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjEwMDIjNjEjJDEjJDQjJDgz,경상국립대학교병원,상급종합병원,경상남도,진주시,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM4MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQyNjEyMjIjNjEjJDEjJDQjJDgz,학교법인성균관대학삼성창원병원,상급종합병원,경상남도,창원시 마산회원구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjE0ODEjNTEjJDEjJDYjJDgz,동국대학교의과대학경주병원,종합병원,경상북도,경주시,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjEyMjIjODEjJDEjJDIjJDgz,포항성모병원,종합병원,경상북도,포항시 남구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEyMjIjNjEjJDEjJDQjJDgz,계명대학교동산병원,상급종합병원,대구광역시,달서구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQzNjE0ODEjODEjJDEjJDYjJDgz,영남대학교병원,상급종합병원,대구광역시,남구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjEyMjIjNzEjJDEjJDgjJDgz,칠곡경북대학교병원,상급종합병원,대구광역시,북구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM2MSMkMSMkMiMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjEwMDIjNjEjJDEjJDgjJDgz,충남대학교병원,상급종합병원,대전광역시,중구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM2MSMkMSMkMiMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQzNjE0ODEjNjEjJDEjJDQjJDgz,학교법인 건양교육재단 건양대학교병원,상급종합병원,대전광역시,서구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjE4MzIjODEjJDEjJDYjJDgz,고신대학교복음병원,상급종합병원,부산광역시,서구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQ0NjEwMDIjNDEjJDEjJDQjJDgz,동아대학교병원,상급종합병원,부산광역시,서구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4MiQyNjE0ODEjODEjJDEjJDIjJDgz,인제대학교 해운대백병원,종합병원,부산광역시,해운대구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTAxMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQzNjEyMjIjODEjJDEjJDIjJDgz,학교법인 춘해병원,종합병원,부산광역시,부산진구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ5OSQzNjE4MzIjNDEjJDEjJDQjJDgz,강동경희대학교의대병원,종합병원,서울특별시,강동구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQzNjEyMjIjODEjJDEjJDIjJDgz,경희대학교병원,상급종합병원,서울특별시,동대문구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQ0NjEwMDIjNjEjJDEjJDAjJDgz,고려대학교의과대학부속구로병원,상급종합병원,서울특별시,구로구,SP1098,SP1098,da Vinci SP,수허18-153호,2
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ2MiQyNjEyMjIjNTEjJDEjJDYjJDgz,기쁨병원,종합병원,서울특별시,서초구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4MiQ0NjEwMDIjODEjJDEjJDYjJDgz,대림성모병원,종합병원,서울특별시,영등포구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkOTkkMzgxMzUxIzMxIyQxIyQzIyQ3OSQyNjE4MzIjNTEjJDEjJDIjJDgz,민병원,병원,서울특별시,강북구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQzNjEwMDIjODEjJDEjJDIjJDgz,삼성서울병원,상급종합병원,서울특별시,강남구,SP1098,SP1098,da Vinci SP,수허18-153호,2
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5MiQyNjEyMjIjODEjJDEjJDYjJDgz,성심의료재단강동성심병원,종합병원,서울특별시,강동구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjEyMjIjNTEjJDEjJDIjJDgz,순천향대학교 부속 서울병원,종합병원,서울특별시,용산구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjE0ODEjNTEjJDEjJDYjJDgz,연세대학교의과대학 강남세브란스병원,상급종합병원,서울특별시,강남구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjE0ODEjNjEjJDEjJDgjJDgz,연세대학교의과대학세브란스병원,상급종합병원,서울특별시,서대문구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQyNjEwMDIjNjEjJDEjJDQjJDgz,이화여자대학교의과대학부속목동병원,상급종합병원,서울특별시,양천구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQ3IyQwMCQzNjEyMjIjODEjJDEjJDYjJDgz,이화여자대학교의과대학부속서울병원,종합병원,서울특별시,강서구,SP1098,SP1098,da Vinci SP,수허18-153호,2
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQyNjE0ODEjNDEjJDEjJDQjJDgz,재단법인아산사회복지재단 서울아산병원,상급종합병원,서울특별시,송파구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQzNjEwMDIjNTEjJDEjJDIjJDgz,중앙대학교병원,상급종합병원,서울특별시,동작구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQzNjE0ODEjNTEjJDEjJDIjJDgz,차의과학대학교 강남차병원,종합병원,서울특별시,강남구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjEwMDIjNzEjJDEjJDgjJDgz,학교법인 고려중앙학원 고려대학교의과대학부속병원(안암병원),상급종합병원,서울특별시,성북구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQyNjE4MzIjODEjJDEjJDIjJDgz,학교법인가톨릭학원가톨릭대학교서울성모병원,상급종합병원,서울특별시,서초구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQ0NjE0ODEjNjEjJDEjJDAjJDgz,한양대학교병원,상급종합병원,서울특별시,성동구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM4MSMkMSMkNCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5OSQyNjE4MzIjNDEjJDEjJDgjJDgz,학교법인 울산공업학원 울산대학교병원,상급종합병원,울산광역시,동구,SP1098,SP1098,da Vinci SP,수허18-153호,2
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ4OSQ0NjE0ODEjNjEjJDEjJDgjJDgz,가톨릭관동대학교 국제성모병원,종합병원,인천광역시,서구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3OSQyNjE4MzIjNDEjJDEjJDgjJDgz,가톨릭대학교인천성모병원,상급종합병원,인천광역시,부평구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQ3IyQ5OSQzNjEyMjIjNzEjJDEjJDgjJDgz,인천세종병원,종합병원,인천광역시,계양구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQzNjEwMDIjNjEjJDEjJDAjJDgz,인하대학교의과대학부속병원,상급종합병원,인천광역시,중구,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM3MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQzIyQwMCQyNjE4MzIjNDEjJDEjJDgjJDgz,성가롤로병원,종합병원,전라남도,순천시,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM3MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQ0NjEwMDIjODEjJDEjJDIjJDgz,화순전남대학교병원,상급종합병원,전라남도,화순군,SP1098,SP1098,da Vinci SP,수허18-153호,1
+JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ5MiQyNjEyMjIjNjEjJDEjJDAjJDgz,의료법인루가의료재단 나은병원,종합병원,인천광역시,서구,REAL INTELLIGENCE CORI,CORI,Smith+Nephew CORI,수허 22-1호,1
+JDQ4MTYyMiM4MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ2MiQzNjEyMjIjNzEjJDEjJDgjJDgz,칠곡경북대학교병원,상급종합병원,대구광역시,북구,"Endoscopic Instrument Control System(380610, 380689, 380614, 380686, 380675, 380990, 380690, 372127, 380993)",미분류,미분류(모델 번호 없음),수허09-1358호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQzNjEwMDIjODEjJDEjJDIjJDgz,삼성서울병원,상급종합병원,서울특별시,강남구,"Endoscopic Instrument Control System(380610, 380689, 380614, 380686, 380675, 380990, 380690, 372127, 380993)",미분류,미분류(모델 번호 없음),수허09-1358호,1
+JDQ4MTg4MSM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQwMyQzNjE0ODEjNTEjJDEjJDIjJDgz,차의과학대학교 강남차병원,종합병원,서울특별시,강남구,"Endoscopic Instrument Control System(380610, 380689, 380614, 380686, 380675, 380990, 380690, 372127, 380993)",미분류,미분류(모델 번호 없음),수허09-1358호,1
+JDQ4MTYyMiM1MSMkMSMkOCMkODkkMzgxMzUxIzExIyQxIyQzIyQ4OSQyNjEyMjIjODEjJDEjJDIjJDgz,충북대학교병원,상급종합병원,충청북도,청주시 서원구,"Endoscopic Instrument Control System(380610, 380689, 380614, 380686, 380675, 380990, 380690, 372127, 380993)",미분류,미분류(모델 번호 없음),수허09-1358호,1

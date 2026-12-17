@@ -1,0 +1,9 @@
+{
+  "source": "건강보험심사평가원_의료장비 상세 현황_20251231 (공공데이터포털 15051055, 공공누리 제1유형)",
+  "source_url": "https://www.data.go.kr/data/15051055/fileData.do",
+  "base_date": "2025-12-31",
+  "class_code": "D219",
+  "rows": 201,
+  "institutions": 120,
+  "devices": 218
+}

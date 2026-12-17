@@ -16,7 +16,7 @@ from tests.test_app import FIXED, FIXED_ASR, FIXED_PHL
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = str(ROOT / "streamlit_app.py")
 APP_DIR = ROOT / "data" / "app"
-PAGES = {"home": None, "status": "views/status.py", "explore": "views/explore.py", "recalls": "views/recalls.py", "guide": "views/guide.py"}
+PAGES = {"home": None, "status": "views/status.py", "explore": "views/explore.py", "recalls": "views/recalls.py", "kr": "views/kr_holdings.py", "guide": "views/guide.py"}
 ATTRIBUTION = "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov)"
 
 
@@ -97,7 +97,7 @@ def test_home_scope_table_equals_app_files(pages):
 
 def test_home_links_to_status_and_guide(pages):
     links = [e.proto.page for e in pages["home"].get("page_link")]
-    assert links == ["status", "explore", "recalls", "guide"]  # page_link proto에는 url_path가 담긴다
+    assert links == ["status", "explore", "recalls", "kr-holdings", "guide"]  # page_link proto에는 url_path가 담긴다
 
 
 def test_guide_has_all_fixed_notices_rules_and_glossary(pages):
