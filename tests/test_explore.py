@@ -165,7 +165,8 @@ def test_row_selection_shows_detail_text_and_maude_link():
     at.run()
     assert any(f"보고 상세 — MDR {first['mdr_report_key']}" in m.value for m in at.markdown)
     lst = pd.read_parquet(APP_DIR / "reports_list.parquet").set_index("mdr_report_key")
-    text = lst.loc[first["mdr_report_key"], "text_head"] or "(원문 없음)"
+    from views.explore import NO_TEXT_DETAIL
+    text = lst.loc[first["mdr_report_key"], "text_head"] or NO_TEXT_DETAIL
     assert [t.value for t in at.text] == [text]
     links = at.get("link_button")
     assert [b.proto.url for b in links] == [MAUDE.format(key=first["mdr_report_key"], code="NAY")]

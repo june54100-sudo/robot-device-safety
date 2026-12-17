@@ -24,6 +24,9 @@ NO_MATCH = "조건에 맞는 보고가 없습니다."
 RESET_LABEL = "필터 초기화"
 SELECT_HINT ="목록에서 행을 하나 고르면 아래에 상세가 보입니다."
 TEXT_NOTE = "보고자가 쓴 영어 원문의 앞 300자(번역·요약 없음). 전체는 MAUDE 원문에서 본다"
+NO_TEXT_DETAIL = "(원문 없음 — openFDA 데이터에 이 보고의 원문이 없다)"
+NO_TEXT_NOTE = ("이 조건의 보고 중 원문이 없는 {n:,}건은 키워드로 찾을 수 없다"
+                "(2026-07 말 FDA 보고 시스템(AEMS) 전환 이후 접수분에 많다)")
 
 
 @st.cache_data(show_spinner=False)
@@ -69,7 +72,7 @@ def show_detail(row: pd.Series, code: str) -> None:
         if row["text_head"]:
             st.text(row["text_head"])  # 원문은 마크다운으로 해석하지 않는다
         else:
-            st.text("(원문 없음)")
+            st.text(NO_TEXT_DETAIL)
         st.link_button("MAUDE 원문 보기", maude_url(row["mdr_report_key"], code), icon=":material/open_in_new:")
 
 
@@ -129,7 +132,8 @@ def main() -> None:
     with filters:
         keyword = st.text_input(
             "원문 키워드", key=keyword_key, placeholder="예: instrument",
-            help="보고자가 쓴 영어 원문의 앞 300자에서 대소문자를 구분하지 않고 입력한 문자열을 찾습니다.",
+            help="보고자가 쓴 영어 원문의 앞 300자에서 대소문자를 구분하지 않고 입력한 문자열을 찾습니다. "
+                 "원문이 없는 보고는 찾지 못합니다.",
         ).strip()
         count_slot = st.container()
         label = "세부 필터 (접수 연도·기기 종류·보고 유형·문제 유형)" if code == "NAY" \
@@ -177,6 +181,7 @@ def main() -> None:
 
     found = filter_reports(df, years, group, list(types), problem)
     pattern = re.compile(re.escape(keyword), re.IGNORECASE) if keyword else None
+    no_text = int((found["text_head"].fillna("") == "").sum()) if pattern else 0
     if pattern:
         found = found[found["text_head"].str.contains(pattern, na=False)]
     n = len(found)
@@ -184,6 +189,8 @@ def main() -> None:
     notes = []
     if years[1] == y_last:
         notes.append(f"{y_last}년은 부분 연도(스냅샷까지)")
+    if no_text:
+        notes.append(NO_TEXT_NOTE.format(n=no_text))
     if n > MAX_ROWS:
         notes.append(f"목록에는 접수일이 최근인 {MAX_ROWS:,}건만 보인다. 조건을 좁히면 나머지도 볼 수 있다")
     if notes:
