@@ -187,3 +187,40 @@ def test_problem_match_is_exact_token():
     assert sorted(got["mdr_report_key"]) == ["1", "3"]
     assert list(filter_reports(df, (2024, 2024), "전체", ["Injury"], "Fall (x)")["mdr_report_key"]) == ["4"]
     assert filter_reports(df, (2025, 2025), "전체", ["Injury"], None).empty
+
+
+# ---- C25 (D-048): 문제 유형 참고 번역 보완 -------------------------------------
+
+def _all_problems():
+    df = pd.read_parquet(APP_DIR / "reports_list.parquet", columns=["problems"])
+    return {p for v in df["problems"] for p in str(v).split("; ") if p}
+
+
+def test_c25_every_problem_in_app_data_has_korean_label():
+    from src.labels_ko import PROBLEM
+
+    problems = _all_problems()
+    assert len(problems) == 390
+    assert sorted(problems - set(PROBLEM)) == []
+
+
+def test_c25_korean_problem_labels_are_unique_and_translated():
+    from src.labels_ko import PROBLEM
+
+    labels = list(PROBLEM.values())
+    assert len(labels) == len(set(labels))  # 목록 열은 한국어만 보이므로 서로 다른 원문이 같은 글자로 보이면 안 된다
+    assert all(re.search(r"[가-힣]", v) for v in labels)
+
+
+def test_c25_filter_options_and_list_show_korean(nay):
+    from src.labels_ko import PROBLEM
+
+    from src.reports_list import problem_options
+
+    df = pd.read_parquet(APP_DIR / "reports_list.parquet")
+    expected = [f"{PROBLEM[p]} ({p})" for p in problem_options(df[df["product_code"] == "NAY"])]
+    box = [s for s in nay.selectbox if s.label == "문제 유형"][0]
+    assert len(expected) == 389 and list(box.options) == expected
+    korean = set(PROBLEM.values())
+    for cell in table(nay)["problems"]:
+        assert all(tok in korean for tok in str(cell).split("; ") if tok), cell

@@ -160,7 +160,7 @@ def main() -> None:
         show_detail(shown.iloc[picked[0]], code)
     else:
         st.caption(SELECT_HINT)
-    st.caption("문제 유형 한국어는 참고 번역이며, 번역이 없는 값은 FDA 원문 그대로 보인다(D-031)")
+    st.caption("문제 유형 한국어는 참고 번역이며 FDA 공식 번역이 아니다. 필터와 상세에는 원문을 함께 보인다(D-031)")
     show_footer(meta)
 
 
