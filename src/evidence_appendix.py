@@ -8,6 +8,7 @@ from itertools import islice
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlencode
+from zipfile import ZIP_DEFLATED, ZipFile
 
 import pandas as pd
 from openpyxl import Workbook
@@ -15,6 +16,9 @@ from openpyxl.cell import WriteOnlyCell
 from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Alignment, Font
 from openpyxl.utils import get_column_letter
+from openpyxl.writer.excel import ExcelWriter
+from openpyxl.worksheet._writer import WorksheetWriter
+from openpyxl.drawing.spreadsheet_drawing import SpreadsheetDrawing
 
 from src.aggregate import CATEGORIES
 from src.evidence_summary import GROUP_NOTE, RECALL_NOTE
@@ -25,6 +29,20 @@ from src.ui_common import ATTRIBUTION, REPORT_NOTICES, snapshot_date
 
 APPENDIX_PATH = "/appendix.xlsx"
 SOURCE_FILES = ("reports_list.parquet", "recalls_table.csv", "recall_products.csv", "meta.json")
+
+
+class MemoryExcelWriter(ExcelWriter):
+    """openpyxl 3.1.5의 write-only 시트를 임시 디스크 없이 ZIP에 넣는다."""
+
+    def write_worksheet(self, ws):
+        ws._drawing = SpreadsheetDrawing()
+        if not ws.closed:
+            ws.close()
+        writer = ws._writer
+        ws._rels = writer._rels
+        self._archive.writestr(ws.path[1:], writer.out.getvalue())
+        self.manifest.append(ws)
+        writer.out.close()
 
 
 @dataclass(frozen=True)
@@ -81,9 +99,12 @@ def build_appendix(inputs: dict, scope: Scope) -> bytes:
 
     def sheet(name, headers, rows, widths):
         ws = wb.create_sheet(name)
+        # 서버리스 /tmp는 의존성 파일과 공유되므로 큰 원문 XML을 디스크에 쓰지 않는다.
+        ws._writer = WorksheetWriter(ws, out=io.BytesIO())
         ws.freeze_panes = "A2"
         for i, width in enumerate(widths, 1):
             ws.column_dimensions[get_column_letter(i)].width = width
+        ws._writer.write_top()
         cells = []
         for value in headers:
             cell = WriteOnlyCell(ws, value=value)
@@ -182,5 +203,6 @@ def build_appendix(inputs: dict, scope: Scope) -> bytes:
         ("최종 검토 의견", ""), ("승인 상태", "미검토"),
     ], (45, 110))
     out = io.BytesIO()
-    wb.save(out)
+    with ZipFile(out, "w", ZIP_DEFLATED, allowZip64=True) as archive:
+        MemoryExcelWriter(wb, archive).save()
     return out.getvalue()

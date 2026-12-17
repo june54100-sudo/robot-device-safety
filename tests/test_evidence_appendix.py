@@ -53,7 +53,10 @@ def test_group_and_empty_period(inputs):
         select_records(inputs, Scope("NAY", 2026, 2020))
 
 
-def test_source_strings_are_not_excel_formulas(inputs):
+def test_source_strings_are_not_excel_formulas(inputs, monkeypatch):
+    def no_disk():
+        raise AssertionError("appendix must not allocate temporary disk files")
+    monkeypatch.setattr("openpyxl.worksheet._writer.create_temporary_file", no_disk)
     reports = inputs["reports"].query("product_code == 'PHL'").head(1).copy()
     reports.loc[:, "brand_name"] = '=HYPERLINK("https://example.com")'
     reports.loc[:, "text_head"] = "원문\x1c제어문자\x1d"
