@@ -542,6 +542,68 @@ def test_c17_no_images_or_charts(book):
         assert ws._images == [] and ws._charts == []
 
 
+def report_data_tables():
+    import pandas as pd
+
+    from src.report_xlsx import section_tables
+
+    read = lambda n: pd.read_csv(APP_DIR / n, dtype=str, keep_default_na=False)
+    return section_tables({"yearly": read("nay_yearly.csv"), "top": read("nay_top_problems.csv"),
+                           "causes": read("nay_recall_causes.csv"), "recalls": read("recalls_table.csv"),
+                           "phl": read("phl_cases.csv"), "problem_year": read("nay_problem_year.csv"),
+                           "event_lag": read("nay_event_lag.csv"), "device_groups": read("nay_device_groups.csv"),
+                           "recall_timeline": read("nay_recall_timeline.csv")})
+
+
+def test_c24_review_columns_only_on_item_sheets(book):
+    from src.report_xlsx import REVIEW_DECISION, REVIEW_REASON, REVIEW_SHEETS
+
+    assert set(REVIEW_SHEETS) == {"NAY 8 리콜 목록", "PHL 1 리콜 목록", "PHL 2 사례 목록"}
+    for ws in book.worksheets:
+        header = [c.value for c in ws[1]]
+        if ws.title in REVIEW_SHEETS:
+            assert header[-2:] == [REVIEW_DECISION, REVIEW_REASON]
+            assert ws.max_row > 1
+            for row in ws.iter_rows(min_row=2, min_col=len(header) - 1, values_only=True):
+                assert row == (None, None)  # 빈 칸
+        else:
+            assert REVIEW_DECISION not in header and REVIEW_REASON not in header
+            assert ws.data_validations.dataValidation == []
+
+
+def test_c24_existing_columns_unchanged(book):
+    from src.report_xlsx import REVIEW_SHEETS
+
+    norm = lambda v: "" if v is None else str(v)
+    for name, df in report_data_tables().items():
+        values = list(book[name].iter_rows(values_only=True))
+        width = len(df.columns)
+        assert list(values[0][:width]) == list(df.columns)
+        assert len(values[0]) == width + (2 if name in REVIEW_SHEETS else 0)
+        assert [[norm(v) for v in r[:width]] for r in values[1:]] == \
+            [[norm(v) for v in r] for r in df.itertuples(index=False)]
+
+
+def test_c24_review_decision_dropdown(book):
+    from src.report_xlsx import REVIEW_CHOICES, REVIEW_SHEETS
+
+    for name in REVIEW_SHEETS:
+        ws = book[name]
+        dvs = ws.data_validations.dataValidation
+        assert len(dvs) == 1
+        dv = dvs[0]
+        assert dv.type == "list" and dv.allow_blank and dv.showErrorMessage
+        assert dv.formula1 == '"관련 있음,제외,추가 확인"' == '"' + ",".join(REVIEW_CHOICES) + '"'
+        letter = ws.cell(row=1, column=ws.max_column - 1).column_letter
+        assert str(dv.sqref) == f"{letter}2:{letter}{ws.max_row}"
+
+
+def test_c24_info_explains_review_columns(book):
+    info = {r["항목"]: r["내용"] for r in sheet_rows(book["안내"])}
+    assert "관련 있음 / 제외 / 추가 확인" in info["검토 열"]
+    assert "저장하거나 판단하지 않는다" in info["검토 열"]
+
+
 def test_c17_download_button_on_both_codes(nay, phl):
     for at in (nay, phl):
         buttons = at.get("download_button")

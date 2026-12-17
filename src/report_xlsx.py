@@ -7,10 +7,17 @@
 from io import BytesIO
 
 import pandas as pd
+from openpyxl.worksheet.datavalidation import DataValidation
 
 from src.labels_ko import ATTRIBUTION_KO, EVENT_TYPE, PROBLEM, RECALL_STATUS, ROOT_CAUSE, YES_NO, ko, ko_joined
 
 MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+# C24 (D-047): 건별 행 시트에만 빈 검토 열을 붙인다. 앱은 검토 결과를 저장·판단하지 않는다.
+REVIEW_SHEETS = ("NAY 8 리콜 목록", "PHL 1 리콜 목록", "PHL 2 사례 목록")
+REVIEW_DECISION, REVIEW_REASON = "검토 결정", "검토 사유"
+REVIEW_CHOICES = ("관련 있음", "제외", "추가 확인")
+REVIEW_NOTE = (f"리콜 목록·PHL 사례 목록 시트 오른쪽 끝의 '{REVIEW_DECISION}'(목록: {' / '.join(REVIEW_CHOICES)})·"
+               f"'{REVIEW_REASON}' 열은 내려받은 사람이 직접 적는 빈 칸이다. 앱은 검토 결과를 저장하거나 판단하지 않는다")
 TRANSLATION_NOTE = "한국어 열은 이해를 돕는 참고 번역이며 FDA 공식 번역이 아니다(D-031). 원문 열이 기준이다."
 
 # 화면 구역 순서와 같다(D-036). (시트 이름, 화면 제목에서 "(NAY)"를 뺀 부분)
@@ -124,9 +131,25 @@ def info_table(meta: dict, notices: list[str], snapshot: str) -> pd.DataFrame:
         rows.append((f"{code} 보고 수(R1 후)", f"{int(t['after_r1']):,}"))
     rows += [(f"고정 문구 {i}", n) for i, n in enumerate(notices, 1)]
     rows += [("참고 번역", TRANSLATION_NOTE),
+             ("검토 열", REVIEW_NOTE),
              ("단위", "건수만 담는다. 비율·발생률·위험도 판단은 하지 않는다"),
              ("출처", f"{ATTRIBUTION_KO} · {meta['attribution']}. FDA의 보증을 뜻하지 않는다")]
     return pd.DataFrame(rows, columns=["항목", "내용"])
+
+
+def _add_review_columns(ws, n_rows: int) -> None:
+    """기존 열 오른쪽에 빈 검토 열 2개와 '검토 결정' 드롭다운(D-047)."""
+    col = ws.max_column + 1
+    ws.cell(row=1, column=col, value=REVIEW_DECISION)
+    ws.cell(row=1, column=col + 1, value=REVIEW_REASON)
+    if n_rows == 0:
+        return
+    dv = DataValidation(type="list", formula1='"' + ",".join(REVIEW_CHOICES) + '"', allow_blank=True,
+                        showErrorMessage=True, errorTitle=REVIEW_DECISION,
+                        error="목록 값(" + " / ".join(REVIEW_CHOICES) + ")만 넣을 수 있다")
+    letter = ws.cell(row=1, column=col).column_letter
+    dv.add(f"{letter}2:{letter}{n_rows + 1}")
+    ws.add_data_validation(dv)
 
 
 def build_report(data: dict, notices: list[str], snapshot: str) -> bytes:
@@ -140,6 +163,8 @@ def build_report(data: dict, notices: list[str], snapshot: str) -> bytes:
             df.to_excel(writer, sheet_name=name, index=False)
             ws = writer.sheets[name]
             ws.freeze_panes = "A2"
+            if name in REVIEW_SHEETS:
+                _add_review_columns(ws, len(df))
             for col in ws.columns:
                 width = max(len(str(c.value)) if c.value is not None else 0 for c in col)
                 ws.column_dimensions[col[0].column_letter].width = min(max(width + 2, 8), 70)
