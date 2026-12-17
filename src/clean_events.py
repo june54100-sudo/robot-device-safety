@@ -136,7 +136,7 @@ def check_invariants(ev: pd.DataFrame, code: str) -> None:
     """명세 §3.2 불변식. 어기면 예외로 멈춘다."""
     if ev.duplicated(["mdr_report_key", "product_code"]).any():
         raise AssertionError(f"{code}: (mdr_report_key, product_code) 중복")
-    if not ev["product_code"].isin(CODES).all():
+    if not (ev["product_code"] == code).all():
         raise AssertionError(f"{code}: 범위 밖 product_code")
     if (ev["n_devices_matched"] < 1).any():
         raise AssertionError(f"{code}: n_devices_matched < 1")
