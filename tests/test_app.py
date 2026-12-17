@@ -452,3 +452,94 @@ def test_c15_charts_use_korean_labels_and_keep_raw_values(nay):
     assert all(PROBLEM[p] == k for p, k in zip(heat["problem"], heat["problem_ko"]))
     tl = [d for d in data if "status_ko" in d.columns][0]
     assert all(RECALL_STATUS[s] == k for s, k in zip(tl["recall_status"], tl["status_ko"]))
+
+
+# ---- C17 (D-037): Excel 리포트 묶음 ---------------------------------------
+
+def report_book():
+    import pandas as pd
+    from openpyxl import load_workbook
+
+    from src.report_xlsx import build_report
+
+    read = lambda n: pd.read_csv(APP_DIR / n, dtype=str, keep_default_na=False)
+    data = {"meta": meta(), "yearly": read("nay_yearly.csv"), "top": read("nay_top_problems.csv"),
+            "causes": read("nay_recall_causes.csv"), "recalls": read("recalls_table.csv"),
+            "phl": read("phl_cases.csv"), "problem_year": read("nay_problem_year.csv"),
+            "event_lag": read("nay_event_lag.csv"), "device_groups": read("nay_device_groups.csv"),
+            "recall_timeline": read("nay_recall_timeline.csv")}
+    raw = build_report(data, FIXED + [FIXED_ASR, FIXED_PHL], "2026-12-16")
+    import io
+    return load_workbook(io.BytesIO(raw))
+
+
+@pytest.fixture(scope="module")
+def book():
+    return report_book()
+
+
+def sheet_rows(ws):
+    values = list(ws.iter_rows(values_only=True))
+    header = values[0]
+    return [dict(zip(header, v)) for v in values[1:]]
+
+
+def test_c17_sheet_order_matches_screen_sections(book, nay, phl):
+    names = book.sheetnames
+    assert names[:2] == ["안내", "규칙"]
+    # 시트 "NAY n 제목" ↔ 화면 "n. 제목 (NAY)" (D-036 번호와 같다)
+    nay_sheets = [n for n in names if n.startswith("NAY ")]
+    phl_sheets = [n for n in names if n.startswith("PHL ")]
+    assert len(nay_sheets) == len(nay.subheader) and len(phl_sheets) == len(phl.subheader)
+    for sheet, title in zip(nay_sheets, [e.value for e in nay.subheader]):
+        assert title.startswith(sheet.split()[1] + ". ")
+    for sheet, title in zip(phl_sheets, [e.value for e in phl.subheader]):
+        assert title.startswith(sheet.split()[1] + ". ")
+
+
+def test_c17_counts_equal_app_files(book):
+    def col(sheet, name):
+        return [r[name] for r in sheet_rows(book[sheet])]
+
+    def ints(file, field):
+        return [int(r[field]) for r in rows(file)]
+
+    assert col("NAY 1 연도별 보고 추이", "보고 수") == ints("nay_yearly.csv", "n_reports")
+    assert col("NAY 1 연도별 보고 추이", "보고 유형 원문(event_type)") == [r["event_category"] for r in rows("nay_yearly.csv")]
+    assert sum(col("NAY 1 연도별 보고 추이", "보고 수")) == meta()["totals"]["NAY"]["after_r1"]
+    assert col("NAY 2 문제 유형 Top 10", "보고 수") == ints("nay_top_problems.csv", "n_reports")
+    assert col("NAY 2 문제 유형 Top 10", "문제 유형 원문(product_problems)") == [r["problem"] for r in rows("nay_top_problems.csv")]
+    assert col("NAY 3 리콜 원인", "리콜 이벤트 수") == ints("nay_recall_causes.csv", "n_recall_events")
+    assert col("NAY 4 문제 유형×접수 연도", "보고 수") == ints("nay_problem_year.csv", "n_reports")
+    assert col("NAY 5 발생→접수 기간", "보고 수") == ints("nay_event_lag.csv", "n_reports")
+    assert col("NAY 6 기기 종류", "보고 수") == ints("nay_device_groups.csv", "n_reports")
+    assert col("NAY 7 리콜 개시 연도", "리콜 이벤트 수") == ints("nay_recall_timeline.csv", "n_recall_events")
+    for code in ("NAY", "PHL"):
+        sheet = f"{code} {8 if code == 'NAY' else 1} 리콜 목록"
+        expected = [r["res_event_number"] for r in rows("recalls_table.csv") if r["product_code"] == code]
+        assert [str(v) for v in col(sheet, "리콜 이벤트 번호(res_event_number)")] == expected
+    assert [str(v) for v in col("PHL 2 사례 목록", "접수일(date_received)")] == [r["date_received"] for r in rows("phl_cases.csv")]
+
+
+def test_c17_info_has_fixed_notices_source_and_rules(book):
+    info = {r["항목"]: r["내용"] for r in sheet_rows(book["안내"])}
+    contents = list(info.values())
+    for notice in FIXED + [FIXED_ASR, FIXED_PHL]:
+        assert notice in contents
+    assert info["스냅샷 날짜(R6)"] == "2026-12-16"
+    assert any("open.fda.gov" in c for c in contents)
+    assert any("공식 번역이 아니다" in c for c in contents)
+    rules = [r["규칙"] for r in sheet_rows(book["규칙"])]
+    assert {"D-029", "D-030", "D-031"} <= set(rules) and rules[:7] == [f"R{i}" for i in range(1, 8)]
+
+
+def test_c17_no_images_or_charts(book):
+    for ws in book.worksheets:
+        assert ws._images == [] and ws._charts == []
+
+
+def test_c17_download_button_on_both_codes(nay, phl):
+    for at in (nay, phl):
+        buttons = at.get("download_button")
+        assert len(buttons) == 1
+        assert buttons[0].proto.label == "리포트 내보내기 (Excel)"

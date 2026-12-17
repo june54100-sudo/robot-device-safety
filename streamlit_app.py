@@ -5,6 +5,7 @@ data/app/ 의 미리 집계한 파일만 읽고, 실행 중 API는 부르지 않
 """
 import json
 import os
+from functools import partial
 from pathlib import Path
 
 import altair as alt
@@ -13,6 +14,7 @@ import streamlit as st
 
 from src.labels_ko import (ATTRIBUTION_KO, DEVICE_NAME, EVENT_TYPE, PROBLEM, RECALL_STATUS, ROOT_CAUSE, YES_NO,
                            ko, ko_joined)
+from src.report_xlsx import MIME, build_report
 
 DEFAULT_APP_DIR = Path(__file__).resolve().parent / "data" / "app"
 CODES = ["NAY", "PHL"]
@@ -446,6 +448,18 @@ def main() -> None:
         format_func=lambda c: f"{c} — {ko(devices[c]['device_name'], DEVICE_NAME)}" if c in devices else c,
     )
     show_header(data, code)
+    # C17 (D-037): 화면의 모든 구역(NAY·PHL)을 한 Excel로. 누를 때만 만들고 앱을 다시 그리지 않는다.
+    snap = snapshot_date(meta)
+    st.download_button(
+        "리포트 내보내기 (Excel)",
+        data=partial(build_report, data, [NOTICE_SAFETY, NOTICE_EVENT_TYPE, NOTICE_ASR, NOTICE_PHL], snap),
+        file_name=f"robot-device-safety_{snap}.xlsx",
+        mime=MIME,
+        on_click="ignore",
+        icon=":material/download:",
+        key="report_xlsx",
+        help="NAY·PHL 전 구역 표 + 규칙 + 고정 문구·출처. 한국어 열은 참고 번역, 원문 열 포함",
+    )
     _section_no[0] = 0
 
     if code == "NAY":
