@@ -1,1 +1,2 @@
 scripts/deploy/* text eol=lf
+data/app/*.csv text eol=lf
