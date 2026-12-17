@@ -1,0 +1,214 @@
+product_code,res_event_number,event_date_initiated,root_cause_display,reason_summary,recall_status,n_products,platforms
+OLO,99821,2026-08-28,Nonconforming Material/Component,"A navigation system used to aid in selection and positioning of orthopedic implant system components has a workstation that may contain a 15-inch MacBook Pro battery, subject to an Apple battery recal…","Open, Classified",1,로봇 아님·미분류
+OLO,99870,2026-08-20,Process control,Robotic system square drive failed to meet design specifications potentially resulting in pin becoming stuck in square driver or the pin wobbling during drilling.,"Open, Classified",1,로봇 아님·미분류
+OLO,99467,2026-07-23,Under Investigation by firm,Software issue within robotic controller which may cause unintended movement of the robotic arm during bone preparation or instrument positioning.,"Open, Classified",1,VELYS
+OLO,99219,2026-05-08,Process control,Due to manufacturing/design issue where the knob on the tracking array may loosen causing potential misalignment of the array.,"Open, Classified",1,기타 로봇(이름만)
+OLO,98804,2026-04-23,Device Design,"The V-Block Assembly and Trackers A, B, C and E may exhibit signs of early wear and/or corrosion on the exposed magnet face.","Open, Classified",2,로봇 아님·미분류
+OLO,98516,2026-02-10,Nonconforming Material/Component,"Drill plates manufactured out of specification can result in a bone cut in excess 00800""(2.8448mm)","Open, Classified",2,로봇 아님·미분류
+OLO,98411,2026-02-02,Under Investigation by firm,"A potential issue was identified with the torque strength on the external screws of the MICS3 Angled Sagittal Saw Attachment. These screws, which secure the cover to the Angled Saw Housing, may loosen…","Open, Classified",1,로봇 아님·미분류
+OLO,98251,2026-01-02,Device Design,Due a design issue where the navigated array connection geometry is incorrect.,"Open, Classified",2,로봇 아님·미분류
+OLO,98199,2025-12-10,Under Investigation by firm,Software errors that can result in incorrect surgical instrument positioning during spinal surgery.,"Open, Classified",1,Mazor
+OLO,97973,2025-11-17,Labeling design,The NorthStar OCT Navigation Surgical Technique Guide (STG) incorrectly identified both Medtronic s Solera and Medtronic s Infinity system toolcards as compatible with the NorthStar OCT Navigation Ins…,"Open, Classified",1,로봇 아님·미분류
+OLO,97416,2025-07-28,Process control,Due to a weld breakage between the pin and inserter holder of the Inserter Adapter.,"Open, Classified",1,로봇 아님·미분류
+OLO,96686,2025-04-14,Device Design,The perc pin adaptor AMCH07200 tightening knob was found to be inconvenient to the user and the tightening markings found to be improperly placed.,"Open, Classified",1,로봇 아님·미분류
+OLO,96437,2025-03-05,Device Design,"Stryker identified an elevated complaint rate related to difficulties using the Blueprint Mixed Reality Guidance Instrumentation system is multifactorial, but in each instance prohibits the system fro…","Open, Classified",9,로봇 아님·미분류
+OLO,96030,2024-12-18,Device Design,The Pin Guide is being recalled because the metal tube may disassemble from the plastic handle. This can result in the Blueprint Mixed Reality headset being unable to detect the Pin Guide and potentia…,"Open, Classified",1,로봇 아님·미분류
+OLO,95970,2024-12-04,Under Investigation by firm,Due to an increase in complaint that the percutaneous reference pin would not fit into the patient reference frame or percutaneous pin adapter.,"Open, Classified",1,로봇 아님·미분류
+OLO,95283,2024-08-22,Software design,"Due to two software anomalies that can occur within a spine procedure.  Two issues are:
+1. Navigation Orientation - when lateral orientation radiographic images are taken, information may appear flipp…","Open, Classified",1,로봇 아님·미분류
+OLO,95277,2024-08-07,Vendor change control,Stryker has identified an issue with the characterization process that impacted the constant values assigned to the associated MICS Handpieces.,"Open, Classified",1,Mako
+OLO,95189,2024-07-17,Device Design,Software anomalies which can result in two separate issues: A lagging screen display during a navigated procedure; or the potential for a mismatch between the navigated screw and the screw information…,"Open, Classified",1,Mazor
+OLO,94635,2024-05-07,Under Investigation by firm,"CORI Surgical System with Real Intelligence Software exhibits an increased Marker Registration Error (MRE) which may cause tracker arrays to flicker on screen of the CORI Surgical System during use, a…","Open, Classified",1,CORI
+OLO,94473,2024-04-15,Device Design,"Application software intended to be deployed on Mako 3.0, part number 209999, and Mako 3.1, part number 219999, observed an increase in the Software Error #3 (SE3) error code when a Mako System shutdo…","Open, Classified",6,Mako
+OLO,94086,2024-02-12,Device Design,There is a galling effect (cold-weld) caused by friction between the array fixation pins and the TMINI array guide holes due to insufficient clearance between the outer diameter of the fixation pins a…,"Open, Classified",1,기타 로봇(이름만)
+OLO,93804,2023-12-15,Device Design,Devices may not be rendered sterile due to an internal gap that may be present on some devices causing increased difficulty cleaning prior to steam sterilization. There is an increased risk for infect…,"Open, Classified",1,로봇 아님·미분류
+OLO,93647,2023-12-07,Device Design,"A calibration error associated with the Flat Panel Fluoroscopy Fixture when used with ExcelsiusGPS for fluoroscopy workflow may lead to inaccurate navigation, which may result in device misplacement.","Open, Classified",1,로봇 아님·미분류
+OLO,93611,2023-11-28,Device Design,"Their is the potential that the percutaneous pin may have a cross-pin that may render the pin unable to fit into tap cap, or too tight to remove.","Open, Classified",2,로봇 아님·미분류
+OLO,93620,2023-11-13,Device Design,Possibility that the user is unable to resolve drill disconnection error messages.,"Open, Classified",1,CORI
+OLO,93046,2023-09-07,Software Design Change,CORI software was missing a planning stage that appears in cases of significant knee deformation (outside of the range of 3 degrees valgus to 7 degrees varus) when the surgeon chooses to define the fe…,"Open, Classified",1,CORI
+OLO,93070,2023-09-05,Software design,Software update,"Open, Classified",1,Mazor
+OLO,92749,2023-07-12,Under Investigation by firm,Incorrect Laser Marking - Solera Awl Tip Tap,"Open, Classified",1,로봇 아님·미분류
+OLO,92414,2023-06-05,Process control,The ball and spring housed within the locking mechanism of the handle can dislodge during disassembly or during impaction.,"Open, Classified",1,로봇 아님·미분류
+OLO,91781,2023-03-02,Nonconforming Material/Component,Risk of mechanical instability due to potential manufacturing error of the device,"Open, Classified",1,Cirq
+OLO,91091,2022-10-27,Other,"A warning has been added to the Surgical Technique for NextAR Shoulder, advising verification of suitable patient conditions prior to placement of the NextAR Shoulder Target Holder:
+WARNING
+Target fix…",Terminated,1,로봇 아님·미분류
+OLO,90940,2022-09-14,No Marketing Application,Due to manufacturing instruments which included additional features and adequate consideration was not given to the need for a new Regulatory filing.,"Open, Classified",1,로봇 아님·미분류
+OLO,90727,2022-08-08,Under Investigation by firm,"Certain units have the potential to exhibit infant failures whereby units either arrive non-functional, have the potential to become non-functional, or flash an error light while in use.",Terminated,1,Mako
+OLO,91294,2022-07-19,Software design,"Due to an incorrect security key, customers were unable to connect to remote monitoring during spinal surgery, neck dissections, thoracic surgeries, and upper and lower extremity procedures.","Open, Classified",1,로봇 아님·미분류
+OLO,89959,2022-03-11,Software design,"System software v1.5.1 has a system software issue related to the Daylight Savings Time (DST) change that can cause a system error, requiring the user to restart the system and potentially cause a del…",Terminated,1,VELYS
+OLO,89619,2022-01-07,Under Investigation by firm,"The product was released for distribution without passing sterilization results, which could potentially lead to insufficient sterility of the product. The highest severity risk is infection leading t…","Open, Classified",1,로봇 아님·미분류
+OLO,86700,2020-10-23,Under Investigation by firm,Stryker has discovered a characterization issue associated with the Mako Integrated Cutting System (MICS) Handpiece.  The MICS Handpiece is attached to the distal end of the robotic arm and is used to…,Completed,1,Mako
+OLO,86559,2020-09-24,Device Design,The Streamline Navigation System taps have experienced binding with other devices.,Terminated,2,로봇 아님·미분류
+OLO,86595,2020-09-24,Device Design,System does not include a drill guide.,"Open, Classified",1,로봇 아님·미분류
+OLO,86591,2020-09-11,Device Design,"The Streamline MIS Navigation System taps are not compatible
+with the Streamline MIS tap sleeve.",Terminated,1,로봇 아님·미분류
+OLO,86491,2020-09-10,Other,Appropriateness of the language used in the Tracker reprocessing instruction. Reason is that some Low Temperature sterilization conditions mentioned in the IFUs are approved based on rational document…,Terminated,1,로봇 아님·미분류
+OLO,86272,2020-08-20,Component design/selection,Holding force of the Positioning Arm can be reduced by prolonged non-use.,Terminated,1,Cirq
+OLO,86046,2020-07-16,Process control,Incorrect manufacturer calibration,Terminated,2,로봇 아님·미분류
+OLO,86048,2020-07-09,Under Investigation by firm,Characterization issue associated with the product.  This issue may cause a discrepancy during bone preparation in certain Mako Total Hip procedures.,Terminated,1,Mako
+OLO,85110,2020-02-27,Device Design,Potential for the NAVIO Soft Tissue Protector to become stuck or bound to the bone pin intraoperatively when inserting the NAVIO bone pins.,Terminated,1,NAVIO
+OLO,85016,2020-02-11,Software design,"During total knee arthroplasty (TKA), the software may incorrectly calculate femur resection depth.",Terminated,1,로봇 아님·미분류
+OLO,85387,2019-12-05,Device Design,There is a potential for the surgical system to detach from the operational room table unexpectedly.  This could result in the surgical system falling onto the patient resulting in blunt injury [hemor…,"Open, Classified",1,Mazor
+OLO,84713,2019-09-22,Software design,The navigated values displayed when using the LPI instrumentation are incorrect due to software inconsistencies (wrong data loaded).,Terminated,1,로봇 아님·미분류
+OLO,85318,2019-08-28,Employee error,Product was incorrectly assembled which could affect navigation accuracy of the device.,Terminated,1,로봇 아님·미분류
+OLO,84328,2019-07-02,Other,"The firm  has become aware that the Snapshot Trackers were not manufactured in accordance with specifications and could potentially lead to navigational inaccuracies, which may result in patient injur…",Terminated,1,로봇 아님·미분류
+OLO,83299,2019-06-28,Nonconforming Material/Component,"Apple has determined that, in a limited number of older generation 15-inch MacBook Pro Units, the battery may overheat and pose a fire safety risk.  To date, Intellijoint has distributed, 15-inch MacB…",Terminated,1,로봇 아님·미분류
+OLO,82738,2019-04-25,Under Investigation by firm,The bearings of the saw attachments were ungreased.,Terminated,2,Mako
+OLO,82797,2019-04-12,Under Investigation by firm,"The OMNIBotics iBlock Cutting Guide does not lock onto the iBlock Saw Guide as
+intended and may loosen during use.",Terminated,1,기타 로봇(이름만)
+OLO,84045,2018-12-06,Device Design,"Under certain circumstances, the percutaneous pin adapter used with the StealthAir Frame Assembly may slightly rotate after surgical placement and not return to its original position, even when connec…",Terminated,1,로봇 아님·미분류
+OLO,80621,2018-07-24,Under Investigation by firm,Specific lots of the Vizadisc Knee Procedure Tracking Kit and Vizadisc Hip Procedure Tracking Kit have the potential to be damaged on the Vizadisc reflective material causing an inability to be detect…,Terminated,2,Mako
+OLO,80552,2018-05-10,Nonconforming Material/Component,Out of tolerance.,Terminated,1,Mako
+OLO,80091,2018-03-30,Process control,There is a potential for the cutter head to detach from the cutter shaft.,Terminated,1,로봇 아님·미분류
+OLO,80762,2017-12-27,Nonconforming Material/Component,Communication-connection error.,Terminated,1,Mako
+OLO,79585,2017-12-01,Error in labeling,Incorrect product and/or label. Sizing is labeled incorrectly.,Terminated,1,로봇 아님·미분류
+OLO,77950,2017-08-07,Software design,"Software discrepancy of not showing all the EE constants, when the screen is filled.",Terminated,2,Mako
+OLO,78064,2017-07-11,Nonconforming Material/Component,Vix Bit may fracture during use.,Terminated,1,로봇 아님·미분류
+OLO,77894,2017-06-29,Device Design,"Potential for Spinal Clamps to be damaged when opened beyond intended limits, either no opening once attached to a patient's spinous process or leaving a component behind in the patient's body followi…",Terminated,5,로봇 아님·미분류
+OLO,77553,2017-06-07,Employee error,An intermittent electrical problem that could lead to a loss of system power due to a loose screw connection.,Terminated,1,Mako
+OLO,78944,2017-05-01,Software design,Robot arm being sent to the wrong position,Terminated,1,ROSA
+OLO,76820,2017-02-27,Component change control,Unapproved change made by the supplier.,Terminated,1,ROSA
+OLO,76508,2017-02-20,Other,There has been an increase in the number of complaints regarding bent or broken Drive Pins of the Validation Tool manufactured with drawing Revision M to P,Terminated,1,로봇 아님·미분류
+OLO,76158,2016-12-22,Labeling design,Five (5) AFMEA Risk Control Measures are missing from the MAKO RIO THA Application User Guides,Terminated,1,Mako
+OLO,83777,2016-12-02,Nonconforming Material/Component,Instruments were developed without adequate consideration given to the need for a new regulatory filing. This event was reported to FDA as part of Stryker's retrospective review of K2M product field a…,Terminated,1,로봇 아님·미분류
+OLO,75548,2016-10-27,Mixed-up of materials/components,Brainlab Knee Navigation System: Femoral and Tibial Cutting Block Adapter Base with specific serial numbers might contain parts made from incorrect material and therefore not be suitable for reprocess…,Terminated,1,로봇 아님·미분류
+OLO,75499,2016-10-14,Error in labeling,Incorrect lot number on outer kit,Terminated,1,로봇 아님·미분류
+OLO,76025,2016-09-29,Component change control,Failure of the Offset Cup Reamer Handle not engaging its mating components.,Terminated,1,Mako
+OLO,74715,2016-07-18,Software design,"Medtronic Navigation, Inc. announces a voluntary field action for the Medtronic Navigation StealthStation Software applications affected by Neurologica BodyTom/CereTom floor-based scanners.",Terminated,1,로봇 아님·미분류
+OLO,73512,2016-02-23,Nonconforming Material/Component,Potential disassociation of the orientation pin.,Terminated,1,Mako
+OLO,73199,2015-11-25,Component change control,"Stryker Orthpaedics became aware that there is the potential for the 210540 MAKOplasty Hip Array Kit Laminate 150230 to list two part numbers for the RIO Base Array, which is item #5 on the product ta…",Terminated,1,로봇 아님·미분류
+OLO,78443,2015-10-29,Software design,A design change was initiated to update ROSA Spine 1.0.2 to version ROSA Spine 1.0.2.16 to resolve software bugs and improve usability and stability of the ROSA Spine device.,Terminated,1,ROSA
+OLO,72183,2015-09-14,Labeling design,Specific use conditions can increase the possibility of a screwdriver tip deforming or breaking during surgery.,Terminated,1,로봇 아님·미분류
+OLO,72224,2015-07-16,Device Design,The locking pin on the RIO Base Array is damaged during assembly onto the RIO Base Array Connector.,Terminated,1,Mako
+OLO,71202,2015-04-19,Device Design,Zimmer CAS has determined that the potential exists for the spikes on the iASSIST Tibial Alignment Guide to bend or break during insertion or extraction from the tibia during use.,Terminated,1,로봇 아님·미분류
+OLO,70374,2015-01-22,Device Design,"When using the MAKOplasty partial knee Arthroplasty application, the burr continues spinning outside of the stereotactic boundary and after the control switches (foot pedal and trigger) cease to be ac…",Terminated,1,Mako
+OLO,70291,2015-01-16,Reprocessing Controls,The recommended sterilization and drying parameters are not effective to achieve the minimum required sterilization level.,Terminated,1,로봇 아님·미분류
+OLO,69465,2014-10-07,Device Design,MAKO has identified the potential that the shell impactors may be damaged intraoperatively.,Terminated,3,로봇 아님·미분류
+OLO,73202,2014-04-30,Process control,Revision of the field manual,Terminated,1,Mako
+OLO,68015,2014-04-11,Software design,Blue Belt Technologies is conducting a voluntary recall for their Navio PFS system which is used during orthopedic knee surgery. One of the electronic modules inside the computer cart assembly may hav…,Terminated,1,로봇 아님·미분류
+OLO,63607,2012-09-12,Software design,"MAKO Surgical Group recalled their RIO System software, version 2.4 and is implementing software version 2.5 to address a software functional issue with the existing version of the system's software. …",Terminated,1,Mako
+OLO,75614,2011-10-06,Software design,"Zimmer CAS voluntarily conducted a retrospective recall of the Navitrack System - OS Knee Universal software ORTHOsoft-UniTkr-2.3.2.6, due to a calibration sequence crash.",Terminated,1,로봇 아님·미분류
+OLO,58162,2011-01-20,Software change control,MAKO Surgical Corp. is recalling their RIO Robotic Arm Interactive Orthopedic System (RIO) due to software issue that exist that could potentially result in a bone resection. No adverse events reporte…,Terminated,1,Mako
+OLO,57047,2010-10-15,Other,Targeting software has been found to provide erroneous targeting when used with the 13 mm TAN/FAN Left nails.,Terminated,1,로봇 아님·미분류
+HAW,99855,2026-09-24,Process control,"Device may fracture during use at the laser welded joint on the pointer tube. If this happens, loose parts may fall out of the product while the device is inside the patient.","Open, Classified",1,로봇 아님·미분류
+HAW,99895,2026-08-31,Under Investigation by firm,Sterile Passive spheres and biopsy needle kits contain variation in the reflective material  which may affect the ability of the navigation system to detect and track the spheres.,"Open, Classified",4,로봇 아님·미분류
+HAW,98612,2026-03-19,Device Design,"Locking mechanisms  may not properly secure to the Arc system, resulting in shifting of coordinates during procedures.","Open, Classified",1,로봇 아님·미분류
+HAW,97988,2025-11-12,Under Investigation by firm,"When the device is activated during surgery, the device software issues an error message ""Instrument Face Mask (6001385000000) is not valid for this application"" resulting in an inability to use the d…","Open, Classified",1,로봇 아님·미분류
+HAW,97705,2025-09-30,Process change control,Due to increased risk that paint flakes from the engravings may separate from the device and there is the possibility that the flake may inadvertently enter the wound,"Open, Classified",1,로봇 아님·미분류
+HAW,95479,2024-10-04,Process change control,A complaint was received (MDR 3002250546-2024-00003) prompting an investigation. The investigation revealed a schematic for a spacer tube which is too long relative to the size of other components was…,"Open, Classified",1,로봇 아님·미분류
+HAW,95484,2024-09-25,Under Investigation by firm,"Elekta has become aware that Disposable Biopsy Needles can contain some microscopic debris on the inside of the biopsy needle. The material in the debris is stainless steel, same material as the biops…","Open, Classified",1,로봇 아님·미분류
+HAW,94411,2024-03-26,Software design,"Due to a software issue, there is the potential for a missing digit, letter, or decimal in either the ""distance to target"" or ""tip stop point"" display during navigation.","Open, Classified",1,로봇 아님·미분류
+HAW,94197,2024-03-15,Under Investigation by firm,Elekta has become aware that Disposable Biopsy Needles (911933) from one batch (837838839) can contain some microscopic debris on the inside of the biopsy needle. The material in the debris is stainle…,"Open, Classified",1,로봇 아님·미분류
+HAW,94163,2024-02-26,Process control,"Defective Skull Anchor Key. After attachment of the single use Skull Anchor Key to the patient, the user was unable to attach the CT Localizer to perform stereotactic Imaging. Attachment of the locali…","Open, Classified",1,로봇 아님·미분류
+HAW,93742,2023-12-11,Package design/selection,Sterile-packed Cranial Drills may not be sterile due to a breach in the packaging and/or may have discoloration near the drill tip.,"Open, Classified",3,로봇 아님·미분류
+HAW,93158,2023-09-27,Software design,Due to a software anomaly which potentially could result in the surgical planning data shifting to an unintended location.,"Open, Classified",1,로봇 아님·미분류
+HAW,92141,2023-04-11,Software design,"During non-axial/some axial exams, software anomalies occur during procedures affecting depth gauge graphic displays for cranial biopsy; causing displays to no longer synchronize with other navigation…","Open, Classified",1,로봇 아님·미분류
+HAW,92269,2023-04-11,Software design,"In nonaxial/some axial exams if surgical plan utilized, Target Guidance selected, tip projection utilized, Navigate Projection enabled, software anomaly may occur during tumor resection/shunt placemen…","Open, Classified",1,로봇 아님·미분류
+HAW,91780,2023-03-01,Labeling Change Control,The incorrect IFU was distributed with the devices.,"Open, Classified",1,로봇 아님·미분류
+HAW,91354,2022-12-15,Process control,Due to increasing complaint trend for the Non-Invasive Patient Tracker system where complaints analysis indicates that users are unable to successfully verify their navigation instruments during image…,"Open, Classified",1,로봇 아님·미분류
+HAW,89058,2021-11-11,Software design,Cranial biopsy procedure software can enter a state where the biopsy depth gauge is no longer synchronized with the rest of the navigational information on the screen and may display an incorrect posi…,"Open, Classified",1,로봇 아님·미분류
+HAW,89074,2021-11-09,Process control,"A tracker that holds and guides neurosurgical surgical instruments may be subject to separation/weld failure, where the tracker connects to the instrument tube. If a weld separation occurs and a navig…","Open, Classified",1,Stealth Autoguide
+HAW,88746,2021-09-22,Software design,The firm has become aware of a software anomaly affecting ROSA One 3.1 Brain application which led to the inaccurate placement of an electrode during surgery. The firm has received 3 global complaints…,"Open, Classified",1,ROSA
+HAW,88586,2021-08-31,Process control,There was an increase in complaints related to tip breaks and wobble/vibration.,"Open, Classified",1,로봇 아님·미분류
+HAW,86438,2020-08-31,Software design,Brainlab Ultrasound Navigation Software does not support the modification of the probe's image width.,Terminated,1,로봇 아님·미분류
+HAW,85836,2020-06-10,Device Design,The locking mechanism at the interface of the Instrument Carrier and the Leksell Vantage Arc may not function properly.,Terminated,1,로봇 아님·미분류
+HAW,85901,2020-06-05,Nonconforming Material/Component,There is a potential for specific camera units to be affected by a characterization issue during manufacturing that results in inaccurate navigation while utilizing both the active and passive tracker…,Terminated,1,로봇 아님·미분류
+HAW,85352,2020-03-30,Process design,A faulty locking piece of the Instrument Carrier that does not fulfil the requirement of locking force to the Arc has been found during an internal check of a Leksell Vantage Stereotactic Arc System.,Terminated,1,로봇 아님·미분류
+HAW,84642,2020-01-06,Software design,"Some cross-sectional images from the image acquisitions of the patients head may not be reconstructed/displayed properly in two and three dimension views when using ROSA Brain software, potentially co…",Terminated,2,ROSA
+HAW,84191,2019-10-30,Process control,"The firm has become aware that due to a manufacturing issue impacting the biopsy needle depth stop,  there exist the potential that some biopsy needle depth stops, when tightened, may not securely tig…","Open, Classified",3,로봇 아님·미분류
+HAW,83665,2019-09-10,Software in the Use Environment,"The instrument holder may be sent on a trajectory that is not within the intended target. If it is not corrected, the associated device may be placed incorrectly.",Terminated,1,ROSA
+HAW,85243,2019-08-09,Software design,Entry point and lead placement inaccuracies during deep brain stimulation lead implantation procedures may occur when using a specific combination of the firm's Steriotactic System and auto-registrati…,Terminated,1,로봇 아님·미분류
+HAW,82304,2019-02-27,Software design,"In certain occurrences, the affected navigation software application might unexpectedly display a navigated instrument in an axial, coronal/sagittal (ACS) view representation with fixed planes in the …",Terminated,1,로봇 아님·미분류
+HAW,81317,2018-10-09,Software design,This recall has been initiated due to a software defect found in the Guide System software when used with NICO BrainPath ports under certain circumstances. When one trajectory is set with a blue port …,Terminated,1,로봇 아님·미분류
+HAW,81214,2018-09-26,Device Design,"An incorrect display of the Biopsy Depth Gauge graphical representation in the Guidance View using Cranial software, which resulted in the biopsy of healthy tissue.",Terminated,1,로봇 아님·미분류
+HAW,80148,2018-05-10,Device Design,The FHC Depth Stop Adapter may cause damage to the lead and stylet when the depth stop screw is over-tightened onto the lead. This damage can manifest as low impedances or a short circuit between one …,Terminated,15,로봇 아님·미분류
+HAW,80061,2018-05-08,No Marketing Application,Replacement of units lacking an updated device approval.,Terminated,1,ROSA
+HAW,78715,2017-11-16,Nonconforming Material/Component,"Due to a human error at a supplier, an unknown number of devices within one specific production lot of Brainlab DrapeLink Adapters (Left/Right) were not
+manufactured according to defined specification…",Terminated,1,로봇 아님·미분류
+HAW,79335,2017-10-16,Software Manufacturing/Software Deployment,"Stryker Instruments and Stryker Leibinger GmbH & Co. KG are
+voluntarily recalling certain serial numbers Thoracic Pedicle Feelers that are used in conjunction with the Stryker Navigation
+System becaus…",Terminated,1,로봇 아님·미분류
+HAW,77354,2017-05-10,Software in the Use Environment,Software issue related to the StealthStation S7 system and the Synergy Spine application Version 2.1 configured with Spine Tool Install CD version 25.  Issue may result in user being unable to navigat…,Terminated,1,로봇 아님·미분류
+HAW,78944,2017-05-01,Software design,Robot arm being sent to the wrong position,Terminated,1,ROSA
+HAW,76820,2017-02-27,Component change control,Unapproved change made by the supplier.,Terminated,1,ROSA
+HAW,76060,2016-12-12,Process change control,"Medtronic Navigation, Inc. announces a voluntary field action for the AxIEM Touch N Go Pointer Probe because the patient registration accuracy may compromise navigation accuracy when using the Stealth…",Terminated,1,로봇 아님·미분류
+HAW,77648,2016-10-11,Process design,Complaint of the head holder connector locking up mechanically when tightened.,Terminated,1,ROSA
+HAW,77741,2016-07-29,Error in labeling,Non-conforming product label.,Terminated,1,ROSA
+HAW,78367,2016-07-20,Software design,"Communication errors between ROSANNA BRAIN software, MARIO software and the Stubli CS8C controller.",Terminated,1,ROSA
+HAW,74715,2016-07-18,Software design,"Medtronic Navigation, Inc. announces a voluntary field action for the Medtronic Navigation StealthStation Software applications affected by Neurologica BodyTom/CereTom floor-based scanners.",Terminated,5,로봇 아님·미분류
+HAW,77742,2016-05-27,Process control,"Insufficient amount of washers in the Telescopic Arm, allowing some movement of the device.",Terminated,1,ROSA
+HAW,77743,2016-04-08,Software design,Potential for software to change the final tool orientation for the command position without command.,Terminated,1,ROSA
+HAW,73337,2016-02-22,No Marketing Application,Medtronic Navigation is recalling the Biotex Adapter Kit because it was commercially distributed by BioTex without a cleared premarket [510(k)] from FDA.,Terminated,1,로봇 아님·미분류
+HAW,77614,2016-01-20,Software design,Complaints were received reporting the system would freeze/shut down while in Fulgurate mode.,Terminated,1,ROSA
+HAW,72747,2015-12-04,Component design/selection,"Out of tolerance for radio frequency emissions. At the 150-1000MHz frequency, the testing indicated the BrightMatter Navigation system was up to 20dB uV/meter higher than the applicable IEC 60601-1-2:…",Terminated,1,로봇 아님·미분류
+HAW,72183,2015-09-14,Labeling design,Specific use conditions can increase the possibility of a screwdriver tip deforming or breaking during surgery.,Terminated,1,로봇 아님·미분류
+HAW,72068,2015-08-21,Process design,Integra identified that the UCHRAP component (Arc Adapter Plate) would not assemble properly to the UCHRAR component (ARC Adapter Ring) of the Compact Head Ring Adapter due to an error in the manufact…,Terminated,1,로봇 아님·미분류
+HAW,71996,2015-08-18,Process control,Disposable Reflective Marker Spheres (DRMS) for Brainlab Image Guided Surgery (IGS) Systems: DRMS spheres may separate at the mid-point where the two halves of the sphere are sealed together.,Terminated,1,로봇 아님·미분류
+HAW,71756,2015-07-17,Process change control,"The adhesive between the sphere assembly and the biopsy needle shaft may be compromised, causing the sphere assembly to move on the needle shaft.  This may result in inaccurate navigation and improper…",Terminated,2,로봇 아님·미분류
+HAW,69804,2015-06-10,Process control,"Inadequate curing of adhesive, may cause the two halves of the spheres to separate.",Terminated,1,로봇 아님·미분류
+HAW,71342,2015-05-26,Error in labeling,Medtronic Navigation is initiating a field correction due to the potential for injury which could occur as a result of cleaning the Medtronic Navigated Cannulated Taps.,Terminated,1,로봇 아님·미분류
+HAW,71350,2015-05-20,Process control,"Inadequate curing of adhesive, which may cause the two halves of the spheres to separate.",Terminated,1,로봇 아님·미분류
+HAW,71248,2015-05-08,Nonconforming Material/Component,Instances of data sets not being accurately registered to the patient anatomy were observed.,Terminated,1,로봇 아님·미분류
+HAW,71278,2015-05-05,Mixed-up of materials/components,Passive Planar Blunt Probe (Lot# 150223) was manufactured with a sharp tip rather than a blunt tip.,Terminated,1,로봇 아님·미분류
+HAW,71268,2015-05-04,Process control,"Stryker initiated a device recall of the Navigation System II-Cart, Camera Articulated Arm because there is a potential that the weld seam between the main stud and the two flaps on the Articulated Ar…",Terminated,1,로봇 아님·미분류
+HAW,81521,2014-11-26,Device Design,In some situations the carousel position pin (locker) may cause the carousel upper plate to pop out and the carousel may then inadvertently move.,Terminated,1,로봇 아님·미분류
+HAW,77626,2014-11-06,Device Design,Potential failure of a force feedback sensor that may result in continued movement of an operating arm (rather than an immediate stop as intended).,Terminated,1,ROSA
+HAW,78362,2014-09-05,Software design,The software issue described was corrected in the modification to the MXTTOUT controller parameter settings.,Terminated,1,ROSA
+HAW,68615,2014-06-11,Nonconforming Material/Component,Potential for misalignment of the Z-stage scale. Using one of these devices for a procedure could result in the microelectrode being inserted to an incorrect target depth.,Terminated,1,로봇 아님·미분류
+HAW,77750,2014-06-04,Software Design Change,Software corrections reactivating the cooperative endoscopy mode.,Terminated,1,ROSA
+HAW,68845,2014-05-21,Software in the Use Environment,"Brainlab Navigation Software Spine & Trauma 3D 2.0/2.1 offers automatic registration of intraoperatively acquired CT image data sets. To enable automatic registration, the software requires the gantry…",Terminated,1,로봇 아님·미분류
+HAW,68261,2014-05-13,Process change control,"The Stryker NAV3i Platform Power Boxes produced between December 9, 2013 and March 7, 2014 may have been assembled without electrical insulation of the soldering joints",Terminated,2,로봇 아님·미분류
+HAW,68145,2014-04-24,Nonconforming Material/Component,"Medtronic Navigation is recalling certain Medtronic single-use, disposable devices because there was not sufficient control to assure that returned, unused devices were appropriately examined for prod…",Terminated,23,로봇 아님·미분류
+HAW,78372,2014-02-14,Error in labeling,An undetected shift between the information displayed in the navigation software and the actual patient anatomy,Terminated,1,ROSA
+HAW,77598,2013-12-18,Device Design,Possible break in the connector of the Force Sensor.,Terminated,1,ROSA
+HAW,67569,2013-11-18,Software design,"The ""fluoro match registration"" function of the Navigation Software Spine & Trauma 3D 2.0 allows the user to intraoperatively match e.g., CT data sets to the current patient anatomy visible on fluoros…",Terminated,1,로봇 아님·미분류
+HAW,67017,2013-11-15,Nonconforming Material/Component,Brainlab has determined that pins of thee Instrument Star Unit ML (Calibration with ICM4) with specific serial numbers might have been made of an incorrect material that is not suitable for the necess…,Terminated,1,로봇 아님·미분류
+HAW,65782,2013-07-23,No Marketing Application,Potential for clinical errors.,Terminated,1,로봇 아님·미분류
+HAW,65743,2013-07-15,Software design,"Medtronic Navigation, Inc. has initiated a field correction to their Framelink software version 5.4 which can be used on Medtronic Navigation StealthStation 57 and i7 systems or a Medtronic Planning S…",Terminated,1,로봇 아님·미분류
+HAW,71924,2013-04-22,Software in the Use Environment,Software Error: The effect of setup on overall navigation accuracy could potentially intensify small inaccuracies arising from individual steps of a complex navigation procedure that may cause an inac…,Terminated,1,로봇 아님·미분류
+HAW,77672,2013-02-10,Software design,Issue with optional neuro-endoscopy module detected under specific conditions during internal testing.,Terminated,1,ROSA
+HAW,77662,2013-02-05,Device Design,Observed instability of the device.,Terminated,1,ROSA
+HAW,63722,2012-11-13,Process control,Medtronic is recalling certain Vertex Max Drill Tubes which are used with the StealthStation System due to a defect related to the internal threading for component set up.,Terminated,1,로봇 아님·미분류
+HAW,62978,2012-08-09,Device Design,"T-handle screw is used on a complementary product to the CRW, the Integra HRAIM, which is the CT-compatible intubation Head Ring Assembly.  When the T-handle on the HRAIM intubation hoop is tightened,…",Terminated,2,로봇 아님·미분류
+HAW,77667,2012-04-19,Device Design,Potential failure of the optical distance sensor due to cable disconnection.,Terminated,1,ROSA
+HAW,61173,2012-02-06,Device Design,"When subjected to bending, twisting, and malleting, the probe tips break off when used in the sacrum for which they are not indicated for use. These probes are approved for use in the lumbar vertebra.",Terminated,2,로봇 아님·미분류
+HAW,54621,2011-06-02,Software design,Software allows incorrect patient or patient history to be displayed.,Terminated,1,로봇 아님·미분류
+HAW,60150,2011-03-25,Under Investigation by firm,Recent newspaper articles outlined improper use of SRS Cone Collimator accessories that injured patients on Brainlab and Varian systems.,Terminated,1,로봇 아님·미분류
+HAW,57858,2011-01-20,Labeling design,Distal end of tactile probe may break off during use.,Terminated,2,로봇 아님·미분류
+HAW,57818,2011-01-12,Manufacturing material removal,Overall length of the intubation hoop in the  HRAIM Intubation Head Ring Assembly is  too long and will not allow a device to to attach,Terminated,1,로봇 아님·미분류
+HAW,57696,2010-12-22,Component design/selection,Position Sensor Unit may generate tracking errors or may stop tracking immediately.,Terminated,1,로봇 아님·미분류
+HAW,57549,2010-12-15,Component design/selection,Incorrectly manufactured drill tube could cause incorrect screw placement during spinal surgery.,Terminated,1,로봇 아님·미분류
+HAW,57487,2010-11-10,Software design,"When users imports more than one image set and changes the viewing direction for both images, the orientation of every other image series might be stored incorrectly, as a mirror image. This may lead …",Terminated,19,로봇 아님·미분류
+HAW,57277,2010-11-05,Component design/selection,Electronic surgical navigation aid may lose tracking ability or stop working.,Terminated,1,로봇 아님·미분류
+HAW,56893,2010-09-24,Other,Drill guide handle may detach unintentionally during use.,Terminated,1,로봇 아님·미분류
+HAW,56013,2010-06-14,Device Design,"Excessive wear at the power cord retractor or incorrect assembly of the power plug may cause sparking, intermittent loss of power, or electrical shock.",Terminated,1,로봇 아님·미분류
+HAW,55287,2010-03-30,Device Design,Fixation thumbscrew on the DBS depth stop adapter may be overtightened and damage the implantable lead.,Terminated,4,로봇 아님·미분류
+HAW,54381,2009-11-03,Error in labeling,"Orthopedic clamp may slip if used with non-indicated system, resulting in possible inaccurate navigation information being displayed.",Terminated,1,로봇 아님·미분류
+HAW,53687,2009-11-02,Device Design,The power cord female receptacle is not recessed sufficiently and may present a shock hazard.,Terminated,1,로봇 아님·미분류
+HAW,53614,2009-10-26,Software design,"Multiple software-related malfunctions may occur.  The device may suddenly stop working, the screen may freeze, the screen may only be updated very slowly, the unit may not respond to user input, or t…",Terminated,2,로봇 아님·미분류
+HAW,57604,2009-10-02,Labeling design,"New protocols for MR sequences may result in higher RF energies deposited during MR scanning, generating heat in uninsulated fixation posts.",Terminated,1,로봇 아님·미분류
+HAW,53033,2009-07-17,Device Design,"Cables fail to provide adequate transmission.  MAKO Surgical Corporation is recalling 200996 Cable Assembly, Hybrid Extended Length; 200997 Cable Assembly, Hybrid, Guidance Module; and 200998 Cable As…",Terminated,1,Mako
+HAW,75615,2009-06-09,Nonconforming Material/Component,"Zimmer CAS voluntarily conducted a retrospective recall on specific P7 Position Sensors (Cameras), installed on  Sesamoid and Sesamoid Plasty CAS workstations due to a series
+of these components deter…",Terminated,1,로봇 아님·미분류
+HAW,75613,2008-10-28,Software design,"Zimmer CAS voluntarily conducted a retrospective recall of the Navitrack System OS Knee Universal software versions 2.2.0.82, 2.2.1.3, 2.1.6.0.2, D.54 and A.42  due to software issues resulting in err…",Terminated,1,로봇 아님·미분류
+HAW,50086,2008-10-08,Process control,Measuring fixture is incorrectly graduated.,Terminated,1,로봇 아님·미분류
+HAW,50746,2008-08-19,Software design,"Incorrect parameters:  If the user switches from one surgeon profile to another surgeon profile after completing anatomical landmark acquisition tasks, the application will continue to use the initial…",Terminated,1,로봇 아님·미분류
+HAW,75612,2008-06-20,Software design,"ZIMMER CAS voluntarily conducted a retrospective recall of the Navitrack System - OS Knee Universal, due to software anomalies which were corrected with a new revision in version 2.2.1.3.",Terminated,1,로봇 아님·미분류
+HAW,48710,2008-06-05,Labeling False and Misleading,Instructions have been updated to include new warnings regarding percutaneous pin placement during surgery in order to mitigate the risk of femur fractures.,Terminated,7,로봇 아님·미분류
+HAW,75609,2008-06-04,Device Design,Zimmer CAS voluntarily conducted a retrospective recall of the  Sesamoid Plasty due to the risk of the top of the workstation to potentially fall over during disassembly.,Terminated,1,로봇 아님·미분류
+HAW,48598,2008-05-02,Component design/selection,"The product in its current state may fail during use, which would cause the instrument to be in-accurate.",Terminated,1,Mako
+HAW,45912,2007-10-04,Package design/selection,"Sterilty (package integrity) Compromised:  Some failures were for damage to the outer pouch, while another set of failures were for the seals on this pouch.  The seal between the inner tray and lid ha…",Terminated,1,로봇 아님·미분류
+HAW,49122,2007-08-06,Device Design,"Inadequate weld on tracker, knob oversized and poor thread design on attachment screw results in seizing.  
+The instrument may break during use, resulting in surgical delay and an increased risk of in…",Terminated,1,로봇 아님·미분류
+HAW,62397,2006-11-08,Device Design,GE Healthcare is aware of a few instances where the Axcess Cranial Screw has broken during insertion.  There is a possibility that breaking of the screws could lead to a health hazard.,Terminated,1,로봇 아님·미분류
+HAW,36214,2006-09-08,Other,"A component of the device is a Dell laptop computer, which contains batteries that are under recall because they can overheat and cause a fire.",Terminated,4,로봇 아님·미분류
+HAW,36234,2006-06-20,Other,Manufacturer recall of the device due to the possibility of pressure plate fractures/breakage.,Terminated,1,로봇 아님·미분류
+HAW,49121,2006-04-27,Device Design,"The three-point array may break during use, resulting in surgical delay and an increased risk of infection.",Terminated,1,로봇 아님·미분류
+HAW,34604,2006-02-01,Other,Knee Navigation Disposable Kits were programmed with an incorrect identification number on the tracker ROM chip which would not permit navigation during surgery.,Terminated,1,로봇 아님·미분류
+HAW,33946,2005-10-31,Other,Power Assist microTargeting System may advance beyond intended target,Terminated,2,로봇 아님·미분류
+HAW,55144,2005-05-23,Other,Images from a different patient can be imported without a warning for the user.,Terminated,1,로봇 아님·미분류
+HAW,31718,2005-03-14,Other,Potential for non-sterile pin to contaminate sterile field,Terminated,1,로봇 아님·미분류
+HAW,31133,2005-01-28,Other,"The Stealth Station Cranial Application Version 4.5 contains a software anomaly, which may present a hazard to the patient.",Terminated,1,로봇 아님·미분류
+HAW,29675,2004-07-14,Other,"The tracker is not locking adequately to the anchoring pin, resulting in unacceptable movement, which will affected the patient tracker system.",Terminated,2,로봇 아님·미분류
+HAW,27734,2003-10-31,Other,Surgical devices intended for single use were not labeled for single use.,Terminated,1,로봇 아님·미분류

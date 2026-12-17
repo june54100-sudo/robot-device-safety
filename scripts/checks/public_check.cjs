@@ -100,6 +100,13 @@ async function safe(name, fn) {
     check(`리콜 PHL ${E.recalls.PHL}건`, body.includes(`PHL 리콜 ${fmt(E.recalls.PHL)}건`));
   });
 
+  await safe('정형·신경 로봇 리콜', async () => {
+    const o = E.ortho_recalls.OLO;
+    const want = `OLO 리콜 ${fmt(o.events)}건 중 제품 설명에 로봇 플랫폼 이름이 있는 리콜 ${fmt(o.robot)}건`;
+    const body = await open(page, '/ortho', want);
+    check(`정형·신경 로봇 OLO 리콜 ${o.events}건·로봇 ${o.robot}건`, body.includes(want));
+  });
+
   await safe('국내 보유 현황', async () => {
     const want = `신고 ${fmt(E.kr.rows)}행 · 의료기관 ${fmt(E.kr.institutions)}곳 · 장비 ${fmt(E.kr.devices)}대`;
     const body = await open(page, '/kr-holdings', '국내 수술로봇 보유 현황');

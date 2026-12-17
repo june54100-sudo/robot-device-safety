@@ -1,10 +1,11 @@
-// C41 정형·신경 로봇(OLO·HAW) 공개 URL 체크리스트. 기대값은 data/app/ortho_meta.json. 사용: node check41_ortho.cjs [url]
+// C41·C42 정형·신경 로봇(OLO·HAW) 공개 URL 체크리스트. 기대값은 data/app/ortho_meta.json·expected.json(리콜). 사용: node check41_ortho.cjs [url]
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
 const URL = (process.argv[2] || 'https://robot-device-safety.vercel.app').replace(/\/$/, '');
 const { EDGE, OUT } = require('./common.cjs');
 const META = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'app', 'ortho_meta.json'), 'utf8'));
+const EXP = JSON.parse(fs.readFileSync(path.join(__dirname, 'expected.json'), 'utf8')).ortho_recalls;
 const fmt = (n) => n.toLocaleString('en-US');
 const results = [];
 const check = (name, ok, info = '') => results.push({ name, ok: !!ok, info });
@@ -22,8 +23,10 @@ const check = (name, ok, info = '') => results.push({ name, ok: !!ok, info });
   check('② 상단 메뉴: 정형·신경 로봇', await page.getByRole('link', { name: '정형·신경 로봇', exact: true }).count() >= 1);
   check('② 제목·안전성 고지가 위', t.includes('정형·신경 로봇 보고 (OLO·HAW)') && t.indexOf('안전성 판단 불가') >= 0 && t.indexOf('안전성 판단 불가') < t.indexOf('1. 플랫폼별 보고 수'));
   check('③ OLO 요약: 로봇·미분류 건수', t.includes(`로봇 플랫폼 이름이 있는 보고 ${fmt(olo.robot)}건`) && t.includes(`로봇 아님·미분류 ${fmt(olo.not_robot)}건`));
-  check('③ 구역 1–3·주의·출처', ['1. 플랫폼별 보고 수', '2. 연도별 보고 추이', '3. 로봇 보고 문제 유형 Top 10', '읽을 때 주의', 'open.fda.gov'].every(s => t.includes(s)));
-  check('③ 표 2개·차트·지표 카드 없음', await page.locator('[data-testid="stDataFrame"]').count() === 2
+  check('③ 구역 1–4·주의·출처', ['1. 플랫폼별 보고 수', '2. 연도별 보고 추이', '3. 로봇 보고 문제 유형 Top 10', '4. 리콜', '읽을 때 주의', 'open.fda.gov'].every(s => t.includes(s)));
+  const ro = EXP.OLO;
+  check('⑤ OLO 리콜 요약(C42)', t.includes(`OLO 리콜 ${fmt(ro.events)}건 중 제품 설명에 로봇 플랫폼 이름이 있는 리콜 ${fmt(ro.robot)}건`) && t.includes(`로봇 아님·미분류 ${fmt(ro.events - ro.robot)}건`));
+  check('③ 표 4개·차트·지표 카드 없음', await page.locator('[data-testid="stDataFrame"]').count() === 4
     && await page.locator('[data-testid="stVegaLiteChart"]').count() === 1 && await page.locator('[data-testid="stMetric"]').count() === 0);
   await page.screenshot({ path: OUT + 'deploy_c41.png', fullPage: true });
   await page.getByText('HAW · Neurological', { exact: false }).first().click();
@@ -31,6 +34,10 @@ const check = (name, ok, info = '') => results.push({ name, ok: !!ok, info });
   t = await body();
   check('④ HAW 선택 → 로봇·미분류 건수', t.includes(`로봇 플랫폼 이름이 있는 보고 ${fmt(haw.robot)}건`) && t.includes(`로봇 아님·미분류 ${fmt(haw.not_robot)}건`));
   await page.waitForTimeout(3000);  // 코드 전환 뒤 재렌더 대기
+  const rh = EXP.HAW;
+  const wantHaw = `HAW 리콜 ${fmt(rh.events)}건 중 제품 설명에 로봇 플랫폼 이름이 있는 리콜 ${fmt(rh.robot)}건`;
+  await page.getByText(`HAW 리콜 ${fmt(rh.events)}건`, { exact: false }).first().waitFor({ timeout: 60000 }).catch(() => {});
+  check('⑤ HAW 리콜 요약(C42)', (await body()).includes(wantHaw), wantHaw);
   const box = page.getByRole('combobox').first();
   await box.click();
   await box.fill('ROSA');

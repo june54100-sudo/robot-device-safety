@@ -21,6 +21,16 @@
   "institutions": 120,
   "devices": 218
  },
+ "ortho_recalls": {
+  "OLO": {
+   "events": 87,
+   "robot": 37
+  },
+  "HAW": {
+   "events": 116,
+   "robot": 23
+  }
+ },
  "card_group": "da Vinci Xi",
  "card_510k": 22,
  "card_ifu_pdf": "https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231224.pdf"

@@ -1,7 +1,7 @@
 """정형·신경 로봇 페이지 (C41, D-067·D-069): OLO·HAW 보고 중 로봇 플랫폼 이름이 있는 보고.
 
 data/app/ortho_*.csv·ortho_meta.json만 읽는다(src/aggregate_ortho.py). 다른 페이지 파일·값은 건드리지 않는다.
-건수만 보이고 비율·발생률·플랫폼 간 비교 문구는 쓰지 않는다. 리콜은 이 페이지에 없다(D-069).
+건수만 보이고 비율·발생률·플랫폼 간 비교 문구는 쓰지 않는다. 리콜은 제품 설명 글자로 플랫폼에 다중 연결한다(C42, D-071).
 """
 import json
 
@@ -20,6 +20,8 @@ INTRO = ("두 제품코드에는 로봇과 내비게이션 장비가 함께 들�
 ALL_ROBOT = "로봇 전체"
 MULTIPLE = "복수 표기"
 NOT_ROBOT = "로봇 아님·미분류"
+RECALL_ORDER = ["Mazor", "Mako", "VELYS", "CORI", "NAVIO", "ExcelsiusGPS", "ROSA", "neuromate", "Cirq",
+                "Stealth Autoguide", "TSolution One", "CUVIS", "Skywalker", "기타 로봇(이름만)"]  # D-067 순서
 CATEGORIES = ["Malfunction", "Injury", "Death", "Other/Unknown"]
 CATEGORY_COLORS = ["#257de0", "#f47230", "#6a4ce2", "#b8bec6"]  # 현황 페이지와 같은 범주 색
 PLATFORM_NOTES = {
@@ -32,7 +34,8 @@ LIMITS = [
     "플랫폼 이름이 브랜드명에 없는 로봇 부속품 보고는 '로봇 아님·미분류'로 가서 로봇 보고 수가 실제보다 적을 수 있다.",
     "StealthStation 등 내비게이션 장비 보고는 로봇이 아니어서 '로봇 아님·미분류'에 있다.",
     "플랫폼별 보고 수는 시장 규모·사용량이 달라 서로 비교할 수 없다. 보고 수는 발생률이 아니다.",
-    "이 페이지에는 리콜이 없다. 보고 탐색·근거 부록·Excel 리포트에도 OLO·HAW는 아직 들어 있지 않다.",
+    "리콜은 제품 설명(product_description) 글자로 플랫폼에 연결했다. 제품 설명에 플랫폼 이름이 없는 로봇 리콜은 '로봇 아님·미분류'로 간다.",
+    "보고 탐색·근거 부록·Excel 리포트에는 OLO·HAW가 아직 들어 있지 않다.",
 ]
 NOTICE_ASR = "2019년 6월 이전 요약 보고(ASR)는 MAUDE에 없다."
 
@@ -40,10 +43,11 @@ NOTICE_ASR = "2019년 6월 이전 요약 보고(ASR)는 MAUDE에 없다."
 def load(base) -> dict:
     read = lambda name: pd.read_csv(base / name, dtype=str, keep_default_na=False)
     data = {"platforms": read("ortho_platforms.csv"), "yearly": read("ortho_yearly.csv"),
-            "top": read("ortho_top_problems.csv"),
+            "top": read("ortho_top_problems.csv"), "recalls": read("ortho_recalls.csv"),
             "meta": json.loads((base / "ortho_meta.json").read_text(encoding="utf-8"))}
     for key in ("platforms", "yearly", "top"):
         data[key]["n_reports"] = data[key]["n_reports"].astype(int)
+    data["recalls"]["n_products"] = data["recalls"]["n_products"].astype(int)
     return data
 
 
@@ -112,6 +116,50 @@ def show_top(data: dict, code: str, m: dict) -> None:
     })
 
 
+def recall_summary(recalls: pd.DataFrame, code: str) -> str:
+    r = recalls[recalls["product_code"] == code]
+    robot = int((r["platforms"] != NOT_ROBOT).sum())
+    return (f"{code} 리콜 {len(r):,}건 중 제품 설명에 로봇 플랫폼 이름이 있는 리콜 **{robot:,}건**, "
+            f"로봇 아님·미분류 **{len(r) - robot:,}건**")
+
+
+def recall_platform_counts(recalls: pd.DataFrame, code: str) -> pd.DataFrame:
+    """플랫폼별 리콜 수(한 리콜이 여러 플랫폼에 잡힘). 순서 = 처음 나온 순서가 아니라 규칙 순서."""
+    r = recalls[(recalls["product_code"] == code) & (recalls["platforms"] != NOT_ROBOT)]
+    found = r["platforms"].str.split("; ").explode()
+    counts = found.value_counts()
+    order = [p for p in RECALL_ORDER if p in counts.index]
+    return pd.DataFrame({"platform": order, "n_recalls": [int(counts[p]) for p in order]})
+
+
+def show_recalls(data: dict, code: str) -> None:
+    st.subheader("4. 리콜")
+    recalls = data["recalls"]
+    st.markdown(recall_summary(recalls, code))
+    st.caption("리콜 수 = 고유 리콜 이벤트(res_event_number) 수. 리콜 제품 설명에 있는 플랫폼 이름으로 연결했다. "
+               "리콜 수는 플랫폼의 안전성 비교가 아니며, 보고와의 원인·시간 관계를 뜻하지 않는다")
+    counts = recall_platform_counts(recalls, code)
+    if counts.empty:
+        st.write("해당 없음")
+        return
+    st.dataframe(counts, hide_index=True, width="stretch", column_config={
+        "platform": st.column_config.TextColumn("플랫폼", width=170),
+        "n_recalls": st.column_config.NumberColumn("리콜 수", format="localized", width=100),
+    })
+    st.caption("한 리콜의 제품 설명에 여러 플랫폼 이름이 있으면 각 플랫폼에 모두 센다. 그래서 플랫폼별 합은 로봇 리콜 수와 "
+               "다를 수 있다. 순서는 규칙에서 정한 고정 순서다")
+    t = recalls[(recalls["product_code"] == code) & (recalls["platforms"] != NOT_ROBOT)]
+    st.dataframe(t[["event_date_initiated", "root_cause_display", "recall_status", "platforms", "n_products",
+                    "reason_summary"]], hide_index=True, width="stretch", column_config={
+        "event_date_initiated": st.column_config.TextColumn("개시일", width=100),
+        "root_cause_display": st.column_config.TextColumn("원인", width=160),
+        "recall_status": st.column_config.TextColumn("상태", width=90),
+        "platforms": st.column_config.TextColumn("플랫폼", width=140),
+        "n_products": st.column_config.NumberColumn("제품 수", width=70),
+        "reason_summary": st.column_config.TextColumn("사유 요약(원문)"),
+    })
+
+
 def main() -> None:
     st.title(TITLE)
     show_notice()
@@ -134,6 +182,7 @@ def main() -> None:
     show_platforms(data, code)
     show_yearly(data, code, int(meta["y_last"]), snapshot)
     show_top(data, code, m)
+    show_recalls(data, code)
     st.subheader("읽을 때 주의")
     st.markdown("\n".join(f"- {s}" for s in LIMITS))
     show_footer()

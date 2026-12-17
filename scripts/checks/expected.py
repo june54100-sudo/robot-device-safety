@@ -29,6 +29,7 @@ def build() -> dict:
     text = nay["text_head"].fillna("")
     recalls = pd.read_csv(APP / "recalls_table.csv", dtype=str)
     kr = pd.read_csv(APP / "kr_robot_holdings.csv", dtype=str)
+    ortho_rec = pd.read_csv(APP / "ortho_recalls.csv", dtype=str)
     clear, _ = load_clearances(APP)
     roles, _ = load_roles(APP)
     return {
@@ -43,6 +44,10 @@ def build() -> dict:
                     for c in ("NAY", "PHL")},
         "kr": {"rows": len(kr), "institutions": int(kr["institution_id"].nunique()),
                "devices": int(kr["n_devices"].astype(int).sum())},
+        "ortho_recalls": {c: {"events": int((ortho_rec["product_code"] == c).sum()),
+                              "robot": int(((ortho_rec["product_code"] == c)
+                                            & (ortho_rec["platforms"] != "로봇 아님·미분류")).sum())}
+                          for c in ("OLO", "HAW")},
         "card_group": CARD_GROUP,
         "card_510k": len(group_clearances(clear, CARD_GROUP)),
         "card_ifu_pdf": roles.loc[CARD_GROUP, "source_url"],
