@@ -18,7 +18,8 @@ CLASS_URL = "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classifica
 OPENFDA_URL = "https://open.fda.gov/apis/device/510k/"
 NOTICE = ("510(k)는 이미 판매 중인 기기와 실질적으로 동등하다는 FDA 결정이며, 안전성 판단이나 이 화면의 보고 수와의 "
           "관련을 뜻하지 않는다. 기기명으로 묶었으므로 실제 제품 구분과 다를 수 있다")
-NONE_TEXT = "이 규칙으로 연결된 510(k) 없음"
+NONE_TEXT = ("이 규칙으로 연결된 510(k) 없음. 510(k)가 없다는 뜻이 아니다: 기기명에 모델명이 없는 510(k)는 "
+             f"'{UNKNOWN_MODEL}' 카드에 들어간다")
 DETAIL_NOTE = "용도·구성은 K 번호 링크의 FDA 510(k) 기록과 요약 문서에서 본다(번역·요약하지 않음)"
 
 

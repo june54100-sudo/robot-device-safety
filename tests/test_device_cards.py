@@ -96,3 +96,14 @@ def test_explore_card_only_when_group_selected():
 def test_non_device_group_has_no_card():
     from src.device_cards import CARD_GROUPS
     assert "미분류" not in CARD_GROUPS and "복수 표기" not in CARD_GROUPS and "브랜드명 없음" not in CARD_GROUPS
+
+
+def test_card_is_identification_only_no_function_explanation():
+    """D-055: 그룹 식별 정보 + 출처 링크만. 기능·작동·장점 같은 해설 문장 없음."""
+    from src.device_cards import CARD_GROUPS, DETAIL_NOTE, NOTICE, NONE_TEXT, card_markdown, load_clearances
+    df, meta = load_clearances(APP)
+    explain = re.compile(r"기능|작동|원리|장점|특징|사용된다|쓰인다|할 수 있")
+    text = " ".join(" ".join(card_markdown(df, meta, g)) for g in CARD_GROUPS) + NOTICE + DETAIL_NOTE
+    # 원문 기기명·신청자 열(영어)은 FDA 값이라 제외하고 한국어 문장만 본다
+    assert not explain.search(re.sub(r"[A-Za-z]", "", text))
+    assert "510(k)가 없다는 뜻이 아니다" in NONE_TEXT and "da Vinci(모델 미표기)" in NONE_TEXT
