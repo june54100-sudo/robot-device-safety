@@ -1,0 +1,1585 @@
+product_code,selection,year,event_category,n_reports,is_partial_year
+OLO,로봇 전체,2009,Malfunction,1,False
+OLO,로봇 전체,2009,Injury,0,False
+OLO,로봇 전체,2009,Death,0,False
+OLO,로봇 전체,2009,Other/Unknown,0,False
+OLO,로봇 전체,2010,Malfunction,0,False
+OLO,로봇 전체,2010,Injury,0,False
+OLO,로봇 전체,2010,Death,0,False
+OLO,로봇 전체,2010,Other/Unknown,0,False
+OLO,로봇 전체,2011,Malfunction,0,False
+OLO,로봇 전체,2011,Injury,3,False
+OLO,로봇 전체,2011,Death,0,False
+OLO,로봇 전체,2011,Other/Unknown,0,False
+OLO,로봇 전체,2012,Malfunction,32,False
+OLO,로봇 전체,2012,Injury,26,False
+OLO,로봇 전체,2012,Death,0,False
+OLO,로봇 전체,2012,Other/Unknown,1,False
+OLO,로봇 전체,2013,Malfunction,15,False
+OLO,로봇 전체,2013,Injury,17,False
+OLO,로봇 전체,2013,Death,0,False
+OLO,로봇 전체,2013,Other/Unknown,1,False
+OLO,로봇 전체,2014,Malfunction,71,False
+OLO,로봇 전체,2014,Injury,23,False
+OLO,로봇 전체,2014,Death,0,False
+OLO,로봇 전체,2014,Other/Unknown,1,False
+OLO,로봇 전체,2015,Malfunction,63,False
+OLO,로봇 전체,2015,Injury,20,False
+OLO,로봇 전체,2015,Death,0,False
+OLO,로봇 전체,2015,Other/Unknown,0,False
+OLO,로봇 전체,2016,Malfunction,91,False
+OLO,로봇 전체,2016,Injury,33,False
+OLO,로봇 전체,2016,Death,0,False
+OLO,로봇 전체,2016,Other/Unknown,0,False
+OLO,로봇 전체,2017,Malfunction,213,False
+OLO,로봇 전체,2017,Injury,89,False
+OLO,로봇 전체,2017,Death,0,False
+OLO,로봇 전체,2017,Other/Unknown,0,False
+OLO,로봇 전체,2018,Malfunction,160,False
+OLO,로봇 전체,2018,Injury,47,False
+OLO,로봇 전체,2018,Death,0,False
+OLO,로봇 전체,2018,Other/Unknown,0,False
+OLO,로봇 전체,2019,Malfunction,155,False
+OLO,로봇 전체,2019,Injury,138,False
+OLO,로봇 전체,2019,Death,0,False
+OLO,로봇 전체,2019,Other/Unknown,0,False
+OLO,로봇 전체,2020,Malfunction,1301,False
+OLO,로봇 전체,2020,Injury,576,False
+OLO,로봇 전체,2020,Death,0,False
+OLO,로봇 전체,2020,Other/Unknown,1,False
+OLO,로봇 전체,2021,Malfunction,740,False
+OLO,로봇 전체,2021,Injury,340,False
+OLO,로봇 전체,2021,Death,0,False
+OLO,로봇 전체,2021,Other/Unknown,0,False
+OLO,로봇 전체,2022,Malfunction,762,False
+OLO,로봇 전체,2022,Injury,271,False
+OLO,로봇 전체,2022,Death,1,False
+OLO,로봇 전체,2022,Other/Unknown,0,False
+OLO,로봇 전체,2023,Malfunction,566,False
+OLO,로봇 전체,2023,Injury,136,False
+OLO,로봇 전체,2023,Death,2,False
+OLO,로봇 전체,2023,Other/Unknown,0,False
+OLO,로봇 전체,2024,Malfunction,1279,False
+OLO,로봇 전체,2024,Injury,206,False
+OLO,로봇 전체,2024,Death,1,False
+OLO,로봇 전체,2024,Other/Unknown,1,False
+OLO,로봇 전체,2025,Malfunction,1560,False
+OLO,로봇 전체,2025,Injury,337,False
+OLO,로봇 전체,2025,Death,2,False
+OLO,로봇 전체,2025,Other/Unknown,0,False
+OLO,로봇 전체,2026,Malfunction,1151,True
+OLO,로봇 전체,2026,Injury,164,True
+OLO,로봇 전체,2026,Death,2,True
+OLO,로봇 전체,2026,Other/Unknown,4,True
+OLO,Mazor,2009,Malfunction,0,False
+OLO,Mazor,2009,Injury,0,False
+OLO,Mazor,2009,Death,0,False
+OLO,Mazor,2009,Other/Unknown,0,False
+OLO,Mazor,2010,Malfunction,0,False
+OLO,Mazor,2010,Injury,0,False
+OLO,Mazor,2010,Death,0,False
+OLO,Mazor,2010,Other/Unknown,0,False
+OLO,Mazor,2011,Malfunction,0,False
+OLO,Mazor,2011,Injury,0,False
+OLO,Mazor,2011,Death,0,False
+OLO,Mazor,2011,Other/Unknown,0,False
+OLO,Mazor,2012,Malfunction,0,False
+OLO,Mazor,2012,Injury,0,False
+OLO,Mazor,2012,Death,0,False
+OLO,Mazor,2012,Other/Unknown,0,False
+OLO,Mazor,2013,Malfunction,0,False
+OLO,Mazor,2013,Injury,0,False
+OLO,Mazor,2013,Death,0,False
+OLO,Mazor,2013,Other/Unknown,0,False
+OLO,Mazor,2014,Malfunction,0,False
+OLO,Mazor,2014,Injury,0,False
+OLO,Mazor,2014,Death,0,False
+OLO,Mazor,2014,Other/Unknown,0,False
+OLO,Mazor,2015,Malfunction,0,False
+OLO,Mazor,2015,Injury,0,False
+OLO,Mazor,2015,Death,0,False
+OLO,Mazor,2015,Other/Unknown,0,False
+OLO,Mazor,2016,Malfunction,0,False
+OLO,Mazor,2016,Injury,0,False
+OLO,Mazor,2016,Death,0,False
+OLO,Mazor,2016,Other/Unknown,0,False
+OLO,Mazor,2017,Malfunction,0,False
+OLO,Mazor,2017,Injury,0,False
+OLO,Mazor,2017,Death,0,False
+OLO,Mazor,2017,Other/Unknown,0,False
+OLO,Mazor,2018,Malfunction,0,False
+OLO,Mazor,2018,Injury,0,False
+OLO,Mazor,2018,Death,0,False
+OLO,Mazor,2018,Other/Unknown,0,False
+OLO,Mazor,2019,Malfunction,9,False
+OLO,Mazor,2019,Injury,10,False
+OLO,Mazor,2019,Death,0,False
+OLO,Mazor,2019,Other/Unknown,0,False
+OLO,Mazor,2020,Malfunction,79,False
+OLO,Mazor,2020,Injury,15,False
+OLO,Mazor,2020,Death,0,False
+OLO,Mazor,2020,Other/Unknown,0,False
+OLO,Mazor,2021,Malfunction,95,False
+OLO,Mazor,2021,Injury,27,False
+OLO,Mazor,2021,Death,0,False
+OLO,Mazor,2021,Other/Unknown,0,False
+OLO,Mazor,2022,Malfunction,39,False
+OLO,Mazor,2022,Injury,36,False
+OLO,Mazor,2022,Death,1,False
+OLO,Mazor,2022,Other/Unknown,0,False
+OLO,Mazor,2023,Malfunction,40,False
+OLO,Mazor,2023,Injury,27,False
+OLO,Mazor,2023,Death,2,False
+OLO,Mazor,2023,Other/Unknown,0,False
+OLO,Mazor,2024,Malfunction,151,False
+OLO,Mazor,2024,Injury,28,False
+OLO,Mazor,2024,Death,0,False
+OLO,Mazor,2024,Other/Unknown,1,False
+OLO,Mazor,2025,Malfunction,393,False
+OLO,Mazor,2025,Injury,41,False
+OLO,Mazor,2025,Death,1,False
+OLO,Mazor,2025,Other/Unknown,0,False
+OLO,Mazor,2026,Malfunction,126,True
+OLO,Mazor,2026,Injury,34,True
+OLO,Mazor,2026,Death,2,True
+OLO,Mazor,2026,Other/Unknown,0,True
+OLO,Mako,2009,Malfunction,1,False
+OLO,Mako,2009,Injury,0,False
+OLO,Mako,2009,Death,0,False
+OLO,Mako,2009,Other/Unknown,0,False
+OLO,Mako,2010,Malfunction,0,False
+OLO,Mako,2010,Injury,0,False
+OLO,Mako,2010,Death,0,False
+OLO,Mako,2010,Other/Unknown,0,False
+OLO,Mako,2011,Malfunction,0,False
+OLO,Mako,2011,Injury,3,False
+OLO,Mako,2011,Death,0,False
+OLO,Mako,2011,Other/Unknown,0,False
+OLO,Mako,2012,Malfunction,16,False
+OLO,Mako,2012,Injury,18,False
+OLO,Mako,2012,Death,0,False
+OLO,Mako,2012,Other/Unknown,0,False
+OLO,Mako,2013,Malfunction,2,False
+OLO,Mako,2013,Injury,5,False
+OLO,Mako,2013,Death,0,False
+OLO,Mako,2013,Other/Unknown,0,False
+OLO,Mako,2014,Malfunction,48,False
+OLO,Mako,2014,Injury,15,False
+OLO,Mako,2014,Death,0,False
+OLO,Mako,2014,Other/Unknown,1,False
+OLO,Mako,2015,Malfunction,63,False
+OLO,Mako,2015,Injury,19,False
+OLO,Mako,2015,Death,0,False
+OLO,Mako,2015,Other/Unknown,0,False
+OLO,Mako,2016,Malfunction,90,False
+OLO,Mako,2016,Injury,30,False
+OLO,Mako,2016,Death,0,False
+OLO,Mako,2016,Other/Unknown,0,False
+OLO,Mako,2017,Malfunction,159,False
+OLO,Mako,2017,Injury,52,False
+OLO,Mako,2017,Death,0,False
+OLO,Mako,2017,Other/Unknown,0,False
+OLO,Mako,2018,Malfunction,154,False
+OLO,Mako,2018,Injury,41,False
+OLO,Mako,2018,Death,0,False
+OLO,Mako,2018,Other/Unknown,0,False
+OLO,Mako,2019,Malfunction,124,False
+OLO,Mako,2019,Injury,82,False
+OLO,Mako,2019,Death,0,False
+OLO,Mako,2019,Other/Unknown,0,False
+OLO,Mako,2020,Malfunction,106,False
+OLO,Mako,2020,Injury,68,False
+OLO,Mako,2020,Death,0,False
+OLO,Mako,2020,Other/Unknown,1,False
+OLO,Mako,2021,Malfunction,70,False
+OLO,Mako,2021,Injury,29,False
+OLO,Mako,2021,Death,0,False
+OLO,Mako,2021,Other/Unknown,0,False
+OLO,Mako,2022,Malfunction,57,False
+OLO,Mako,2022,Injury,2,False
+OLO,Mako,2022,Death,0,False
+OLO,Mako,2022,Other/Unknown,0,False
+OLO,Mako,2023,Malfunction,70,False
+OLO,Mako,2023,Injury,3,False
+OLO,Mako,2023,Death,0,False
+OLO,Mako,2023,Other/Unknown,0,False
+OLO,Mako,2024,Malfunction,56,False
+OLO,Mako,2024,Injury,11,False
+OLO,Mako,2024,Death,0,False
+OLO,Mako,2024,Other/Unknown,0,False
+OLO,Mako,2025,Malfunction,85,False
+OLO,Mako,2025,Injury,21,False
+OLO,Mako,2025,Death,0,False
+OLO,Mako,2025,Other/Unknown,0,False
+OLO,Mako,2026,Malfunction,42,True
+OLO,Mako,2026,Injury,9,True
+OLO,Mako,2026,Death,0,True
+OLO,Mako,2026,Other/Unknown,3,True
+OLO,VELYS,2009,Malfunction,0,False
+OLO,VELYS,2009,Injury,0,False
+OLO,VELYS,2009,Death,0,False
+OLO,VELYS,2009,Other/Unknown,0,False
+OLO,VELYS,2010,Malfunction,0,False
+OLO,VELYS,2010,Injury,0,False
+OLO,VELYS,2010,Death,0,False
+OLO,VELYS,2010,Other/Unknown,0,False
+OLO,VELYS,2011,Malfunction,0,False
+OLO,VELYS,2011,Injury,0,False
+OLO,VELYS,2011,Death,0,False
+OLO,VELYS,2011,Other/Unknown,0,False
+OLO,VELYS,2012,Malfunction,0,False
+OLO,VELYS,2012,Injury,0,False
+OLO,VELYS,2012,Death,0,False
+OLO,VELYS,2012,Other/Unknown,0,False
+OLO,VELYS,2013,Malfunction,0,False
+OLO,VELYS,2013,Injury,0,False
+OLO,VELYS,2013,Death,0,False
+OLO,VELYS,2013,Other/Unknown,0,False
+OLO,VELYS,2014,Malfunction,0,False
+OLO,VELYS,2014,Injury,0,False
+OLO,VELYS,2014,Death,0,False
+OLO,VELYS,2014,Other/Unknown,0,False
+OLO,VELYS,2015,Malfunction,0,False
+OLO,VELYS,2015,Injury,0,False
+OLO,VELYS,2015,Death,0,False
+OLO,VELYS,2015,Other/Unknown,0,False
+OLO,VELYS,2016,Malfunction,0,False
+OLO,VELYS,2016,Injury,0,False
+OLO,VELYS,2016,Death,0,False
+OLO,VELYS,2016,Other/Unknown,0,False
+OLO,VELYS,2017,Malfunction,0,False
+OLO,VELYS,2017,Injury,0,False
+OLO,VELYS,2017,Death,0,False
+OLO,VELYS,2017,Other/Unknown,0,False
+OLO,VELYS,2018,Malfunction,0,False
+OLO,VELYS,2018,Injury,0,False
+OLO,VELYS,2018,Death,0,False
+OLO,VELYS,2018,Other/Unknown,0,False
+OLO,VELYS,2019,Malfunction,0,False
+OLO,VELYS,2019,Injury,0,False
+OLO,VELYS,2019,Death,0,False
+OLO,VELYS,2019,Other/Unknown,0,False
+OLO,VELYS,2020,Malfunction,0,False
+OLO,VELYS,2020,Injury,0,False
+OLO,VELYS,2020,Death,0,False
+OLO,VELYS,2020,Other/Unknown,0,False
+OLO,VELYS,2021,Malfunction,10,False
+OLO,VELYS,2021,Injury,0,False
+OLO,VELYS,2021,Death,0,False
+OLO,VELYS,2021,Other/Unknown,0,False
+OLO,VELYS,2022,Malfunction,204,False
+OLO,VELYS,2022,Injury,1,False
+OLO,VELYS,2022,Death,0,False
+OLO,VELYS,2022,Other/Unknown,0,False
+OLO,VELYS,2023,Malfunction,301,False
+OLO,VELYS,2023,Injury,0,False
+OLO,VELYS,2023,Death,0,False
+OLO,VELYS,2023,Other/Unknown,0,False
+OLO,VELYS,2024,Malfunction,735,False
+OLO,VELYS,2024,Injury,9,False
+OLO,VELYS,2024,Death,0,False
+OLO,VELYS,2024,Other/Unknown,0,False
+OLO,VELYS,2025,Malfunction,619,False
+OLO,VELYS,2025,Injury,5,False
+OLO,VELYS,2025,Death,0,False
+OLO,VELYS,2025,Other/Unknown,0,False
+OLO,VELYS,2026,Malfunction,732,True
+OLO,VELYS,2026,Injury,5,True
+OLO,VELYS,2026,Death,0,True
+OLO,VELYS,2026,Other/Unknown,0,True
+OLO,CORI,2009,Malfunction,0,False
+OLO,CORI,2009,Injury,0,False
+OLO,CORI,2009,Death,0,False
+OLO,CORI,2009,Other/Unknown,0,False
+OLO,CORI,2010,Malfunction,0,False
+OLO,CORI,2010,Injury,0,False
+OLO,CORI,2010,Death,0,False
+OLO,CORI,2010,Other/Unknown,0,False
+OLO,CORI,2011,Malfunction,0,False
+OLO,CORI,2011,Injury,0,False
+OLO,CORI,2011,Death,0,False
+OLO,CORI,2011,Other/Unknown,0,False
+OLO,CORI,2012,Malfunction,0,False
+OLO,CORI,2012,Injury,0,False
+OLO,CORI,2012,Death,0,False
+OLO,CORI,2012,Other/Unknown,0,False
+OLO,CORI,2013,Malfunction,0,False
+OLO,CORI,2013,Injury,0,False
+OLO,CORI,2013,Death,0,False
+OLO,CORI,2013,Other/Unknown,0,False
+OLO,CORI,2014,Malfunction,0,False
+OLO,CORI,2014,Injury,0,False
+OLO,CORI,2014,Death,0,False
+OLO,CORI,2014,Other/Unknown,0,False
+OLO,CORI,2015,Malfunction,0,False
+OLO,CORI,2015,Injury,0,False
+OLO,CORI,2015,Death,0,False
+OLO,CORI,2015,Other/Unknown,0,False
+OLO,CORI,2016,Malfunction,0,False
+OLO,CORI,2016,Injury,0,False
+OLO,CORI,2016,Death,0,False
+OLO,CORI,2016,Other/Unknown,0,False
+OLO,CORI,2017,Malfunction,0,False
+OLO,CORI,2017,Injury,0,False
+OLO,CORI,2017,Death,0,False
+OLO,CORI,2017,Other/Unknown,0,False
+OLO,CORI,2018,Malfunction,0,False
+OLO,CORI,2018,Injury,0,False
+OLO,CORI,2018,Death,0,False
+OLO,CORI,2018,Other/Unknown,0,False
+OLO,CORI,2019,Malfunction,0,False
+OLO,CORI,2019,Injury,0,False
+OLO,CORI,2019,Death,0,False
+OLO,CORI,2019,Other/Unknown,0,False
+OLO,CORI,2020,Malfunction,133,False
+OLO,CORI,2020,Injury,50,False
+OLO,CORI,2020,Death,0,False
+OLO,CORI,2020,Other/Unknown,0,False
+OLO,CORI,2021,Malfunction,315,False
+OLO,CORI,2021,Injury,158,False
+OLO,CORI,2021,Death,0,False
+OLO,CORI,2021,Other/Unknown,0,False
+OLO,CORI,2022,Malfunction,368,False
+OLO,CORI,2022,Injury,136,False
+OLO,CORI,2022,Death,0,False
+OLO,CORI,2022,Other/Unknown,0,False
+OLO,CORI,2023,Malfunction,131,False
+OLO,CORI,2023,Injury,79,False
+OLO,CORI,2023,Death,0,False
+OLO,CORI,2023,Other/Unknown,0,False
+OLO,CORI,2024,Malfunction,216,False
+OLO,CORI,2024,Injury,19,False
+OLO,CORI,2024,Death,0,False
+OLO,CORI,2024,Other/Unknown,0,False
+OLO,CORI,2025,Malfunction,222,False
+OLO,CORI,2025,Injury,27,False
+OLO,CORI,2025,Death,0,False
+OLO,CORI,2025,Other/Unknown,0,False
+OLO,CORI,2026,Malfunction,187,True
+OLO,CORI,2026,Injury,20,True
+OLO,CORI,2026,Death,0,True
+OLO,CORI,2026,Other/Unknown,1,True
+OLO,NAVIO,2009,Malfunction,0,False
+OLO,NAVIO,2009,Injury,0,False
+OLO,NAVIO,2009,Death,0,False
+OLO,NAVIO,2009,Other/Unknown,0,False
+OLO,NAVIO,2010,Malfunction,0,False
+OLO,NAVIO,2010,Injury,0,False
+OLO,NAVIO,2010,Death,0,False
+OLO,NAVIO,2010,Other/Unknown,0,False
+OLO,NAVIO,2011,Malfunction,0,False
+OLO,NAVIO,2011,Injury,0,False
+OLO,NAVIO,2011,Death,0,False
+OLO,NAVIO,2011,Other/Unknown,0,False
+OLO,NAVIO,2012,Malfunction,0,False
+OLO,NAVIO,2012,Injury,0,False
+OLO,NAVIO,2012,Death,0,False
+OLO,NAVIO,2012,Other/Unknown,0,False
+OLO,NAVIO,2013,Malfunction,0,False
+OLO,NAVIO,2013,Injury,0,False
+OLO,NAVIO,2013,Death,0,False
+OLO,NAVIO,2013,Other/Unknown,0,False
+OLO,NAVIO,2014,Malfunction,0,False
+OLO,NAVIO,2014,Injury,0,False
+OLO,NAVIO,2014,Death,0,False
+OLO,NAVIO,2014,Other/Unknown,0,False
+OLO,NAVIO,2015,Malfunction,0,False
+OLO,NAVIO,2015,Injury,1,False
+OLO,NAVIO,2015,Death,0,False
+OLO,NAVIO,2015,Other/Unknown,0,False
+OLO,NAVIO,2016,Malfunction,1,False
+OLO,NAVIO,2016,Injury,3,False
+OLO,NAVIO,2016,Death,0,False
+OLO,NAVIO,2016,Other/Unknown,0,False
+OLO,NAVIO,2017,Malfunction,2,False
+OLO,NAVIO,2017,Injury,15,False
+OLO,NAVIO,2017,Death,0,False
+OLO,NAVIO,2017,Other/Unknown,0,False
+OLO,NAVIO,2018,Malfunction,2,False
+OLO,NAVIO,2018,Injury,6,False
+OLO,NAVIO,2018,Death,0,False
+OLO,NAVIO,2018,Other/Unknown,0,False
+OLO,NAVIO,2019,Malfunction,12,False
+OLO,NAVIO,2019,Injury,41,False
+OLO,NAVIO,2019,Death,0,False
+OLO,NAVIO,2019,Other/Unknown,0,False
+OLO,NAVIO,2020,Malfunction,970,False
+OLO,NAVIO,2020,Injury,427,False
+OLO,NAVIO,2020,Death,0,False
+OLO,NAVIO,2020,Other/Unknown,0,False
+OLO,NAVIO,2021,Malfunction,194,False
+OLO,NAVIO,2021,Injury,100,False
+OLO,NAVIO,2021,Death,0,False
+OLO,NAVIO,2021,Other/Unknown,0,False
+OLO,NAVIO,2022,Malfunction,53,False
+OLO,NAVIO,2022,Injury,48,False
+OLO,NAVIO,2022,Death,0,False
+OLO,NAVIO,2022,Other/Unknown,0,False
+OLO,NAVIO,2023,Malfunction,3,False
+OLO,NAVIO,2023,Injury,15,False
+OLO,NAVIO,2023,Death,0,False
+OLO,NAVIO,2023,Other/Unknown,0,False
+OLO,NAVIO,2024,Malfunction,9,False
+OLO,NAVIO,2024,Injury,1,False
+OLO,NAVIO,2024,Death,0,False
+OLO,NAVIO,2024,Other/Unknown,0,False
+OLO,NAVIO,2025,Malfunction,6,False
+OLO,NAVIO,2025,Injury,6,False
+OLO,NAVIO,2025,Death,0,False
+OLO,NAVIO,2025,Other/Unknown,0,False
+OLO,NAVIO,2026,Malfunction,0,True
+OLO,NAVIO,2026,Injury,0,True
+OLO,NAVIO,2026,Death,0,True
+OLO,NAVIO,2026,Other/Unknown,0,True
+OLO,ExcelsiusGPS,2009,Malfunction,0,False
+OLO,ExcelsiusGPS,2009,Injury,0,False
+OLO,ExcelsiusGPS,2009,Death,0,False
+OLO,ExcelsiusGPS,2009,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2010,Malfunction,0,False
+OLO,ExcelsiusGPS,2010,Injury,0,False
+OLO,ExcelsiusGPS,2010,Death,0,False
+OLO,ExcelsiusGPS,2010,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2011,Malfunction,0,False
+OLO,ExcelsiusGPS,2011,Injury,0,False
+OLO,ExcelsiusGPS,2011,Death,0,False
+OLO,ExcelsiusGPS,2011,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2012,Malfunction,0,False
+OLO,ExcelsiusGPS,2012,Injury,0,False
+OLO,ExcelsiusGPS,2012,Death,0,False
+OLO,ExcelsiusGPS,2012,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2013,Malfunction,0,False
+OLO,ExcelsiusGPS,2013,Injury,0,False
+OLO,ExcelsiusGPS,2013,Death,0,False
+OLO,ExcelsiusGPS,2013,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2014,Malfunction,0,False
+OLO,ExcelsiusGPS,2014,Injury,0,False
+OLO,ExcelsiusGPS,2014,Death,0,False
+OLO,ExcelsiusGPS,2014,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2015,Malfunction,0,False
+OLO,ExcelsiusGPS,2015,Injury,0,False
+OLO,ExcelsiusGPS,2015,Death,0,False
+OLO,ExcelsiusGPS,2015,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2016,Malfunction,0,False
+OLO,ExcelsiusGPS,2016,Injury,0,False
+OLO,ExcelsiusGPS,2016,Death,0,False
+OLO,ExcelsiusGPS,2016,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2017,Malfunction,0,False
+OLO,ExcelsiusGPS,2017,Injury,0,False
+OLO,ExcelsiusGPS,2017,Death,0,False
+OLO,ExcelsiusGPS,2017,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2018,Malfunction,0,False
+OLO,ExcelsiusGPS,2018,Injury,0,False
+OLO,ExcelsiusGPS,2018,Death,0,False
+OLO,ExcelsiusGPS,2018,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2019,Malfunction,0,False
+OLO,ExcelsiusGPS,2019,Injury,0,False
+OLO,ExcelsiusGPS,2019,Death,0,False
+OLO,ExcelsiusGPS,2019,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2020,Malfunction,1,False
+OLO,ExcelsiusGPS,2020,Injury,4,False
+OLO,ExcelsiusGPS,2020,Death,0,False
+OLO,ExcelsiusGPS,2020,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2021,Malfunction,1,False
+OLO,ExcelsiusGPS,2021,Injury,7,False
+OLO,ExcelsiusGPS,2021,Death,0,False
+OLO,ExcelsiusGPS,2021,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2022,Malfunction,0,False
+OLO,ExcelsiusGPS,2022,Injury,8,False
+OLO,ExcelsiusGPS,2022,Death,0,False
+OLO,ExcelsiusGPS,2022,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2023,Malfunction,2,False
+OLO,ExcelsiusGPS,2023,Injury,0,False
+OLO,ExcelsiusGPS,2023,Death,0,False
+OLO,ExcelsiusGPS,2023,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2024,Malfunction,91,False
+OLO,ExcelsiusGPS,2024,Injury,134,False
+OLO,ExcelsiusGPS,2024,Death,1,False
+OLO,ExcelsiusGPS,2024,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2025,Malfunction,187,False
+OLO,ExcelsiusGPS,2025,Injury,221,False
+OLO,ExcelsiusGPS,2025,Death,1,False
+OLO,ExcelsiusGPS,2025,Other/Unknown,0,False
+OLO,ExcelsiusGPS,2026,Malfunction,13,True
+OLO,ExcelsiusGPS,2026,Injury,86,True
+OLO,ExcelsiusGPS,2026,Death,0,True
+OLO,ExcelsiusGPS,2026,Other/Unknown,0,True
+OLO,ROSA,2009,Malfunction,0,False
+OLO,ROSA,2009,Injury,0,False
+OLO,ROSA,2009,Death,0,False
+OLO,ROSA,2009,Other/Unknown,0,False
+OLO,ROSA,2010,Malfunction,0,False
+OLO,ROSA,2010,Injury,0,False
+OLO,ROSA,2010,Death,0,False
+OLO,ROSA,2010,Other/Unknown,0,False
+OLO,ROSA,2011,Malfunction,0,False
+OLO,ROSA,2011,Injury,0,False
+OLO,ROSA,2011,Death,0,False
+OLO,ROSA,2011,Other/Unknown,0,False
+OLO,ROSA,2012,Malfunction,0,False
+OLO,ROSA,2012,Injury,0,False
+OLO,ROSA,2012,Death,0,False
+OLO,ROSA,2012,Other/Unknown,0,False
+OLO,ROSA,2013,Malfunction,0,False
+OLO,ROSA,2013,Injury,0,False
+OLO,ROSA,2013,Death,0,False
+OLO,ROSA,2013,Other/Unknown,0,False
+OLO,ROSA,2014,Malfunction,0,False
+OLO,ROSA,2014,Injury,0,False
+OLO,ROSA,2014,Death,0,False
+OLO,ROSA,2014,Other/Unknown,0,False
+OLO,ROSA,2015,Malfunction,0,False
+OLO,ROSA,2015,Injury,0,False
+OLO,ROSA,2015,Death,0,False
+OLO,ROSA,2015,Other/Unknown,0,False
+OLO,ROSA,2016,Malfunction,0,False
+OLO,ROSA,2016,Injury,0,False
+OLO,ROSA,2016,Death,0,False
+OLO,ROSA,2016,Other/Unknown,0,False
+OLO,ROSA,2017,Malfunction,52,False
+OLO,ROSA,2017,Injury,22,False
+OLO,ROSA,2017,Death,0,False
+OLO,ROSA,2017,Other/Unknown,0,False
+OLO,ROSA,2018,Malfunction,4,False
+OLO,ROSA,2018,Injury,0,False
+OLO,ROSA,2018,Death,0,False
+OLO,ROSA,2018,Other/Unknown,0,False
+OLO,ROSA,2019,Malfunction,10,False
+OLO,ROSA,2019,Injury,5,False
+OLO,ROSA,2019,Death,0,False
+OLO,ROSA,2019,Other/Unknown,0,False
+OLO,ROSA,2020,Malfunction,7,False
+OLO,ROSA,2020,Injury,7,False
+OLO,ROSA,2020,Death,0,False
+OLO,ROSA,2020,Other/Unknown,0,False
+OLO,ROSA,2021,Malfunction,15,False
+OLO,ROSA,2021,Injury,7,False
+OLO,ROSA,2021,Death,0,False
+OLO,ROSA,2021,Other/Unknown,0,False
+OLO,ROSA,2022,Malfunction,2,False
+OLO,ROSA,2022,Injury,18,False
+OLO,ROSA,2022,Death,0,False
+OLO,ROSA,2022,Other/Unknown,0,False
+OLO,ROSA,2023,Malfunction,10,False
+OLO,ROSA,2023,Injury,3,False
+OLO,ROSA,2023,Death,0,False
+OLO,ROSA,2023,Other/Unknown,0,False
+OLO,ROSA,2024,Malfunction,2,False
+OLO,ROSA,2024,Injury,3,False
+OLO,ROSA,2024,Death,0,False
+OLO,ROSA,2024,Other/Unknown,0,False
+OLO,ROSA,2025,Malfunction,22,False
+OLO,ROSA,2025,Injury,8,False
+OLO,ROSA,2025,Death,0,False
+OLO,ROSA,2025,Other/Unknown,0,False
+OLO,ROSA,2026,Malfunction,20,True
+OLO,ROSA,2026,Injury,2,True
+OLO,ROSA,2026,Death,0,True
+OLO,ROSA,2026,Other/Unknown,0,True
+OLO,Cirq,2009,Malfunction,0,False
+OLO,Cirq,2009,Injury,0,False
+OLO,Cirq,2009,Death,0,False
+OLO,Cirq,2009,Other/Unknown,0,False
+OLO,Cirq,2010,Malfunction,0,False
+OLO,Cirq,2010,Injury,0,False
+OLO,Cirq,2010,Death,0,False
+OLO,Cirq,2010,Other/Unknown,0,False
+OLO,Cirq,2011,Malfunction,0,False
+OLO,Cirq,2011,Injury,0,False
+OLO,Cirq,2011,Death,0,False
+OLO,Cirq,2011,Other/Unknown,0,False
+OLO,Cirq,2012,Malfunction,0,False
+OLO,Cirq,2012,Injury,0,False
+OLO,Cirq,2012,Death,0,False
+OLO,Cirq,2012,Other/Unknown,0,False
+OLO,Cirq,2013,Malfunction,0,False
+OLO,Cirq,2013,Injury,0,False
+OLO,Cirq,2013,Death,0,False
+OLO,Cirq,2013,Other/Unknown,0,False
+OLO,Cirq,2014,Malfunction,0,False
+OLO,Cirq,2014,Injury,0,False
+OLO,Cirq,2014,Death,0,False
+OLO,Cirq,2014,Other/Unknown,0,False
+OLO,Cirq,2015,Malfunction,0,False
+OLO,Cirq,2015,Injury,0,False
+OLO,Cirq,2015,Death,0,False
+OLO,Cirq,2015,Other/Unknown,0,False
+OLO,Cirq,2016,Malfunction,0,False
+OLO,Cirq,2016,Injury,0,False
+OLO,Cirq,2016,Death,0,False
+OLO,Cirq,2016,Other/Unknown,0,False
+OLO,Cirq,2017,Malfunction,0,False
+OLO,Cirq,2017,Injury,0,False
+OLO,Cirq,2017,Death,0,False
+OLO,Cirq,2017,Other/Unknown,0,False
+OLO,Cirq,2018,Malfunction,0,False
+OLO,Cirq,2018,Injury,0,False
+OLO,Cirq,2018,Death,0,False
+OLO,Cirq,2018,Other/Unknown,0,False
+OLO,Cirq,2019,Malfunction,0,False
+OLO,Cirq,2019,Injury,0,False
+OLO,Cirq,2019,Death,0,False
+OLO,Cirq,2019,Other/Unknown,0,False
+OLO,Cirq,2020,Malfunction,0,False
+OLO,Cirq,2020,Injury,0,False
+OLO,Cirq,2020,Death,0,False
+OLO,Cirq,2020,Other/Unknown,0,False
+OLO,Cirq,2021,Malfunction,0,False
+OLO,Cirq,2021,Injury,0,False
+OLO,Cirq,2021,Death,0,False
+OLO,Cirq,2021,Other/Unknown,0,False
+OLO,Cirq,2022,Malfunction,0,False
+OLO,Cirq,2022,Injury,0,False
+OLO,Cirq,2022,Death,0,False
+OLO,Cirq,2022,Other/Unknown,0,False
+OLO,Cirq,2023,Malfunction,0,False
+OLO,Cirq,2023,Injury,1,False
+OLO,Cirq,2023,Death,0,False
+OLO,Cirq,2023,Other/Unknown,0,False
+OLO,Cirq,2024,Malfunction,0,False
+OLO,Cirq,2024,Injury,0,False
+OLO,Cirq,2024,Death,0,False
+OLO,Cirq,2024,Other/Unknown,0,False
+OLO,Cirq,2025,Malfunction,0,False
+OLO,Cirq,2025,Injury,0,False
+OLO,Cirq,2025,Death,0,False
+OLO,Cirq,2025,Other/Unknown,0,False
+OLO,Cirq,2026,Malfunction,0,True
+OLO,Cirq,2026,Injury,0,True
+OLO,Cirq,2026,Death,0,True
+OLO,Cirq,2026,Other/Unknown,0,True
+OLO,TSolution One,2009,Malfunction,0,False
+OLO,TSolution One,2009,Injury,0,False
+OLO,TSolution One,2009,Death,0,False
+OLO,TSolution One,2009,Other/Unknown,0,False
+OLO,TSolution One,2010,Malfunction,0,False
+OLO,TSolution One,2010,Injury,0,False
+OLO,TSolution One,2010,Death,0,False
+OLO,TSolution One,2010,Other/Unknown,0,False
+OLO,TSolution One,2011,Malfunction,0,False
+OLO,TSolution One,2011,Injury,0,False
+OLO,TSolution One,2011,Death,0,False
+OLO,TSolution One,2011,Other/Unknown,0,False
+OLO,TSolution One,2012,Malfunction,0,False
+OLO,TSolution One,2012,Injury,0,False
+OLO,TSolution One,2012,Death,0,False
+OLO,TSolution One,2012,Other/Unknown,0,False
+OLO,TSolution One,2013,Malfunction,0,False
+OLO,TSolution One,2013,Injury,0,False
+OLO,TSolution One,2013,Death,0,False
+OLO,TSolution One,2013,Other/Unknown,0,False
+OLO,TSolution One,2014,Malfunction,0,False
+OLO,TSolution One,2014,Injury,0,False
+OLO,TSolution One,2014,Death,0,False
+OLO,TSolution One,2014,Other/Unknown,0,False
+OLO,TSolution One,2015,Malfunction,0,False
+OLO,TSolution One,2015,Injury,0,False
+OLO,TSolution One,2015,Death,0,False
+OLO,TSolution One,2015,Other/Unknown,0,False
+OLO,TSolution One,2016,Malfunction,0,False
+OLO,TSolution One,2016,Injury,0,False
+OLO,TSolution One,2016,Death,0,False
+OLO,TSolution One,2016,Other/Unknown,0,False
+OLO,TSolution One,2017,Malfunction,0,False
+OLO,TSolution One,2017,Injury,0,False
+OLO,TSolution One,2017,Death,0,False
+OLO,TSolution One,2017,Other/Unknown,0,False
+OLO,TSolution One,2018,Malfunction,0,False
+OLO,TSolution One,2018,Injury,0,False
+OLO,TSolution One,2018,Death,0,False
+OLO,TSolution One,2018,Other/Unknown,0,False
+OLO,TSolution One,2019,Malfunction,0,False
+OLO,TSolution One,2019,Injury,0,False
+OLO,TSolution One,2019,Death,0,False
+OLO,TSolution One,2019,Other/Unknown,0,False
+OLO,TSolution One,2020,Malfunction,0,False
+OLO,TSolution One,2020,Injury,0,False
+OLO,TSolution One,2020,Death,0,False
+OLO,TSolution One,2020,Other/Unknown,0,False
+OLO,TSolution One,2021,Malfunction,0,False
+OLO,TSolution One,2021,Injury,0,False
+OLO,TSolution One,2021,Death,0,False
+OLO,TSolution One,2021,Other/Unknown,0,False
+OLO,TSolution One,2022,Malfunction,1,False
+OLO,TSolution One,2022,Injury,8,False
+OLO,TSolution One,2022,Death,0,False
+OLO,TSolution One,2022,Other/Unknown,0,False
+OLO,TSolution One,2023,Malfunction,0,False
+OLO,TSolution One,2023,Injury,0,False
+OLO,TSolution One,2023,Death,0,False
+OLO,TSolution One,2023,Other/Unknown,0,False
+OLO,TSolution One,2024,Malfunction,0,False
+OLO,TSolution One,2024,Injury,0,False
+OLO,TSolution One,2024,Death,0,False
+OLO,TSolution One,2024,Other/Unknown,0,False
+OLO,TSolution One,2025,Malfunction,0,False
+OLO,TSolution One,2025,Injury,0,False
+OLO,TSolution One,2025,Death,0,False
+OLO,TSolution One,2025,Other/Unknown,0,False
+OLO,TSolution One,2026,Malfunction,0,True
+OLO,TSolution One,2026,Injury,0,True
+OLO,TSolution One,2026,Death,0,True
+OLO,TSolution One,2026,Other/Unknown,0,True
+OLO,CUVIS,2009,Malfunction,0,False
+OLO,CUVIS,2009,Injury,0,False
+OLO,CUVIS,2009,Death,0,False
+OLO,CUVIS,2009,Other/Unknown,0,False
+OLO,CUVIS,2010,Malfunction,0,False
+OLO,CUVIS,2010,Injury,0,False
+OLO,CUVIS,2010,Death,0,False
+OLO,CUVIS,2010,Other/Unknown,0,False
+OLO,CUVIS,2011,Malfunction,0,False
+OLO,CUVIS,2011,Injury,0,False
+OLO,CUVIS,2011,Death,0,False
+OLO,CUVIS,2011,Other/Unknown,0,False
+OLO,CUVIS,2012,Malfunction,0,False
+OLO,CUVIS,2012,Injury,0,False
+OLO,CUVIS,2012,Death,0,False
+OLO,CUVIS,2012,Other/Unknown,0,False
+OLO,CUVIS,2013,Malfunction,0,False
+OLO,CUVIS,2013,Injury,0,False
+OLO,CUVIS,2013,Death,0,False
+OLO,CUVIS,2013,Other/Unknown,0,False
+OLO,CUVIS,2014,Malfunction,0,False
+OLO,CUVIS,2014,Injury,0,False
+OLO,CUVIS,2014,Death,0,False
+OLO,CUVIS,2014,Other/Unknown,0,False
+OLO,CUVIS,2015,Malfunction,0,False
+OLO,CUVIS,2015,Injury,0,False
+OLO,CUVIS,2015,Death,0,False
+OLO,CUVIS,2015,Other/Unknown,0,False
+OLO,CUVIS,2016,Malfunction,0,False
+OLO,CUVIS,2016,Injury,0,False
+OLO,CUVIS,2016,Death,0,False
+OLO,CUVIS,2016,Other/Unknown,0,False
+OLO,CUVIS,2017,Malfunction,0,False
+OLO,CUVIS,2017,Injury,0,False
+OLO,CUVIS,2017,Death,0,False
+OLO,CUVIS,2017,Other/Unknown,0,False
+OLO,CUVIS,2018,Malfunction,0,False
+OLO,CUVIS,2018,Injury,0,False
+OLO,CUVIS,2018,Death,0,False
+OLO,CUVIS,2018,Other/Unknown,0,False
+OLO,CUVIS,2019,Malfunction,0,False
+OLO,CUVIS,2019,Injury,0,False
+OLO,CUVIS,2019,Death,0,False
+OLO,CUVIS,2019,Other/Unknown,0,False
+OLO,CUVIS,2020,Malfunction,0,False
+OLO,CUVIS,2020,Injury,0,False
+OLO,CUVIS,2020,Death,0,False
+OLO,CUVIS,2020,Other/Unknown,0,False
+OLO,CUVIS,2021,Malfunction,0,False
+OLO,CUVIS,2021,Injury,0,False
+OLO,CUVIS,2021,Death,0,False
+OLO,CUVIS,2021,Other/Unknown,0,False
+OLO,CUVIS,2022,Malfunction,0,False
+OLO,CUVIS,2022,Injury,0,False
+OLO,CUVIS,2022,Death,0,False
+OLO,CUVIS,2022,Other/Unknown,0,False
+OLO,CUVIS,2023,Malfunction,0,False
+OLO,CUVIS,2023,Injury,0,False
+OLO,CUVIS,2023,Death,0,False
+OLO,CUVIS,2023,Other/Unknown,0,False
+OLO,CUVIS,2024,Malfunction,0,False
+OLO,CUVIS,2024,Injury,0,False
+OLO,CUVIS,2024,Death,0,False
+OLO,CUVIS,2024,Other/Unknown,0,False
+OLO,CUVIS,2025,Malfunction,0,False
+OLO,CUVIS,2025,Injury,0,False
+OLO,CUVIS,2025,Death,0,False
+OLO,CUVIS,2025,Other/Unknown,0,False
+OLO,CUVIS,2026,Malfunction,0,True
+OLO,CUVIS,2026,Injury,1,True
+OLO,CUVIS,2026,Death,0,True
+OLO,CUVIS,2026,Other/Unknown,0,True
+OLO,Skywalker,2009,Malfunction,0,False
+OLO,Skywalker,2009,Injury,0,False
+OLO,Skywalker,2009,Death,0,False
+OLO,Skywalker,2009,Other/Unknown,0,False
+OLO,Skywalker,2010,Malfunction,0,False
+OLO,Skywalker,2010,Injury,0,False
+OLO,Skywalker,2010,Death,0,False
+OLO,Skywalker,2010,Other/Unknown,0,False
+OLO,Skywalker,2011,Malfunction,0,False
+OLO,Skywalker,2011,Injury,0,False
+OLO,Skywalker,2011,Death,0,False
+OLO,Skywalker,2011,Other/Unknown,0,False
+OLO,Skywalker,2012,Malfunction,0,False
+OLO,Skywalker,2012,Injury,0,False
+OLO,Skywalker,2012,Death,0,False
+OLO,Skywalker,2012,Other/Unknown,0,False
+OLO,Skywalker,2013,Malfunction,0,False
+OLO,Skywalker,2013,Injury,0,False
+OLO,Skywalker,2013,Death,0,False
+OLO,Skywalker,2013,Other/Unknown,0,False
+OLO,Skywalker,2014,Malfunction,0,False
+OLO,Skywalker,2014,Injury,0,False
+OLO,Skywalker,2014,Death,0,False
+OLO,Skywalker,2014,Other/Unknown,0,False
+OLO,Skywalker,2015,Malfunction,0,False
+OLO,Skywalker,2015,Injury,0,False
+OLO,Skywalker,2015,Death,0,False
+OLO,Skywalker,2015,Other/Unknown,0,False
+OLO,Skywalker,2016,Malfunction,0,False
+OLO,Skywalker,2016,Injury,0,False
+OLO,Skywalker,2016,Death,0,False
+OLO,Skywalker,2016,Other/Unknown,0,False
+OLO,Skywalker,2017,Malfunction,0,False
+OLO,Skywalker,2017,Injury,0,False
+OLO,Skywalker,2017,Death,0,False
+OLO,Skywalker,2017,Other/Unknown,0,False
+OLO,Skywalker,2018,Malfunction,0,False
+OLO,Skywalker,2018,Injury,0,False
+OLO,Skywalker,2018,Death,0,False
+OLO,Skywalker,2018,Other/Unknown,0,False
+OLO,Skywalker,2019,Malfunction,0,False
+OLO,Skywalker,2019,Injury,0,False
+OLO,Skywalker,2019,Death,0,False
+OLO,Skywalker,2019,Other/Unknown,0,False
+OLO,Skywalker,2020,Malfunction,0,False
+OLO,Skywalker,2020,Injury,0,False
+OLO,Skywalker,2020,Death,0,False
+OLO,Skywalker,2020,Other/Unknown,0,False
+OLO,Skywalker,2021,Malfunction,0,False
+OLO,Skywalker,2021,Injury,0,False
+OLO,Skywalker,2021,Death,0,False
+OLO,Skywalker,2021,Other/Unknown,0,False
+OLO,Skywalker,2022,Malfunction,0,False
+OLO,Skywalker,2022,Injury,0,False
+OLO,Skywalker,2022,Death,0,False
+OLO,Skywalker,2022,Other/Unknown,0,False
+OLO,Skywalker,2023,Malfunction,0,False
+OLO,Skywalker,2023,Injury,0,False
+OLO,Skywalker,2023,Death,0,False
+OLO,Skywalker,2023,Other/Unknown,0,False
+OLO,Skywalker,2024,Malfunction,0,False
+OLO,Skywalker,2024,Injury,0,False
+OLO,Skywalker,2024,Death,0,False
+OLO,Skywalker,2024,Other/Unknown,0,False
+OLO,Skywalker,2025,Malfunction,0,False
+OLO,Skywalker,2025,Injury,3,False
+OLO,Skywalker,2025,Death,0,False
+OLO,Skywalker,2025,Other/Unknown,0,False
+OLO,Skywalker,2026,Malfunction,0,True
+OLO,Skywalker,2026,Injury,0,True
+OLO,Skywalker,2026,Death,0,True
+OLO,Skywalker,2026,Other/Unknown,0,True
+OLO,기타 로봇(이름만),2009,Malfunction,0,False
+OLO,기타 로봇(이름만),2009,Injury,0,False
+OLO,기타 로봇(이름만),2009,Death,0,False
+OLO,기타 로봇(이름만),2009,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2010,Malfunction,0,False
+OLO,기타 로봇(이름만),2010,Injury,0,False
+OLO,기타 로봇(이름만),2010,Death,0,False
+OLO,기타 로봇(이름만),2010,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2011,Malfunction,0,False
+OLO,기타 로봇(이름만),2011,Injury,0,False
+OLO,기타 로봇(이름만),2011,Death,0,False
+OLO,기타 로봇(이름만),2011,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2012,Malfunction,16,False
+OLO,기타 로봇(이름만),2012,Injury,8,False
+OLO,기타 로봇(이름만),2012,Death,0,False
+OLO,기타 로봇(이름만),2012,Other/Unknown,1,False
+OLO,기타 로봇(이름만),2013,Malfunction,13,False
+OLO,기타 로봇(이름만),2013,Injury,12,False
+OLO,기타 로봇(이름만),2013,Death,0,False
+OLO,기타 로봇(이름만),2013,Other/Unknown,1,False
+OLO,기타 로봇(이름만),2014,Malfunction,23,False
+OLO,기타 로봇(이름만),2014,Injury,8,False
+OLO,기타 로봇(이름만),2014,Death,0,False
+OLO,기타 로봇(이름만),2014,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2015,Malfunction,0,False
+OLO,기타 로봇(이름만),2015,Injury,0,False
+OLO,기타 로봇(이름만),2015,Death,0,False
+OLO,기타 로봇(이름만),2015,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2016,Malfunction,0,False
+OLO,기타 로봇(이름만),2016,Injury,0,False
+OLO,기타 로봇(이름만),2016,Death,0,False
+OLO,기타 로봇(이름만),2016,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2017,Malfunction,0,False
+OLO,기타 로봇(이름만),2017,Injury,0,False
+OLO,기타 로봇(이름만),2017,Death,0,False
+OLO,기타 로봇(이름만),2017,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2018,Malfunction,0,False
+OLO,기타 로봇(이름만),2018,Injury,0,False
+OLO,기타 로봇(이름만),2018,Death,0,False
+OLO,기타 로봇(이름만),2018,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2019,Malfunction,0,False
+OLO,기타 로봇(이름만),2019,Injury,0,False
+OLO,기타 로봇(이름만),2019,Death,0,False
+OLO,기타 로봇(이름만),2019,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2020,Malfunction,5,False
+OLO,기타 로봇(이름만),2020,Injury,5,False
+OLO,기타 로봇(이름만),2020,Death,0,False
+OLO,기타 로봇(이름만),2020,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2021,Malfunction,40,False
+OLO,기타 로봇(이름만),2021,Injury,12,False
+OLO,기타 로봇(이름만),2021,Death,0,False
+OLO,기타 로봇(이름만),2021,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2022,Malfunction,38,False
+OLO,기타 로봇(이름만),2022,Injury,14,False
+OLO,기타 로봇(이름만),2022,Death,0,False
+OLO,기타 로봇(이름만),2022,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2023,Malfunction,9,False
+OLO,기타 로봇(이름만),2023,Injury,8,False
+OLO,기타 로봇(이름만),2023,Death,0,False
+OLO,기타 로봇(이름만),2023,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2024,Malfunction,19,False
+OLO,기타 로봇(이름만),2024,Injury,1,False
+OLO,기타 로봇(이름만),2024,Death,0,False
+OLO,기타 로봇(이름만),2024,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2025,Malfunction,26,False
+OLO,기타 로봇(이름만),2025,Injury,1,False
+OLO,기타 로봇(이름만),2025,Death,0,False
+OLO,기타 로봇(이름만),2025,Other/Unknown,0,False
+OLO,기타 로봇(이름만),2026,Malfunction,31,True
+OLO,기타 로봇(이름만),2026,Injury,7,True
+OLO,기타 로봇(이름만),2026,Death,0,True
+OLO,기타 로봇(이름만),2026,Other/Unknown,0,True
+HAW,로봇 전체,2009,Malfunction,1,False
+HAW,로봇 전체,2009,Injury,0,False
+HAW,로봇 전체,2009,Death,0,False
+HAW,로봇 전체,2009,Other/Unknown,0,False
+HAW,로봇 전체,2010,Malfunction,1,False
+HAW,로봇 전체,2010,Injury,0,False
+HAW,로봇 전체,2010,Death,0,False
+HAW,로봇 전체,2010,Other/Unknown,0,False
+HAW,로봇 전체,2011,Malfunction,0,False
+HAW,로봇 전체,2011,Injury,2,False
+HAW,로봇 전체,2011,Death,0,False
+HAW,로봇 전체,2011,Other/Unknown,0,False
+HAW,로봇 전체,2012,Malfunction,82,False
+HAW,로봇 전체,2012,Injury,42,False
+HAW,로봇 전체,2012,Death,0,False
+HAW,로봇 전체,2012,Other/Unknown,1,False
+HAW,로봇 전체,2013,Malfunction,12,False
+HAW,로봇 전체,2013,Injury,12,False
+HAW,로봇 전체,2013,Death,0,False
+HAW,로봇 전체,2013,Other/Unknown,0,False
+HAW,로봇 전체,2014,Malfunction,0,False
+HAW,로봇 전체,2014,Injury,1,False
+HAW,로봇 전체,2014,Death,0,False
+HAW,로봇 전체,2014,Other/Unknown,0,False
+HAW,로봇 전체,2015,Malfunction,0,False
+HAW,로봇 전체,2015,Injury,1,False
+HAW,로봇 전체,2015,Death,0,False
+HAW,로봇 전체,2015,Other/Unknown,0,False
+HAW,로봇 전체,2016,Malfunction,7,False
+HAW,로봇 전체,2016,Injury,0,False
+HAW,로봇 전체,2016,Death,0,False
+HAW,로봇 전체,2016,Other/Unknown,0,False
+HAW,로봇 전체,2017,Malfunction,537,False
+HAW,로봇 전체,2017,Injury,117,False
+HAW,로봇 전체,2017,Death,0,False
+HAW,로봇 전체,2017,Other/Unknown,0,False
+HAW,로봇 전체,2018,Malfunction,310,False
+HAW,로봇 전체,2018,Injury,60,False
+HAW,로봇 전체,2018,Death,0,False
+HAW,로봇 전체,2018,Other/Unknown,0,False
+HAW,로봇 전체,2019,Malfunction,368,False
+HAW,로봇 전체,2019,Injury,81,False
+HAW,로봇 전체,2019,Death,1,False
+HAW,로봇 전체,2019,Other/Unknown,0,False
+HAW,로봇 전체,2020,Malfunction,276,False
+HAW,로봇 전체,2020,Injury,64,False
+HAW,로봇 전체,2020,Death,0,False
+HAW,로봇 전체,2020,Other/Unknown,0,False
+HAW,로봇 전체,2021,Malfunction,166,False
+HAW,로봇 전체,2021,Injury,28,False
+HAW,로봇 전체,2021,Death,0,False
+HAW,로봇 전체,2021,Other/Unknown,0,False
+HAW,로봇 전체,2022,Malfunction,32,False
+HAW,로봇 전체,2022,Injury,13,False
+HAW,로봇 전체,2022,Death,0,False
+HAW,로봇 전체,2022,Other/Unknown,0,False
+HAW,로봇 전체,2023,Malfunction,19,False
+HAW,로봇 전체,2023,Injury,6,False
+HAW,로봇 전체,2023,Death,0,False
+HAW,로봇 전체,2023,Other/Unknown,0,False
+HAW,로봇 전체,2024,Malfunction,12,False
+HAW,로봇 전체,2024,Injury,12,False
+HAW,로봇 전체,2024,Death,0,False
+HAW,로봇 전체,2024,Other/Unknown,0,False
+HAW,로봇 전체,2025,Malfunction,27,False
+HAW,로봇 전체,2025,Injury,11,False
+HAW,로봇 전체,2025,Death,0,False
+HAW,로봇 전체,2025,Other/Unknown,0,False
+HAW,로봇 전체,2026,Malfunction,20,True
+HAW,로봇 전체,2026,Injury,8,True
+HAW,로봇 전체,2026,Death,0,True
+HAW,로봇 전체,2026,Other/Unknown,0,True
+HAW,Mazor,2009,Malfunction,0,False
+HAW,Mazor,2009,Injury,0,False
+HAW,Mazor,2009,Death,0,False
+HAW,Mazor,2009,Other/Unknown,0,False
+HAW,Mazor,2010,Malfunction,0,False
+HAW,Mazor,2010,Injury,0,False
+HAW,Mazor,2010,Death,0,False
+HAW,Mazor,2010,Other/Unknown,0,False
+HAW,Mazor,2011,Malfunction,0,False
+HAW,Mazor,2011,Injury,0,False
+HAW,Mazor,2011,Death,0,False
+HAW,Mazor,2011,Other/Unknown,0,False
+HAW,Mazor,2012,Malfunction,0,False
+HAW,Mazor,2012,Injury,0,False
+HAW,Mazor,2012,Death,0,False
+HAW,Mazor,2012,Other/Unknown,0,False
+HAW,Mazor,2013,Malfunction,0,False
+HAW,Mazor,2013,Injury,0,False
+HAW,Mazor,2013,Death,0,False
+HAW,Mazor,2013,Other/Unknown,0,False
+HAW,Mazor,2014,Malfunction,0,False
+HAW,Mazor,2014,Injury,0,False
+HAW,Mazor,2014,Death,0,False
+HAW,Mazor,2014,Other/Unknown,0,False
+HAW,Mazor,2015,Malfunction,0,False
+HAW,Mazor,2015,Injury,0,False
+HAW,Mazor,2015,Death,0,False
+HAW,Mazor,2015,Other/Unknown,0,False
+HAW,Mazor,2016,Malfunction,0,False
+HAW,Mazor,2016,Injury,0,False
+HAW,Mazor,2016,Death,0,False
+HAW,Mazor,2016,Other/Unknown,0,False
+HAW,Mazor,2017,Malfunction,2,False
+HAW,Mazor,2017,Injury,3,False
+HAW,Mazor,2017,Death,0,False
+HAW,Mazor,2017,Other/Unknown,0,False
+HAW,Mazor,2018,Malfunction,10,False
+HAW,Mazor,2018,Injury,4,False
+HAW,Mazor,2018,Death,0,False
+HAW,Mazor,2018,Other/Unknown,0,False
+HAW,Mazor,2019,Malfunction,2,False
+HAW,Mazor,2019,Injury,2,False
+HAW,Mazor,2019,Death,0,False
+HAW,Mazor,2019,Other/Unknown,0,False
+HAW,Mazor,2020,Malfunction,14,False
+HAW,Mazor,2020,Injury,3,False
+HAW,Mazor,2020,Death,0,False
+HAW,Mazor,2020,Other/Unknown,0,False
+HAW,Mazor,2021,Malfunction,7,False
+HAW,Mazor,2021,Injury,1,False
+HAW,Mazor,2021,Death,0,False
+HAW,Mazor,2021,Other/Unknown,0,False
+HAW,Mazor,2022,Malfunction,1,False
+HAW,Mazor,2022,Injury,0,False
+HAW,Mazor,2022,Death,0,False
+HAW,Mazor,2022,Other/Unknown,0,False
+HAW,Mazor,2023,Malfunction,0,False
+HAW,Mazor,2023,Injury,0,False
+HAW,Mazor,2023,Death,0,False
+HAW,Mazor,2023,Other/Unknown,0,False
+HAW,Mazor,2024,Malfunction,0,False
+HAW,Mazor,2024,Injury,0,False
+HAW,Mazor,2024,Death,0,False
+HAW,Mazor,2024,Other/Unknown,0,False
+HAW,Mazor,2025,Malfunction,1,False
+HAW,Mazor,2025,Injury,0,False
+HAW,Mazor,2025,Death,0,False
+HAW,Mazor,2025,Other/Unknown,0,False
+HAW,Mazor,2026,Malfunction,0,True
+HAW,Mazor,2026,Injury,0,True
+HAW,Mazor,2026,Death,0,True
+HAW,Mazor,2026,Other/Unknown,0,True
+HAW,Mako,2009,Malfunction,1,False
+HAW,Mako,2009,Injury,0,False
+HAW,Mako,2009,Death,0,False
+HAW,Mako,2009,Other/Unknown,0,False
+HAW,Mako,2010,Malfunction,1,False
+HAW,Mako,2010,Injury,0,False
+HAW,Mako,2010,Death,0,False
+HAW,Mako,2010,Other/Unknown,0,False
+HAW,Mako,2011,Malfunction,0,False
+HAW,Mako,2011,Injury,2,False
+HAW,Mako,2011,Death,0,False
+HAW,Mako,2011,Other/Unknown,0,False
+HAW,Mako,2012,Malfunction,72,False
+HAW,Mako,2012,Injury,29,False
+HAW,Mako,2012,Death,0,False
+HAW,Mako,2012,Other/Unknown,1,False
+HAW,Mako,2013,Malfunction,0,False
+HAW,Mako,2013,Injury,2,False
+HAW,Mako,2013,Death,0,False
+HAW,Mako,2013,Other/Unknown,0,False
+HAW,Mako,2014,Malfunction,0,False
+HAW,Mako,2014,Injury,0,False
+HAW,Mako,2014,Death,0,False
+HAW,Mako,2014,Other/Unknown,0,False
+HAW,Mako,2015,Malfunction,0,False
+HAW,Mako,2015,Injury,0,False
+HAW,Mako,2015,Death,0,False
+HAW,Mako,2015,Other/Unknown,0,False
+HAW,Mako,2016,Malfunction,0,False
+HAW,Mako,2016,Injury,0,False
+HAW,Mako,2016,Death,0,False
+HAW,Mako,2016,Other/Unknown,0,False
+HAW,Mako,2017,Malfunction,0,False
+HAW,Mako,2017,Injury,0,False
+HAW,Mako,2017,Death,0,False
+HAW,Mako,2017,Other/Unknown,0,False
+HAW,Mako,2018,Malfunction,0,False
+HAW,Mako,2018,Injury,0,False
+HAW,Mako,2018,Death,0,False
+HAW,Mako,2018,Other/Unknown,0,False
+HAW,Mako,2019,Malfunction,0,False
+HAW,Mako,2019,Injury,0,False
+HAW,Mako,2019,Death,0,False
+HAW,Mako,2019,Other/Unknown,0,False
+HAW,Mako,2020,Malfunction,0,False
+HAW,Mako,2020,Injury,0,False
+HAW,Mako,2020,Death,0,False
+HAW,Mako,2020,Other/Unknown,0,False
+HAW,Mako,2021,Malfunction,0,False
+HAW,Mako,2021,Injury,0,False
+HAW,Mako,2021,Death,0,False
+HAW,Mako,2021,Other/Unknown,0,False
+HAW,Mako,2022,Malfunction,0,False
+HAW,Mako,2022,Injury,0,False
+HAW,Mako,2022,Death,0,False
+HAW,Mako,2022,Other/Unknown,0,False
+HAW,Mako,2023,Malfunction,0,False
+HAW,Mako,2023,Injury,0,False
+HAW,Mako,2023,Death,0,False
+HAW,Mako,2023,Other/Unknown,0,False
+HAW,Mako,2024,Malfunction,0,False
+HAW,Mako,2024,Injury,0,False
+HAW,Mako,2024,Death,0,False
+HAW,Mako,2024,Other/Unknown,0,False
+HAW,Mako,2025,Malfunction,0,False
+HAW,Mako,2025,Injury,0,False
+HAW,Mako,2025,Death,0,False
+HAW,Mako,2025,Other/Unknown,0,False
+HAW,Mako,2026,Malfunction,0,True
+HAW,Mako,2026,Injury,0,True
+HAW,Mako,2026,Death,0,True
+HAW,Mako,2026,Other/Unknown,0,True
+HAW,VELYS,2009,Malfunction,0,False
+HAW,VELYS,2009,Injury,0,False
+HAW,VELYS,2009,Death,0,False
+HAW,VELYS,2009,Other/Unknown,0,False
+HAW,VELYS,2010,Malfunction,0,False
+HAW,VELYS,2010,Injury,0,False
+HAW,VELYS,2010,Death,0,False
+HAW,VELYS,2010,Other/Unknown,0,False
+HAW,VELYS,2011,Malfunction,0,False
+HAW,VELYS,2011,Injury,0,False
+HAW,VELYS,2011,Death,0,False
+HAW,VELYS,2011,Other/Unknown,0,False
+HAW,VELYS,2012,Malfunction,0,False
+HAW,VELYS,2012,Injury,0,False
+HAW,VELYS,2012,Death,0,False
+HAW,VELYS,2012,Other/Unknown,0,False
+HAW,VELYS,2013,Malfunction,0,False
+HAW,VELYS,2013,Injury,0,False
+HAW,VELYS,2013,Death,0,False
+HAW,VELYS,2013,Other/Unknown,0,False
+HAW,VELYS,2014,Malfunction,0,False
+HAW,VELYS,2014,Injury,0,False
+HAW,VELYS,2014,Death,0,False
+HAW,VELYS,2014,Other/Unknown,0,False
+HAW,VELYS,2015,Malfunction,0,False
+HAW,VELYS,2015,Injury,0,False
+HAW,VELYS,2015,Death,0,False
+HAW,VELYS,2015,Other/Unknown,0,False
+HAW,VELYS,2016,Malfunction,0,False
+HAW,VELYS,2016,Injury,0,False
+HAW,VELYS,2016,Death,0,False
+HAW,VELYS,2016,Other/Unknown,0,False
+HAW,VELYS,2017,Malfunction,0,False
+HAW,VELYS,2017,Injury,0,False
+HAW,VELYS,2017,Death,0,False
+HAW,VELYS,2017,Other/Unknown,0,False
+HAW,VELYS,2018,Malfunction,0,False
+HAW,VELYS,2018,Injury,0,False
+HAW,VELYS,2018,Death,0,False
+HAW,VELYS,2018,Other/Unknown,0,False
+HAW,VELYS,2019,Malfunction,0,False
+HAW,VELYS,2019,Injury,0,False
+HAW,VELYS,2019,Death,0,False
+HAW,VELYS,2019,Other/Unknown,0,False
+HAW,VELYS,2020,Malfunction,0,False
+HAW,VELYS,2020,Injury,0,False
+HAW,VELYS,2020,Death,0,False
+HAW,VELYS,2020,Other/Unknown,0,False
+HAW,VELYS,2021,Malfunction,0,False
+HAW,VELYS,2021,Injury,0,False
+HAW,VELYS,2021,Death,0,False
+HAW,VELYS,2021,Other/Unknown,0,False
+HAW,VELYS,2022,Malfunction,1,False
+HAW,VELYS,2022,Injury,0,False
+HAW,VELYS,2022,Death,0,False
+HAW,VELYS,2022,Other/Unknown,0,False
+HAW,VELYS,2023,Malfunction,4,False
+HAW,VELYS,2023,Injury,0,False
+HAW,VELYS,2023,Death,0,False
+HAW,VELYS,2023,Other/Unknown,0,False
+HAW,VELYS,2024,Malfunction,0,False
+HAW,VELYS,2024,Injury,0,False
+HAW,VELYS,2024,Death,0,False
+HAW,VELYS,2024,Other/Unknown,0,False
+HAW,VELYS,2025,Malfunction,0,False
+HAW,VELYS,2025,Injury,0,False
+HAW,VELYS,2025,Death,0,False
+HAW,VELYS,2025,Other/Unknown,0,False
+HAW,VELYS,2026,Malfunction,0,True
+HAW,VELYS,2026,Injury,0,True
+HAW,VELYS,2026,Death,0,True
+HAW,VELYS,2026,Other/Unknown,0,True
+HAW,ROSA,2009,Malfunction,0,False
+HAW,ROSA,2009,Injury,0,False
+HAW,ROSA,2009,Death,0,False
+HAW,ROSA,2009,Other/Unknown,0,False
+HAW,ROSA,2010,Malfunction,0,False
+HAW,ROSA,2010,Injury,0,False
+HAW,ROSA,2010,Death,0,False
+HAW,ROSA,2010,Other/Unknown,0,False
+HAW,ROSA,2011,Malfunction,0,False
+HAW,ROSA,2011,Injury,0,False
+HAW,ROSA,2011,Death,0,False
+HAW,ROSA,2011,Other/Unknown,0,False
+HAW,ROSA,2012,Malfunction,0,False
+HAW,ROSA,2012,Injury,0,False
+HAW,ROSA,2012,Death,0,False
+HAW,ROSA,2012,Other/Unknown,0,False
+HAW,ROSA,2013,Malfunction,1,False
+HAW,ROSA,2013,Injury,0,False
+HAW,ROSA,2013,Death,0,False
+HAW,ROSA,2013,Other/Unknown,0,False
+HAW,ROSA,2014,Malfunction,0,False
+HAW,ROSA,2014,Injury,1,False
+HAW,ROSA,2014,Death,0,False
+HAW,ROSA,2014,Other/Unknown,0,False
+HAW,ROSA,2015,Malfunction,0,False
+HAW,ROSA,2015,Injury,1,False
+HAW,ROSA,2015,Death,0,False
+HAW,ROSA,2015,Other/Unknown,0,False
+HAW,ROSA,2016,Malfunction,7,False
+HAW,ROSA,2016,Injury,0,False
+HAW,ROSA,2016,Death,0,False
+HAW,ROSA,2016,Other/Unknown,0,False
+HAW,ROSA,2017,Malfunction,533,False
+HAW,ROSA,2017,Injury,114,False
+HAW,ROSA,2017,Death,0,False
+HAW,ROSA,2017,Other/Unknown,0,False
+HAW,ROSA,2018,Malfunction,300,False
+HAW,ROSA,2018,Injury,56,False
+HAW,ROSA,2018,Death,0,False
+HAW,ROSA,2018,Other/Unknown,0,False
+HAW,ROSA,2019,Malfunction,366,False
+HAW,ROSA,2019,Injury,79,False
+HAW,ROSA,2019,Death,1,False
+HAW,ROSA,2019,Other/Unknown,0,False
+HAW,ROSA,2020,Malfunction,261,False
+HAW,ROSA,2020,Injury,58,False
+HAW,ROSA,2020,Death,0,False
+HAW,ROSA,2020,Other/Unknown,0,False
+HAW,ROSA,2021,Malfunction,157,False
+HAW,ROSA,2021,Injury,27,False
+HAW,ROSA,2021,Death,0,False
+HAW,ROSA,2021,Other/Unknown,0,False
+HAW,ROSA,2022,Malfunction,27,False
+HAW,ROSA,2022,Injury,12,False
+HAW,ROSA,2022,Death,0,False
+HAW,ROSA,2022,Other/Unknown,0,False
+HAW,ROSA,2023,Malfunction,15,False
+HAW,ROSA,2023,Injury,6,False
+HAW,ROSA,2023,Death,0,False
+HAW,ROSA,2023,Other/Unknown,0,False
+HAW,ROSA,2024,Malfunction,8,False
+HAW,ROSA,2024,Injury,11,False
+HAW,ROSA,2024,Death,0,False
+HAW,ROSA,2024,Other/Unknown,0,False
+HAW,ROSA,2025,Malfunction,8,False
+HAW,ROSA,2025,Injury,7,False
+HAW,ROSA,2025,Death,0,False
+HAW,ROSA,2025,Other/Unknown,0,False
+HAW,ROSA,2026,Malfunction,6,True
+HAW,ROSA,2026,Injury,8,True
+HAW,ROSA,2026,Death,0,True
+HAW,ROSA,2026,Other/Unknown,0,True
+HAW,neuromate,2009,Malfunction,0,False
+HAW,neuromate,2009,Injury,0,False
+HAW,neuromate,2009,Death,0,False
+HAW,neuromate,2009,Other/Unknown,0,False
+HAW,neuromate,2010,Malfunction,0,False
+HAW,neuromate,2010,Injury,0,False
+HAW,neuromate,2010,Death,0,False
+HAW,neuromate,2010,Other/Unknown,0,False
+HAW,neuromate,2011,Malfunction,0,False
+HAW,neuromate,2011,Injury,0,False
+HAW,neuromate,2011,Death,0,False
+HAW,neuromate,2011,Other/Unknown,0,False
+HAW,neuromate,2012,Malfunction,0,False
+HAW,neuromate,2012,Injury,0,False
+HAW,neuromate,2012,Death,0,False
+HAW,neuromate,2012,Other/Unknown,0,False
+HAW,neuromate,2013,Malfunction,0,False
+HAW,neuromate,2013,Injury,0,False
+HAW,neuromate,2013,Death,0,False
+HAW,neuromate,2013,Other/Unknown,0,False
+HAW,neuromate,2014,Malfunction,0,False
+HAW,neuromate,2014,Injury,0,False
+HAW,neuromate,2014,Death,0,False
+HAW,neuromate,2014,Other/Unknown,0,False
+HAW,neuromate,2015,Malfunction,0,False
+HAW,neuromate,2015,Injury,0,False
+HAW,neuromate,2015,Death,0,False
+HAW,neuromate,2015,Other/Unknown,0,False
+HAW,neuromate,2016,Malfunction,0,False
+HAW,neuromate,2016,Injury,0,False
+HAW,neuromate,2016,Death,0,False
+HAW,neuromate,2016,Other/Unknown,0,False
+HAW,neuromate,2017,Malfunction,2,False
+HAW,neuromate,2017,Injury,0,False
+HAW,neuromate,2017,Death,0,False
+HAW,neuromate,2017,Other/Unknown,0,False
+HAW,neuromate,2018,Malfunction,0,False
+HAW,neuromate,2018,Injury,0,False
+HAW,neuromate,2018,Death,0,False
+HAW,neuromate,2018,Other/Unknown,0,False
+HAW,neuromate,2019,Malfunction,0,False
+HAW,neuromate,2019,Injury,0,False
+HAW,neuromate,2019,Death,0,False
+HAW,neuromate,2019,Other/Unknown,0,False
+HAW,neuromate,2020,Malfunction,1,False
+HAW,neuromate,2020,Injury,0,False
+HAW,neuromate,2020,Death,0,False
+HAW,neuromate,2020,Other/Unknown,0,False
+HAW,neuromate,2021,Malfunction,1,False
+HAW,neuromate,2021,Injury,0,False
+HAW,neuromate,2021,Death,0,False
+HAW,neuromate,2021,Other/Unknown,0,False
+HAW,neuromate,2022,Malfunction,0,False
+HAW,neuromate,2022,Injury,0,False
+HAW,neuromate,2022,Death,0,False
+HAW,neuromate,2022,Other/Unknown,0,False
+HAW,neuromate,2023,Malfunction,0,False
+HAW,neuromate,2023,Injury,0,False
+HAW,neuromate,2023,Death,0,False
+HAW,neuromate,2023,Other/Unknown,0,False
+HAW,neuromate,2024,Malfunction,2,False
+HAW,neuromate,2024,Injury,0,False
+HAW,neuromate,2024,Death,0,False
+HAW,neuromate,2024,Other/Unknown,0,False
+HAW,neuromate,2025,Malfunction,13,False
+HAW,neuromate,2025,Injury,4,False
+HAW,neuromate,2025,Death,0,False
+HAW,neuromate,2025,Other/Unknown,0,False
+HAW,neuromate,2026,Malfunction,11,True
+HAW,neuromate,2026,Injury,0,True
+HAW,neuromate,2026,Death,0,True
+HAW,neuromate,2026,Other/Unknown,0,True
+HAW,Cirq,2009,Malfunction,0,False
+HAW,Cirq,2009,Injury,0,False
+HAW,Cirq,2009,Death,0,False
+HAW,Cirq,2009,Other/Unknown,0,False
+HAW,Cirq,2010,Malfunction,0,False
+HAW,Cirq,2010,Injury,0,False
+HAW,Cirq,2010,Death,0,False
+HAW,Cirq,2010,Other/Unknown,0,False
+HAW,Cirq,2011,Malfunction,0,False
+HAW,Cirq,2011,Injury,0,False
+HAW,Cirq,2011,Death,0,False
+HAW,Cirq,2011,Other/Unknown,0,False
+HAW,Cirq,2012,Malfunction,0,False
+HAW,Cirq,2012,Injury,0,False
+HAW,Cirq,2012,Death,0,False
+HAW,Cirq,2012,Other/Unknown,0,False
+HAW,Cirq,2013,Malfunction,0,False
+HAW,Cirq,2013,Injury,0,False
+HAW,Cirq,2013,Death,0,False
+HAW,Cirq,2013,Other/Unknown,0,False
+HAW,Cirq,2014,Malfunction,0,False
+HAW,Cirq,2014,Injury,0,False
+HAW,Cirq,2014,Death,0,False
+HAW,Cirq,2014,Other/Unknown,0,False
+HAW,Cirq,2015,Malfunction,0,False
+HAW,Cirq,2015,Injury,0,False
+HAW,Cirq,2015,Death,0,False
+HAW,Cirq,2015,Other/Unknown,0,False
+HAW,Cirq,2016,Malfunction,0,False
+HAW,Cirq,2016,Injury,0,False
+HAW,Cirq,2016,Death,0,False
+HAW,Cirq,2016,Other/Unknown,0,False
+HAW,Cirq,2017,Malfunction,0,False
+HAW,Cirq,2017,Injury,0,False
+HAW,Cirq,2017,Death,0,False
+HAW,Cirq,2017,Other/Unknown,0,False
+HAW,Cirq,2018,Malfunction,0,False
+HAW,Cirq,2018,Injury,0,False
+HAW,Cirq,2018,Death,0,False
+HAW,Cirq,2018,Other/Unknown,0,False
+HAW,Cirq,2019,Malfunction,0,False
+HAW,Cirq,2019,Injury,0,False
+HAW,Cirq,2019,Death,0,False
+HAW,Cirq,2019,Other/Unknown,0,False
+HAW,Cirq,2020,Malfunction,0,False
+HAW,Cirq,2020,Injury,0,False
+HAW,Cirq,2020,Death,0,False
+HAW,Cirq,2020,Other/Unknown,0,False
+HAW,Cirq,2021,Malfunction,0,False
+HAW,Cirq,2021,Injury,0,False
+HAW,Cirq,2021,Death,0,False
+HAW,Cirq,2021,Other/Unknown,0,False
+HAW,Cirq,2022,Malfunction,0,False
+HAW,Cirq,2022,Injury,0,False
+HAW,Cirq,2022,Death,0,False
+HAW,Cirq,2022,Other/Unknown,0,False
+HAW,Cirq,2023,Malfunction,0,False
+HAW,Cirq,2023,Injury,0,False
+HAW,Cirq,2023,Death,0,False
+HAW,Cirq,2023,Other/Unknown,0,False
+HAW,Cirq,2024,Malfunction,0,False
+HAW,Cirq,2024,Injury,1,False
+HAW,Cirq,2024,Death,0,False
+HAW,Cirq,2024,Other/Unknown,0,False
+HAW,Cirq,2025,Malfunction,0,False
+HAW,Cirq,2025,Injury,0,False
+HAW,Cirq,2025,Death,0,False
+HAW,Cirq,2025,Other/Unknown,0,False
+HAW,Cirq,2026,Malfunction,0,True
+HAW,Cirq,2026,Injury,0,True
+HAW,Cirq,2026,Death,0,True
+HAW,Cirq,2026,Other/Unknown,0,True
+HAW,Stealth Autoguide,2009,Malfunction,0,False
+HAW,Stealth Autoguide,2009,Injury,0,False
+HAW,Stealth Autoguide,2009,Death,0,False
+HAW,Stealth Autoguide,2009,Other/Unknown,0,False
+HAW,Stealth Autoguide,2010,Malfunction,0,False
+HAW,Stealth Autoguide,2010,Injury,0,False
+HAW,Stealth Autoguide,2010,Death,0,False
+HAW,Stealth Autoguide,2010,Other/Unknown,0,False
+HAW,Stealth Autoguide,2011,Malfunction,0,False
+HAW,Stealth Autoguide,2011,Injury,0,False
+HAW,Stealth Autoguide,2011,Death,0,False
+HAW,Stealth Autoguide,2011,Other/Unknown,0,False
+HAW,Stealth Autoguide,2012,Malfunction,0,False
+HAW,Stealth Autoguide,2012,Injury,0,False
+HAW,Stealth Autoguide,2012,Death,0,False
+HAW,Stealth Autoguide,2012,Other/Unknown,0,False
+HAW,Stealth Autoguide,2013,Malfunction,0,False
+HAW,Stealth Autoguide,2013,Injury,0,False
+HAW,Stealth Autoguide,2013,Death,0,False
+HAW,Stealth Autoguide,2013,Other/Unknown,0,False
+HAW,Stealth Autoguide,2014,Malfunction,0,False
+HAW,Stealth Autoguide,2014,Injury,0,False
+HAW,Stealth Autoguide,2014,Death,0,False
+HAW,Stealth Autoguide,2014,Other/Unknown,0,False
+HAW,Stealth Autoguide,2015,Malfunction,0,False
+HAW,Stealth Autoguide,2015,Injury,0,False
+HAW,Stealth Autoguide,2015,Death,0,False
+HAW,Stealth Autoguide,2015,Other/Unknown,0,False
+HAW,Stealth Autoguide,2016,Malfunction,0,False
+HAW,Stealth Autoguide,2016,Injury,0,False
+HAW,Stealth Autoguide,2016,Death,0,False
+HAW,Stealth Autoguide,2016,Other/Unknown,0,False
+HAW,Stealth Autoguide,2017,Malfunction,0,False
+HAW,Stealth Autoguide,2017,Injury,0,False
+HAW,Stealth Autoguide,2017,Death,0,False
+HAW,Stealth Autoguide,2017,Other/Unknown,0,False
+HAW,Stealth Autoguide,2018,Malfunction,0,False
+HAW,Stealth Autoguide,2018,Injury,0,False
+HAW,Stealth Autoguide,2018,Death,0,False
+HAW,Stealth Autoguide,2018,Other/Unknown,0,False
+HAW,Stealth Autoguide,2019,Malfunction,0,False
+HAW,Stealth Autoguide,2019,Injury,0,False
+HAW,Stealth Autoguide,2019,Death,0,False
+HAW,Stealth Autoguide,2019,Other/Unknown,0,False
+HAW,Stealth Autoguide,2020,Malfunction,0,False
+HAW,Stealth Autoguide,2020,Injury,3,False
+HAW,Stealth Autoguide,2020,Death,0,False
+HAW,Stealth Autoguide,2020,Other/Unknown,0,False
+HAW,Stealth Autoguide,2021,Malfunction,1,False
+HAW,Stealth Autoguide,2021,Injury,0,False
+HAW,Stealth Autoguide,2021,Death,0,False
+HAW,Stealth Autoguide,2021,Other/Unknown,0,False
+HAW,Stealth Autoguide,2022,Malfunction,2,False
+HAW,Stealth Autoguide,2022,Injury,1,False
+HAW,Stealth Autoguide,2022,Death,0,False
+HAW,Stealth Autoguide,2022,Other/Unknown,0,False
+HAW,Stealth Autoguide,2023,Malfunction,0,False
+HAW,Stealth Autoguide,2023,Injury,0,False
+HAW,Stealth Autoguide,2023,Death,0,False
+HAW,Stealth Autoguide,2023,Other/Unknown,0,False
+HAW,Stealth Autoguide,2024,Malfunction,0,False
+HAW,Stealth Autoguide,2024,Injury,0,False
+HAW,Stealth Autoguide,2024,Death,0,False
+HAW,Stealth Autoguide,2024,Other/Unknown,0,False
+HAW,Stealth Autoguide,2025,Malfunction,5,False
+HAW,Stealth Autoguide,2025,Injury,0,False
+HAW,Stealth Autoguide,2025,Death,0,False
+HAW,Stealth Autoguide,2025,Other/Unknown,0,False
+HAW,Stealth Autoguide,2026,Malfunction,3,True
+HAW,Stealth Autoguide,2026,Injury,0,True
+HAW,Stealth Autoguide,2026,Death,0,True
+HAW,Stealth Autoguide,2026,Other/Unknown,0,True
+HAW,기타 로봇(이름만),2009,Malfunction,0,False
+HAW,기타 로봇(이름만),2009,Injury,0,False
+HAW,기타 로봇(이름만),2009,Death,0,False
+HAW,기타 로봇(이름만),2009,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2010,Malfunction,0,False
+HAW,기타 로봇(이름만),2010,Injury,0,False
+HAW,기타 로봇(이름만),2010,Death,0,False
+HAW,기타 로봇(이름만),2010,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2011,Malfunction,0,False
+HAW,기타 로봇(이름만),2011,Injury,0,False
+HAW,기타 로봇(이름만),2011,Death,0,False
+HAW,기타 로봇(이름만),2011,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2012,Malfunction,10,False
+HAW,기타 로봇(이름만),2012,Injury,13,False
+HAW,기타 로봇(이름만),2012,Death,0,False
+HAW,기타 로봇(이름만),2012,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2013,Malfunction,11,False
+HAW,기타 로봇(이름만),2013,Injury,10,False
+HAW,기타 로봇(이름만),2013,Death,0,False
+HAW,기타 로봇(이름만),2013,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2014,Malfunction,0,False
+HAW,기타 로봇(이름만),2014,Injury,0,False
+HAW,기타 로봇(이름만),2014,Death,0,False
+HAW,기타 로봇(이름만),2014,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2015,Malfunction,0,False
+HAW,기타 로봇(이름만),2015,Injury,0,False
+HAW,기타 로봇(이름만),2015,Death,0,False
+HAW,기타 로봇(이름만),2015,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2016,Malfunction,0,False
+HAW,기타 로봇(이름만),2016,Injury,0,False
+HAW,기타 로봇(이름만),2016,Death,0,False
+HAW,기타 로봇(이름만),2016,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2017,Malfunction,0,False
+HAW,기타 로봇(이름만),2017,Injury,0,False
+HAW,기타 로봇(이름만),2017,Death,0,False
+HAW,기타 로봇(이름만),2017,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2018,Malfunction,0,False
+HAW,기타 로봇(이름만),2018,Injury,0,False
+HAW,기타 로봇(이름만),2018,Death,0,False
+HAW,기타 로봇(이름만),2018,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2019,Malfunction,0,False
+HAW,기타 로봇(이름만),2019,Injury,0,False
+HAW,기타 로봇(이름만),2019,Death,0,False
+HAW,기타 로봇(이름만),2019,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2020,Malfunction,0,False
+HAW,기타 로봇(이름만),2020,Injury,0,False
+HAW,기타 로봇(이름만),2020,Death,0,False
+HAW,기타 로봇(이름만),2020,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2021,Malfunction,0,False
+HAW,기타 로봇(이름만),2021,Injury,0,False
+HAW,기타 로봇(이름만),2021,Death,0,False
+HAW,기타 로봇(이름만),2021,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2022,Malfunction,1,False
+HAW,기타 로봇(이름만),2022,Injury,0,False
+HAW,기타 로봇(이름만),2022,Death,0,False
+HAW,기타 로봇(이름만),2022,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2023,Malfunction,0,False
+HAW,기타 로봇(이름만),2023,Injury,0,False
+HAW,기타 로봇(이름만),2023,Death,0,False
+HAW,기타 로봇(이름만),2023,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2024,Malfunction,2,False
+HAW,기타 로봇(이름만),2024,Injury,0,False
+HAW,기타 로봇(이름만),2024,Death,0,False
+HAW,기타 로봇(이름만),2024,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2025,Malfunction,0,False
+HAW,기타 로봇(이름만),2025,Injury,0,False
+HAW,기타 로봇(이름만),2025,Death,0,False
+HAW,기타 로봇(이름만),2025,Other/Unknown,0,False
+HAW,기타 로봇(이름만),2026,Malfunction,0,True
+HAW,기타 로봇(이름만),2026,Injury,0,True
+HAW,기타 로봇(이름만),2026,Death,0,True
+HAW,기타 로봇(이름만),2026,Other/Unknown,0,True

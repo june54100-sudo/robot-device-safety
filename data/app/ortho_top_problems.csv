@@ -1,0 +1,21 @@
+product_code,rank,problem,n_reports
+OLO,1,Device Slipped,1511
+OLO,2,"Incorrect, Inadequate or Imprecise Result or Readings",839
+OLO,3,Human-Device Interface Problem,684
+OLO,4,Application Program Problem: Parameter Calculation Error,593
+OLO,5,Break,581
+OLO,6,Insufficient Device Problem Information,532
+OLO,7,Unintended Application Program Shut Down,511
+OLO,8,Mechanical Problem,487
+OLO,9,Computer Software Problem,467
+OLO,10,Connection Problem,452
+HAW,1,Computer Software Problem,733
+HAW,2,Mechanical Problem,206
+HAW,3,Imprecision,169
+HAW,4,Mechanical Jam,125
+HAW,5,Unintended Collision,105
+HAW,6,Device Displays Incorrect Message,61
+HAW,7,Calibration Problem,55
+HAW,8,Patient Data Problem,54
+HAW,9,"Incorrect, Inadequate or Imprecise Result or Readings",51
+HAW,10,Adverse Event Without Identified Device or Use Problem,50

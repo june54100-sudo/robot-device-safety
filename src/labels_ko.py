@@ -120,6 +120,7 @@ PROBLEM = {
     "Application Interface Becomes Non-Functional Or Program Exits Abnormally": "응용 프로그램 화면 작동 멈춤·비정상 종료",
     "Application Program Freezes or Fails to Launch": "응용 프로그램 멈춤·실행 실패",
     "Application Program Problem": "응용 프로그램 문제",
+    "Application Program Problem: Parameter Calculation Error": "응용 프로그램 문제: 매개변수 계산 오류",
     "Application Program Version or Upgrade Problem": "응용 프로그램 버전·업그레이드 문제",
     "Arcing of Electrodes": "전극 아크(전기 불꽃)",
     "Audible Prompt/Feedback Problem": "소리 안내·피드백 문제",
