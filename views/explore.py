@@ -7,6 +7,8 @@ import re
 import pandas as pd
 import streamlit as st
 
+from src.device_cards import show_card as show_device_card
+
 from src.labels_ko import DEVICE_NAME, EVENT_TYPE, PROBLEM, YES_NO, ko, ko_joined
 from src.narratives import maude_url
 from src import share
@@ -131,6 +133,8 @@ def main() -> None:
     ).strip()
     years = tuple(int(y) for y in years)
     picked_types = [c for c in CATEGORIES if c in (types or [])]
+    if group != ALL:
+        show_device_card(app_dir(), group)  # C30 (D-054)
     share.show_share(share.sync({
         "code": None if code == CODES[0] else code,
         "from": None if years[0] == y_min else years[0],
