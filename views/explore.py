@@ -8,7 +8,7 @@ import streamlit as st
 from src.labels_ko import DEVICE_NAME, EVENT_TYPE, PROBLEM, YES_NO, ko, ko_joined
 from src.narratives import maude_url
 from src import share
-from src.reports_list import ALL, filter_reports, problem_options
+from src.reports_list import ALL, filter_reports, problem_options, table_key
 from src.ui_common import CODES, LOAD_ERROR, app_dir, show_footer, show_notice
 from src.aggregate import CATEGORIES, DEVICE_ORDER
 
@@ -144,7 +144,8 @@ def main() -> None:
     shown = found.head(MAX_ROWS).reset_index(drop=True)
     event = st.dataframe(
         table_view(shown, code), hide_index=True, width="stretch", height=420,
-        on_select="rerun", selection_mode="single-row", key=f"x_table_{code}",
+        on_select="rerun", selection_mode="single-row",
+        key=table_key(code, years, group, picked_types, problem),
         column_config={
             "date_received": st.column_config.TextColumn("접수일", width=95),
             "brand_name": st.column_config.TextColumn("브랜드명", width="medium"),

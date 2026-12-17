@@ -52,6 +52,14 @@ def table(at):
     return at.dataframe[0].value
 
 
+def default_table_key(code):
+    from src.aggregate import CATEGORIES
+    from src.reports_list import ALL, table_key
+    years = pd.read_parquet(APP_DIR / "reports_list.parquet", columns=["product_code", "year_received"])
+    years = years.loc[years["product_code"] == code, "year_received"]
+    return table_key(code, (int(years.min()), int(years.max())), ALL, list(CATEGORIES), None)
+
+
 @pytest.fixture(scope="module")
 def nay():
     return open_explore()
@@ -153,7 +161,7 @@ def test_phl_lists_all_57_without_group_filter():
 def test_row_selection_shows_detail_text_and_maude_link():
     at = open_explore()
     first = table(at).iloc[0]
-    at.session_state["x_table_NAY"] = {"selection": {"rows": [0], "columns": [], "cells": []}}
+    at.session_state[default_table_key("NAY")] = {"selection": {"rows": [0], "columns": [], "cells": []}}
     at.run()
     assert any(f"보고 상세 — MDR {first['mdr_report_key']}" in m.value for m in at.markdown)
     lst = pd.read_parquet(APP_DIR / "reports_list.parquet").set_index("mdr_report_key")
@@ -161,6 +169,24 @@ def test_row_selection_shows_detail_text_and_maude_link():
     assert [t.value for t in at.text] == [text]
     links = at.get("link_button")
     assert [b.proto.url for b in links] == [MAUDE.format(key=first["mdr_report_key"], code="NAY")]
+
+
+def test_c27_filter_change_does_not_carry_selection_to_another_report():
+    """C27 (D-051): MDR 51483964를 고른 뒤 필터를 바꾸면, 같은 행 위치의 다른 보고 상세가 뜨면 안 된다.
+
+    수정 전: 선택이 행 위치로만 남아 상세가 고르지 않은 보고(51441361, 파손)로 바뀌었다.
+    """
+    at = open_explore()
+    t = table(at)
+    k = int(t.index[t["mdr_report_key"] == "51483964"][0])
+    at.session_state[default_table_key("NAY")] = {"selection": {"rows": [k], "columns": [], "cells": []}}
+    at.run()
+    assert any("보고 상세 — MDR 51483964" in m.value for m in at.markdown)
+    at.selectbox(key="x_problem_NAY").set_value("Break").run()
+    assert not at.exception, at.exception
+    details = [m.value for m in at.markdown if "보고 상세 — MDR" in m.value]
+    assert details == [], details  # 필터가 바뀌면 선택은 풀리고 안내 문구로 돌아간다
+    assert "행을 하나 고르면" in "\n".join(c.value for c in at.caption)
 
 
 def test_no_selection_shows_hint(nay):

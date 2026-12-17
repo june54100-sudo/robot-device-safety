@@ -58,6 +58,14 @@ def problem_options(df: pd.DataFrame) -> list[str]:
     return sorted(values, key=lambda p: (ko(p, PROBLEM).casefold(), p))
 
 
+def table_key(code: str, years: tuple[int, int], group: str, types: list[str], problem: str | None) -> str:
+    """보고 목록 표의 위젯 key (C27, D-051). 선택은 행 위치라서, 조건이 바뀌면 key도 바꿔 선택을 새로 시작한다.
+
+    key가 같으면 필터 뒤에도 같은 위치가 선택된 채 남아, 고르지 않은 다른 보고의 상세가 보였다.
+    """
+    return f"x_table_{code}|{years[0]}-{years[1]}|{group}|{'+'.join(types)}|{problem or ''}"
+
+
 def filter_reports(df: pd.DataFrame, years: tuple[int, int], group: str, types: list[str],
                    problem: str | None) -> pd.DataFrame:
     m = df["year_received"].between(years[0], years[1]) & df["event_category"].isin(types)
