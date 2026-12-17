@@ -1,0 +1,43 @@
+// 공개 URL 체크리스트 C22(리콜). 사용: node check22_recalls.cjs [url]
+const { chromium } = require('playwright-core');
+const URL = (process.argv[2] || 'https://robot-device-safety.vercel.app').replace(/\/$/, '');
+const { EDGE, OUT } = require('./common.cjs');
+const results = [];
+const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info }); };
+(async () => {
+  const r = await fetch(URL + '/recalls');
+  check('① HTTP 200 /recalls', r.status === 200, `status ${r.status}`);
+  const browser = await chromium.launch({ executablePath: EDGE, headless: true });
+  const page = await browser.newPage({ viewport: { width: 1400, height: 1200 }, locale: 'ko-KR' });
+  const body = async () => page.evaluate(() => document.body.innerText);
+  await page.goto(URL + '/recalls', { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.getByText(/NAY 리콜 [\d,]+건/).waitFor({ timeout: 90000 });
+  await page.waitForTimeout(3000);
+  let t = await body();
+  check('② 제목·고정 문구·메뉴', t.includes('안전성 판단 불가') && await page.getByRole('link', { name: '리콜', exact: true }).count() >= 1);
+  check('② NAY 리콜 113건(R5)', t.includes('NAY 리콜 113건'));
+  check('② 선택 전: 기기 종류 차트 0·안내', await page.locator('[data-testid="stVegaLiteChart"]').count() === 1 && t.includes('리콜 한 건을 고르면'));
+  const grid = page.locator('[data-testid="stDataFrame"]').first();
+  const box = await grid.boundingBox();
+  await page.mouse.click(box.x + 12, box.y + 35 + 17);
+  await page.getByText(/리콜 상세 — 이벤트/).waitFor({ timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(3000);
+  t = await body();
+  check('③ 행 선택 → 상세', /리콜 상세 — 이벤트 \d+/.test(t));
+  check('③ 제품 표', /제품 \d+건/.test(t) && await page.locator('[data-testid="stDataFrame"]').count() === 3)  // C35: 리콜 표·제품 표 + 타임라인 연도별 표(접는 칸);
+  const nCharts = await page.locator('[data-testid="stVegaLiteChart"]').count();
+  const groupCharts = nCharts - 1; const linked = t.includes('원인이나 시간 관계를 뜻하지 않는다');
+  check('③ 연결 시 기기 종류 차트·인과 아님 문구 / 미연결 시 안내', linked ? groupCharts >= 1 : t.includes('기기 종류를 찾지 못했다'), `charts ${nCharts}`);
+  await page.screenshot({ path: OUT + 'deploy_c29_recall_detail.png', fullPage: true });
+  await page.locator('[data-testid="stRadio"] label').filter({ hasText: 'PHL' }).click();
+  await page.getByText(/PHL 리콜 3건/).waitFor({ timeout: 60000 });
+  await page.waitForTimeout(2500);
+  t = await body();
+  check('④ PHL 리콜 3건·상세 없음', t.includes('PHL 리콜 3건') && !t.includes('리콜 상세 —'));
+  await browser.close();
+  for (const x of results) console.log(`${x.ok ? 'PASS' : 'FAIL'}  ${x.name}${x.info ? '  (' + x.info + ')' : ''}`);
+  const pass = results.filter(x => x.ok).length;
+  console.log(`\n${pass}/${results.length} PASS`);
+  process.exit(pass === results.length ? 0 : 1);
+})().catch(e => { console.error(e); process.exit(2); });
+

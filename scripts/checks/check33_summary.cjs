@@ -1,0 +1,42 @@
+// C33 기종 근거 요약 공개 URL 체크리스트. 사용: node check33_summary.cjs [url]
+const { chromium } = require('playwright-core');
+const fs = require('fs');
+const URL = (process.argv[2] || 'https://robot-device-safety.vercel.app').replace(/\/$/, '');
+const { EDGE, OUT } = require('./common.cjs');
+const results = [];
+const check = (name, ok, info = '') => results.push({ name, ok: !!ok, info });
+(async () => {
+  // 경로 직접 요청
+  const r = await fetch(URL + '/summary.xlsx?group=' + encodeURIComponent('da Vinci Xi'));
+  const buf = Buffer.from(await r.arrayBuffer());
+  check('① /summary.xlsx Xi 200·PK·attachment', r.status === 200 && buf.slice(0, 2).toString() === 'PK' && /attachment/.test(r.headers.get('content-disposition') || ''), `${r.status} ${buf.length}B`);
+  fs.writeFileSync(OUT + 'summary_xi.xlsx', buf);
+  const bad = await fetch(URL + '/summary.xlsx?group=' + encodeURIComponent('미분류'));
+  check('① 잘못된 기종 400', bad.status === 400, `${bad.status}`);
+  const browser = await chromium.launch({ executablePath: EDGE, headless: true });
+  const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, locale: 'ko-KR' });
+  const body = async () => page.evaluate(() => document.body.innerText);
+  const settle = async (text) => { await page.getByText(text).first().waitFor({ timeout: 90000 }); await page.waitForTimeout(3000); };
+  await page.goto(URL + '/status', { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await settle('8. 리콜 목록');
+  check('② 전체: 요약 칸 없음', !(await body()).includes('기종 근거 요약 —'));
+  await page.goto(URL + '/status?group=' + encodeURIComponent('da Vinci Xi'), { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await settle('기종 근거 요약 — da Vinci Xi');
+  const t = await body();
+  const m = t.match(/기종 근거 요약 — da Vinci Xi:[^\n]*/);
+  check('② Xi 한 줄 요약', !!m && /보고 [\d,]+건/.test(m[0]) && m[0].includes('510(k) 22건') && /연결 리콜 \d+건/.test(m[0]), m ? m[0].slice(0, 140) : '');
+  const link = page.getByRole('link', { name: /기종 근거 요약 내려받기/ });
+  const href = await link.getAttribute('href');
+  check('② 내려받기 링크 = /summary.xlsx?group=da%20Vinci%20Xi', (href || '').endsWith('/summary.xlsx?group=da%20Vinci%20Xi'), href);
+  check('② 지표 카드 0·D 번호 0', await page.locator('[data-testid="stMetric"]').count() === 0 && !/D-0\d\d/.test(t));
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), link.click()]);
+  await dl.saveAs(OUT + 'summary_xi_click.xlsx');
+  const clicked = fs.readFileSync(OUT + 'summary_xi_click.xlsx');
+  check('③ 브라우저 클릭 다운로드 PK', clicked.slice(0, 2).toString() === 'PK', `${clicked.length}B ${dl.suggestedFilename()}`);
+  await page.waitForTimeout(2000);
+  check('③ 클릭 후 화면 유지', (await body()).includes('기종 근거 요약 — da Vinci Xi'));
+  await page.screenshot({ path: OUT + 'deploy_c33.png', fullPage: false });
+  await browser.close();
+  for (const x of results) console.log(`${x.ok ? 'PASS' : 'FAIL'}  ${x.name}${x.info ? '  (' + x.info + ')' : ''}`);
+  console.log(`${results.filter(x => x.ok).length}/${results.length} PASS`);
+})().catch(e => { console.error(e); for (const x of results) console.log(`${x.ok ? 'PASS' : 'FAIL'}  ${x.name}`); process.exit(1); });
