@@ -31,14 +31,14 @@ NOTICE_PHL = (
 )
 NOTICE_CAUSES = "한 리콜이 여러 원인에 들어갈 수 있어 합이 리콜 수보다 클 수 있다"
 NO_RECALLS = "해당 없음(리콜 0건)"
-PROBLEM_YEAR_TITLE = "E. 문제 유형 × 접수 연도 (NAY)"
-PROBLEM_YEAR_CAPTION = "B의 Top 10 문제 유형을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
-LAG_TITLE = "F. 사건 발생 → FDA 접수 기간 (NAY)"
+PROBLEM_YEAR_TITLE = "문제 유형 × 접수 연도 (NAY)"
+PROBLEM_YEAR_CAPTION = "위 문제 유형 Top 10을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
+LAG_TITLE = "사건 발생 → FDA 접수 기간 (NAY)"
 LAG_CAPTION = ("사건 발생일(date_of_event)부터 FDA 접수일(date_received)까지 걸린 날짜 구간별 보고 수. "
                "발생일은 보고자가 적은 값이며 제조사가 사건을 안 날과 다를 수 있다")
-DEVICE_TITLE = "G. 기기 종류별 보고 수 (NAY)"
+DEVICE_TITLE = "기기 종류별 보고 수 (NAY)"
 DEVICE_CAPTION = "보고서의 브랜드명(brand_name)을 규칙으로 묶은 보고 수. 순서는 규칙에서 정한 고정 순서"
-TIMELINE_TITLE = "H. 리콜 개시 연도별 이벤트 수 (NAY)"
+TIMELINE_TITLE = "리콜 개시 연도별 이벤트 수 (NAY)"
 TIMELINE_CAPTION = "리콜 개시일(event_date_initiated) 연도별 고유 리콜 이벤트 수. 막대는 현재 상태별 누적, 막대 위 숫자는 연도 합계"
 RECALL_STATUSES = ["Open, Classified", "Terminated", "Completed"]
 # dataviz 검증기(light, all pairs) 실패 0. #f2a600은 흰 바탕 대비 3:1 미만 경고 → 범례·툴팁·연도 합계로 보완
@@ -111,6 +111,15 @@ def snapshot_date(meta: dict) -> str:
     return max(v["fetched_at"] for v in meta["snapshot"].values() if v.get("fetched_at"))[:10]
 
 
+# C16 (D-036): 구역 번호는 화면에 그려지는 순서대로 1부터 매긴다. PRD 기능 A–D 문자는 화면에 쓰지 않는다.
+_section_no = [0]
+
+
+def heading(title: str) -> None:
+    _section_no[0] += 1
+    st.subheader(f"{_section_no[0]}. {title}")
+
+
 def show_header(data: dict, code: str) -> None:
     meta = data["meta"]
     snap = meta["snapshot"]
@@ -133,7 +142,7 @@ def show_header(data: dict, code: str) -> None:
 
 
 def show_yearly(data: dict, snapshot: str) -> None:
-    st.subheader("A. 연도별 보고 추이 (NAY)")
+    heading("연도별 보고 추이 (NAY)")
     # C10 (D-027): 범주를 골라 보면 Malfunction에 묻힌 Injury·Death 규모가 보인다. 기본은 4범주 전부(값 불변).
     picked = st.pills("보여 줄 보고 유형(event_type)", CATEGORIES, selection_mode="multi", default=CATEGORIES,
                       key="event_types", format_func=lambda c: ko(c, EVENT_TYPE))
@@ -196,7 +205,7 @@ def count_column(label: str, values: pd.Series) -> st.column_config.ProgressColu
 
 
 def show_top_problems(data: dict) -> None:
-    st.subheader("B. 문제 유형 Top 10 (NAY)")
+    heading("문제 유형 Top 10 (NAY)")
     top = data["top"][["rank", "problem", "n_reports"]].assign(n_reports=lambda d: d["n_reports"].astype(int))
     top.insert(1, "problem_ko", [ko(p, PROBLEM) for p in top["problem"]])
     st.dataframe(
@@ -213,8 +222,8 @@ def show_top_problems(data: dict) -> None:
 
 
 def show_problem_year(data: dict, snapshot: str) -> None:
-    """C11 (D-027): B의 Top 10 문제 유형을 접수 연도별로 편다. 모든 칸이 같은 색 척도(강조 없음)."""
-    st.subheader(PROBLEM_YEAR_TITLE)
+    """C11 (D-027): 문제 유형 Top 10을 접수 연도별로 편다. 모든 칸이 같은 색 척도(강조 없음)."""
+    heading(PROBLEM_YEAR_TITLE)
     st.caption(PROBLEM_YEAR_CAPTION)
     df = data["problem_year"].assign(n_reports=lambda d: d["n_reports"].astype(int),
                                      rank=lambda d: d["rank"].astype(int))
@@ -250,7 +259,7 @@ def show_problem_year(data: dict, snapshot: str) -> None:
 
 def show_event_lag(data: dict) -> None:
     """C12 (D-029): 발생일→접수일 기간 구간별 보고 수. 고정 순서, 발생일 없음은 회색."""
-    st.subheader(LAG_TITLE)
+    heading(LAG_TITLE)
     st.caption(LAG_CAPTION)
     df = data["event_lag"].assign(n_reports=lambda d: d["n_reports"].astype(int),
                                   bucket_order=lambda d: d["bucket_order"].astype(int))
@@ -278,7 +287,7 @@ def show_event_lag(data: dict) -> None:
 
 def show_device_groups(data: dict) -> None:
     """C13 (D-030): 브랜드명 묶기 규칙에 따른 기기 종류별 보고 수. 표시 순서 고정(순위 강조 없음)."""
-    st.subheader(DEVICE_TITLE)
+    heading(DEVICE_TITLE)
     st.caption(DEVICE_CAPTION)
     df = data["device_groups"][["device_group", "n_reports", "n_raw_brands"]].assign(
         n_reports=lambda d: d["n_reports"].astype(int), n_raw_brands=lambda d: d["n_raw_brands"].astype(int))
@@ -299,7 +308,7 @@ def show_device_groups(data: dict) -> None:
 
 def show_recall_timeline(data: dict) -> None:
     """C14 (D-027): 리콜 개시 연도 × 상태별 고유 리콜 이벤트 수(R5). NAY 전용."""
-    st.subheader(TIMELINE_TITLE)
+    heading(TIMELINE_TITLE)
     st.caption(TIMELINE_CAPTION)
     df = data["recall_timeline"].assign(n_recall_events=lambda d: d["n_recall_events"].astype(int),
                                         status_ko=lambda d: [ko(s, RECALL_STATUS) for s in d["recall_status"]])
@@ -344,7 +353,7 @@ def show_recall_timeline(data: dict) -> None:
 
 
 def show_recall_causes(data: dict) -> None:
-    st.subheader("C. 리콜 원인 (NAY)")
+    heading("리콜 원인 (NAY)")
     st.markdown("원인별 리콜 이벤트 수")
     causes = data["causes"][["root_cause_description", "n_recall_events"]].assign(
         n_recall_events=lambda d: d["n_recall_events"].astype(int)
@@ -365,7 +374,7 @@ def show_recall_causes(data: dict) -> None:
 
 
 def show_recall_table(data: dict, code: str) -> None:
-    st.subheader(f"C. 리콜 ({code})")
+    heading(f"리콜 목록 ({code})")
     rows = data["recalls"][data["recalls"]["product_code"] == code]
     if rows.empty:
         st.markdown(NO_RECALLS)
@@ -389,7 +398,7 @@ def show_recall_table(data: dict, code: str) -> None:
 
 
 def show_phl_cases(data: dict) -> None:
-    st.subheader("D. PHL 사례 목록")
+    heading("PHL 사례 목록")
     st.markdown(f'<div class="rds-phl"><strong>{NOTICE_PHL}</strong></div>', unsafe_allow_html=True)
     phl = data["phl"].copy()
     phl["event_type"] = [ko(e, EVENT_TYPE) for e in phl["event_type"]]
@@ -437,6 +446,7 @@ def main() -> None:
         format_func=lambda c: f"{c} — {ko(devices[c]['device_name'], DEVICE_NAME)}" if c in devices else c,
     )
     show_header(data, code)
+    _section_no[0] = 0
 
     if code == "NAY":
         with card("yearly"):

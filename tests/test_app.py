@@ -266,8 +266,8 @@ def test_c10_empty_selection_draws_no_chart():
 
 # ---- C11 (D-027): E 문제 유형 × 접수 연도 -----------------------------
 
-E_TITLE = "E. 문제 유형 × 접수 연도 (NAY)"
-E_CAPTION = "B의 Top 10 문제 유형을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
+E_TITLE = "4. 문제 유형 × 접수 연도 (NAY)"
+E_CAPTION = "위 문제 유형 Top 10을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
 
 
 def test_c11_heatmap_matches_file(nay):
@@ -297,7 +297,7 @@ def test_c11_wording_fixed_and_absent_on_phl(nay, phl):
 
 # ---- C12 (D-029): F 발생 → 접수 기간 ------------------------------------
 
-F_TITLE = "F. 사건 발생 → FDA 접수 기간 (NAY)"
+F_TITLE = "5. 사건 발생 → FDA 접수 기간 (NAY)"
 
 
 def test_c12_lag_chart_matches_file(nay):
@@ -316,7 +316,7 @@ def test_c12_lag_chart_matches_file(nay):
 
 # ---- C13 (D-030): G 기기 종류 ------------------------------------------
 
-G_TITLE = "G. 기기 종류별 보고 수 (NAY)"
+G_TITLE = "6. 기기 종류별 보고 수 (NAY)"
 
 
 def test_c13_device_table_matches_file(nay, phl):
@@ -332,7 +332,7 @@ def test_c13_device_table_matches_file(nay, phl):
 
 # ---- C14: H 리콜 타임라인 ----------------------------------------------
 
-H_TITLE = "H. 리콜 개시 연도별 이벤트 수 (NAY)"
+H_TITLE = "7. 리콜 개시 연도별 이벤트 수 (NAY)"
 
 
 def test_c14_timeline_matches_file(nay, phl):
@@ -349,6 +349,32 @@ def test_c14_timeline_matches_file(nay, phl):
     assert H_TITLE not in all_text(phl)
     _, phl_data = chart_datasets(phl)
     assert phl_data == []
+
+
+# ---- C16 (D-036): 구역 번호 = 화면 표시 순서 ---------------------------
+
+NAY_SECTIONS = [
+    "1. 연도별 보고 추이 (NAY)",
+    "2. 문제 유형 Top 10 (NAY)",
+    "3. 리콜 원인 (NAY)",
+    E_TITLE,
+    F_TITLE,
+    G_TITLE,
+    H_TITLE,
+    "8. 리콜 목록 (NAY)",
+]
+PHL_SECTIONS = ["1. 리콜 목록 (PHL)", "2. PHL 사례 목록"]
+
+
+def test_c16_section_numbers_follow_display_order(nay, phl):
+    assert [e.value for e in nay.subheader] == NAY_SECTIONS
+    assert [e.value for e in phl.subheader] == PHL_SECTIONS
+
+
+def test_c16_numbering_restarts_after_switch():
+    at = run(code="PHL")
+    at.radio(key="code").set_value("NAY").run()
+    assert [e.value for e in at.subheader] == NAY_SECTIONS
 
 
 # ---- T11: 빈 결과 -------------------------------------------------------
