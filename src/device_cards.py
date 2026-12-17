@@ -20,7 +20,7 @@ NOTICE = ("510(k)는 이미 판매 중인 기기와 실질적으로 동등하다
           "관련을 뜻하지 않는다. 기기명으로 묶었으므로 실제 제품 구분과 다를 수 있다")
 NONE_TEXT = ("이 규칙으로 연결된 510(k) 없음. 510(k)가 없다는 뜻이 아니다: 기기명에 모델명이 없는 510(k)는 "
              f"'{UNKNOWN_MODEL}' 카드에 들어간다")
-DETAIL_NOTE = "용도·구성은 K 번호 링크의 FDA 510(k) 기록과 요약 문서에서 본다(번역·요약하지 않음)"
+DETAIL_NOTE = "다른 510(k)의 용도·구성은 K 번호 링크의 FDA 510(k) 기록과 요약 문서에서 본다(번역·요약하지 않음)"
 
 
 def load_clearances(base: Path) -> tuple[pd.DataFrame, dict]:
@@ -56,6 +56,18 @@ def card_markdown(df: pd.DataFrame, meta: dict, group: str) -> list[str]:
     return out
 
 
+def show_roles(base: Path, group: str) -> None:
+    """C36 (D-063): 공식 역할 원문(규정 정의 + 기종 최신 510(k) 사용 목적). 파일이 없으면 넘어간다."""
+    import streamlit as st
+    from src.official_roles import load_roles, roles_markdown
+    try:
+        roles, meta = load_roles(base)
+    except Exception:
+        return
+    for part in roles_markdown(roles, meta, group):
+        st.markdown(part)
+
+
 def show_card(base: Path, group: str) -> None:
     import streamlit as st
     if group not in CARD_GROUPS:
@@ -66,6 +78,7 @@ def show_card(base: Path, group: str) -> None:
         return
     with st.expander(f"기기 설명 — {group} (FDA 510(k) 기록)", icon=":material/info:"):
         st.caption(NOTICE)
+        show_roles(base, group)
         for part in card_markdown(df, meta, group):
             st.markdown(part)
         st.caption(DETAIL_NOTE)
