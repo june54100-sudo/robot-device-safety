@@ -202,6 +202,11 @@ def test_kr_link_restores_model_and_sido_and_survives_reload():
     assert dict(at.query_params) == {"model": "IS2000", "sido": sido}
     again = open_with("views/kr_holdings.py", **dict(at.query_params))  # 새로고침 = 같은 주소로 다시 열기
     assert len(again.dataframe[-1].value) == sum(1 for r in exp if r["sido"] == sido)
+    again.button(key="kr_reset").click().run()
+    assert again.selectbox(key="kr_model").value == "전체"
+    assert again.selectbox(key="kr_sido").value == "전체"
+    assert dict(again.query_params) == {}
+    assert len(again.dataframe[-1].value) == len(kr)
 
 
 def test_kr_invalid_values_fall_back_to_all():

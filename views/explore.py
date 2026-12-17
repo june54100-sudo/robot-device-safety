@@ -169,8 +169,9 @@ def main() -> None:
     if code == "NAY":
         defaults["x_group"] = ALL
     if not types:
-        st.info(EMPTY_TYPES)
-        reset_button(defaults)
+        with count_slot:
+            st.info(EMPTY_TYPES)
+            reset_button(defaults)
         show_footer(meta)
         return
 
@@ -188,8 +189,9 @@ def main() -> None:
     if notes:
         count_slot.caption(" · ".join(notes))
     if n == 0:
-        st.info(NO_MATCH)
-        reset_button(defaults)
+        with count_slot:
+            st.info(NO_MATCH)
+            reset_button(defaults)
         show_footer(meta)
         return
 

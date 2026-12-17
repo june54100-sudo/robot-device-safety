@@ -70,8 +70,9 @@ def share_url(params: dict[str, str]) -> str:
     return f"{base}?{query}" if query else base
 
 
-def show_share(params: dict[str, str]) -> None:
+def show_share(params: dict[str, str], *,
+               description: str = "이 주소로 열면 같은 제품코드·필터로 열린다. 표에서 고른 행은 담기지 않는다") -> None:
     """이 화면의 링크(복사 버튼 있는 코드 칸). 접어 둔다."""
     with st.expander("이 화면 링크 (필터 포함)", icon=":material/link:"):
         st.code(share_url(params), language=None, wrap_lines=True)
-        st.caption("이 주소로 열면 같은 제품코드·필터로 열린다. 표에서 고른 행은 담기지 않는다")
+        st.caption(description)

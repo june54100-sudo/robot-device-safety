@@ -19,6 +19,7 @@ NOTICE_KR_NO_LINK = "미국 FDA 보고·리콜과 연결하지 않았다. 의료
 LABEL_NOTE = ("기종 이름은 모델 번호에 붙인 참고 라벨이며 공식 분류가 아니다. "
               "원문 모델명은 아래 표에 그대로 둔다. 모델 번호가 없는 4대는 '미분류'로 센다")
 ALL = "전체"
+SHARE_NOTE = "이 주소로 열면 선택한 기종과 시도가 그대로 적용됩니다."
 
 
 def load() -> tuple[pd.DataFrame, dict]:
@@ -46,6 +47,11 @@ def filtered(df: pd.DataFrame, model: str, sido: str) -> pd.DataFrame:
     return df
 
 
+def reset_filters() -> None:
+    st.session_state["kr_model"] = ALL
+    st.session_state["kr_sido"] = ALL
+
+
 def main() -> None:
     st.title(TITLE)
     show_notice()
@@ -65,20 +71,24 @@ def main() -> None:
     sidos = sorted(set(df["sido"]))
     share.init("kr_model", share.parse_choice(share.param("model"), models), ALL)
     share.init("kr_sido", share.parse_choice(share.param("sido"), sidos), ALL)
-    c1, c2 = st.columns(2)
-    model = c1.selectbox("기종(모델 번호)", [ALL] + models, key="kr_model",
-                         format_func=lambda m: m if m == ALL else f"{m} · {MODEL_LABEL[m]}")
-    sido = c2.selectbox("시도", [ALL] + sidos, key="kr_sido")
-    params = share.sync({"model": None if model == ALL else model, "sido": None if sido == ALL else sido})
-    view = filtered(df, model, sido)
+    with st.container(key="card_kr_filters"):
+        c1, c2 = st.columns(2)
+        model = c1.selectbox("기종(모델 번호)", [ALL] + models, key="kr_model",
+                             format_func=lambda m: m if m == ALL else f"{m} · {MODEL_LABEL[m]}")
+        sido = c2.selectbox("시도", [ALL] + sidos, key="kr_sido")
+        params = share.sync({"model": None if model == ALL else model, "sido": None if sido == ALL else sido})
+        view = filtered(df, model, sido)
+        if view.empty:
+            st.info("해당 없음(조건에 맞는 보유 신고 0건)")
+        else:
+            st.caption(f"조건에 맞는 신고 {len(view):,}행 · 의료기관 {view['institution_id'].nunique():,}곳 · "
+                       f"장비 {int(view['n_devices'].sum()):,}대")
+        if params:
+            st.button("필터 초기화", key="kr_reset", icon=":material/restart_alt:", on_click=reset_filters)
+        share.show_share(params, description=SHARE_NOTE)
     if view.empty:
-        st.info("해당 없음(조건에 맞는 보유 신고 0건)")
-        share.show_share(params)
         show_footer()
         return
-    st.caption(f"조건에 맞는 신고 {len(view):,}행 · 의료기관 {view['institution_id'].nunique():,}곳 · "
-               f"장비 {int(view['n_devices'].sum()):,}대")
-    share.show_share(params)
 
     st.subheader("1. 기종별")
     by_model = count_table(view, "model_code", MODEL_ORDER)
