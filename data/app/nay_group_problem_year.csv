@@ -1,0 +1,2971 @@
+device_group,rank,problem,year,n_reports,is_partial_year
+da Vinci Xi,1,Visual Prompts will not Clear,2000,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2001,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2002,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2003,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2004,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2005,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2006,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2007,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2008,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2009,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2010,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2011,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2012,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2013,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2014,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2015,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2016,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2017,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2018,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2019,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2020,0,False
+da Vinci Xi,1,Visual Prompts will not Clear,2021,60,False
+da Vinci Xi,1,Visual Prompts will not Clear,2022,546,False
+da Vinci Xi,1,Visual Prompts will not Clear,2023,1090,False
+da Vinci Xi,1,Visual Prompts will not Clear,2024,864,False
+da Vinci Xi,1,Visual Prompts will not Clear,2025,863,False
+da Vinci Xi,1,Visual Prompts will not Clear,2026,2012,True
+da Vinci Xi,2,Output Problem,2000,0,False
+da Vinci Xi,2,Output Problem,2001,0,False
+da Vinci Xi,2,Output Problem,2002,0,False
+da Vinci Xi,2,Output Problem,2003,0,False
+da Vinci Xi,2,Output Problem,2004,0,False
+da Vinci Xi,2,Output Problem,2005,0,False
+da Vinci Xi,2,Output Problem,2006,0,False
+da Vinci Xi,2,Output Problem,2007,0,False
+da Vinci Xi,2,Output Problem,2008,0,False
+da Vinci Xi,2,Output Problem,2009,0,False
+da Vinci Xi,2,Output Problem,2010,0,False
+da Vinci Xi,2,Output Problem,2011,0,False
+da Vinci Xi,2,Output Problem,2012,0,False
+da Vinci Xi,2,Output Problem,2013,0,False
+da Vinci Xi,2,Output Problem,2014,0,False
+da Vinci Xi,2,Output Problem,2015,0,False
+da Vinci Xi,2,Output Problem,2016,0,False
+da Vinci Xi,2,Output Problem,2017,0,False
+da Vinci Xi,2,Output Problem,2018,0,False
+da Vinci Xi,2,Output Problem,2019,0,False
+da Vinci Xi,2,Output Problem,2020,0,False
+da Vinci Xi,2,Output Problem,2021,8,False
+da Vinci Xi,2,Output Problem,2022,207,False
+da Vinci Xi,2,Output Problem,2023,420,False
+da Vinci Xi,2,Output Problem,2024,509,False
+da Vinci Xi,2,Output Problem,2025,931,False
+da Vinci Xi,2,Output Problem,2026,2259,True
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2000,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2001,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2002,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2003,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2004,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2005,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2006,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2007,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2008,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2009,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2010,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2011,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2012,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2013,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2014,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2015,2,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2016,6,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2017,0,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2018,2,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2019,16,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2020,28,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2021,92,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2022,319,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2023,138,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2024,230,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2025,217,False
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,2026,249,True
+da Vinci Xi,4,Energy Output Problem,2000,0,False
+da Vinci Xi,4,Energy Output Problem,2001,0,False
+da Vinci Xi,4,Energy Output Problem,2002,0,False
+da Vinci Xi,4,Energy Output Problem,2003,0,False
+da Vinci Xi,4,Energy Output Problem,2004,0,False
+da Vinci Xi,4,Energy Output Problem,2005,0,False
+da Vinci Xi,4,Energy Output Problem,2006,0,False
+da Vinci Xi,4,Energy Output Problem,2007,0,False
+da Vinci Xi,4,Energy Output Problem,2008,0,False
+da Vinci Xi,4,Energy Output Problem,2009,0,False
+da Vinci Xi,4,Energy Output Problem,2010,0,False
+da Vinci Xi,4,Energy Output Problem,2011,0,False
+da Vinci Xi,4,Energy Output Problem,2012,0,False
+da Vinci Xi,4,Energy Output Problem,2013,0,False
+da Vinci Xi,4,Energy Output Problem,2014,0,False
+da Vinci Xi,4,Energy Output Problem,2015,0,False
+da Vinci Xi,4,Energy Output Problem,2016,0,False
+da Vinci Xi,4,Energy Output Problem,2017,0,False
+da Vinci Xi,4,Energy Output Problem,2018,0,False
+da Vinci Xi,4,Energy Output Problem,2019,4,False
+da Vinci Xi,4,Energy Output Problem,2020,1,False
+da Vinci Xi,4,Energy Output Problem,2021,2,False
+da Vinci Xi,4,Energy Output Problem,2022,47,False
+da Vinci Xi,4,Energy Output Problem,2023,94,False
+da Vinci Xi,4,Energy Output Problem,2024,207,False
+da Vinci Xi,4,Energy Output Problem,2025,294,False
+da Vinci Xi,4,Energy Output Problem,2026,234,True
+da Vinci Xi,4,Unintended System Motion,2000,0,False
+da Vinci Xi,4,Unintended System Motion,2001,0,False
+da Vinci Xi,4,Unintended System Motion,2002,0,False
+da Vinci Xi,4,Unintended System Motion,2003,0,False
+da Vinci Xi,4,Unintended System Motion,2004,0,False
+da Vinci Xi,4,Unintended System Motion,2005,0,False
+da Vinci Xi,4,Unintended System Motion,2006,0,False
+da Vinci Xi,4,Unintended System Motion,2007,0,False
+da Vinci Xi,4,Unintended System Motion,2008,0,False
+da Vinci Xi,4,Unintended System Motion,2009,0,False
+da Vinci Xi,4,Unintended System Motion,2010,0,False
+da Vinci Xi,4,Unintended System Motion,2011,0,False
+da Vinci Xi,4,Unintended System Motion,2012,0,False
+da Vinci Xi,4,Unintended System Motion,2013,0,False
+da Vinci Xi,4,Unintended System Motion,2014,0,False
+da Vinci Xi,4,Unintended System Motion,2015,0,False
+da Vinci Xi,4,Unintended System Motion,2016,0,False
+da Vinci Xi,4,Unintended System Motion,2017,0,False
+da Vinci Xi,4,Unintended System Motion,2018,0,False
+da Vinci Xi,4,Unintended System Motion,2019,0,False
+da Vinci Xi,4,Unintended System Motion,2020,1,False
+da Vinci Xi,4,Unintended System Motion,2021,2,False
+da Vinci Xi,4,Unintended System Motion,2022,90,False
+da Vinci Xi,4,Unintended System Motion,2023,152,False
+da Vinci Xi,4,Unintended System Motion,2024,156,False
+da Vinci Xi,4,Unintended System Motion,2025,203,False
+da Vinci Xi,4,Unintended System Motion,2026,279,True
+da Vinci Xi,6,No Device Output,2000,0,False
+da Vinci Xi,6,No Device Output,2001,0,False
+da Vinci Xi,6,No Device Output,2002,0,False
+da Vinci Xi,6,No Device Output,2003,0,False
+da Vinci Xi,6,No Device Output,2004,0,False
+da Vinci Xi,6,No Device Output,2005,0,False
+da Vinci Xi,6,No Device Output,2006,0,False
+da Vinci Xi,6,No Device Output,2007,0,False
+da Vinci Xi,6,No Device Output,2008,0,False
+da Vinci Xi,6,No Device Output,2009,0,False
+da Vinci Xi,6,No Device Output,2010,0,False
+da Vinci Xi,6,No Device Output,2011,0,False
+da Vinci Xi,6,No Device Output,2012,0,False
+da Vinci Xi,6,No Device Output,2013,0,False
+da Vinci Xi,6,No Device Output,2014,0,False
+da Vinci Xi,6,No Device Output,2015,0,False
+da Vinci Xi,6,No Device Output,2016,0,False
+da Vinci Xi,6,No Device Output,2017,0,False
+da Vinci Xi,6,No Device Output,2018,1,False
+da Vinci Xi,6,No Device Output,2019,0,False
+da Vinci Xi,6,No Device Output,2020,0,False
+da Vinci Xi,6,No Device Output,2021,8,False
+da Vinci Xi,6,No Device Output,2022,112,False
+da Vinci Xi,6,No Device Output,2023,130,False
+da Vinci Xi,6,No Device Output,2024,134,False
+da Vinci Xi,6,No Device Output,2025,203,False
+da Vinci Xi,6,No Device Output,2026,260,True
+da Vinci Xi,7,No Display/Image,2000,0,False
+da Vinci Xi,7,No Display/Image,2001,0,False
+da Vinci Xi,7,No Display/Image,2002,0,False
+da Vinci Xi,7,No Display/Image,2003,0,False
+da Vinci Xi,7,No Display/Image,2004,0,False
+da Vinci Xi,7,No Display/Image,2005,0,False
+da Vinci Xi,7,No Display/Image,2006,0,False
+da Vinci Xi,7,No Display/Image,2007,0,False
+da Vinci Xi,7,No Display/Image,2008,0,False
+da Vinci Xi,7,No Display/Image,2009,0,False
+da Vinci Xi,7,No Display/Image,2010,0,False
+da Vinci Xi,7,No Display/Image,2011,0,False
+da Vinci Xi,7,No Display/Image,2012,0,False
+da Vinci Xi,7,No Display/Image,2013,0,False
+da Vinci Xi,7,No Display/Image,2014,0,False
+da Vinci Xi,7,No Display/Image,2015,0,False
+da Vinci Xi,7,No Display/Image,2016,0,False
+da Vinci Xi,7,No Display/Image,2017,0,False
+da Vinci Xi,7,No Display/Image,2018,3,False
+da Vinci Xi,7,No Display/Image,2019,14,False
+da Vinci Xi,7,No Display/Image,2020,5,False
+da Vinci Xi,7,No Display/Image,2021,16,False
+da Vinci Xi,7,No Display/Image,2022,77,False
+da Vinci Xi,7,No Display/Image,2023,129,False
+da Vinci Xi,7,No Display/Image,2024,86,False
+da Vinci Xi,7,No Display/Image,2025,88,False
+da Vinci Xi,7,No Display/Image,2026,118,True
+da Vinci Xi,8,Failure to Deliver Energy,2000,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2001,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2002,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2003,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2004,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2005,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2006,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2007,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2008,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2009,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2010,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2011,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2012,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2013,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2014,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2015,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2016,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2017,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2018,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2019,1,False
+da Vinci Xi,8,Failure to Deliver Energy,2020,2,False
+da Vinci Xi,8,Failure to Deliver Energy,2021,1,False
+da Vinci Xi,8,Failure to Deliver Energy,2022,131,False
+da Vinci Xi,8,Failure to Deliver Energy,2023,133,False
+da Vinci Xi,8,Failure to Deliver Energy,2024,106,False
+da Vinci Xi,8,Failure to Deliver Energy,2025,0,False
+da Vinci Xi,8,Failure to Deliver Energy,2026,5,True
+da Vinci Xi,9,Unintended Movement,2000,0,False
+da Vinci Xi,9,Unintended Movement,2001,0,False
+da Vinci Xi,9,Unintended Movement,2002,0,False
+da Vinci Xi,9,Unintended Movement,2003,0,False
+da Vinci Xi,9,Unintended Movement,2004,0,False
+da Vinci Xi,9,Unintended Movement,2005,0,False
+da Vinci Xi,9,Unintended Movement,2006,0,False
+da Vinci Xi,9,Unintended Movement,2007,0,False
+da Vinci Xi,9,Unintended Movement,2008,0,False
+da Vinci Xi,9,Unintended Movement,2009,0,False
+da Vinci Xi,9,Unintended Movement,2010,0,False
+da Vinci Xi,9,Unintended Movement,2011,0,False
+da Vinci Xi,9,Unintended Movement,2012,0,False
+da Vinci Xi,9,Unintended Movement,2013,0,False
+da Vinci Xi,9,Unintended Movement,2014,0,False
+da Vinci Xi,9,Unintended Movement,2015,1,False
+da Vinci Xi,9,Unintended Movement,2016,0,False
+da Vinci Xi,9,Unintended Movement,2017,0,False
+da Vinci Xi,9,Unintended Movement,2018,0,False
+da Vinci Xi,9,Unintended Movement,2019,0,False
+da Vinci Xi,9,Unintended Movement,2020,1,False
+da Vinci Xi,9,Unintended Movement,2021,2,False
+da Vinci Xi,9,Unintended Movement,2022,3,False
+da Vinci Xi,9,Unintended Movement,2023,7,False
+da Vinci Xi,9,Unintended Movement,2024,84,False
+da Vinci Xi,9,Unintended Movement,2025,149,False
+da Vinci Xi,9,Unintended Movement,2026,96,True
+da Vinci Xi,10,Physical Resistance/Sticking,2000,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2001,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2002,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2003,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2004,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2005,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2006,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2007,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2008,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2009,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2010,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2011,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2012,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2013,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2014,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2015,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2016,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2017,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2018,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2019,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2020,0,False
+da Vinci Xi,10,Physical Resistance/Sticking,2021,2,False
+da Vinci Xi,10,Physical Resistance/Sticking,2022,67,False
+da Vinci Xi,10,Physical Resistance/Sticking,2023,76,False
+da Vinci Xi,10,Physical Resistance/Sticking,2024,52,False
+da Vinci Xi,10,Physical Resistance/Sticking,2025,53,False
+da Vinci Xi,10,Physical Resistance/Sticking,2026,91,True
+da Vinci Si,1,Device Displays Incorrect Message,2000,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2001,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2002,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2003,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2004,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2005,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2006,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2007,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2008,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2009,2,False
+da Vinci Si,1,Device Displays Incorrect Message,2010,20,False
+da Vinci Si,1,Device Displays Incorrect Message,2011,22,False
+da Vinci Si,1,Device Displays Incorrect Message,2012,24,False
+da Vinci Si,1,Device Displays Incorrect Message,2013,28,False
+da Vinci Si,1,Device Displays Incorrect Message,2014,68,False
+da Vinci Si,1,Device Displays Incorrect Message,2015,80,False
+da Vinci Si,1,Device Displays Incorrect Message,2016,48,False
+da Vinci Si,1,Device Displays Incorrect Message,2017,78,False
+da Vinci Si,1,Device Displays Incorrect Message,2018,84,False
+da Vinci Si,1,Device Displays Incorrect Message,2019,52,False
+da Vinci Si,1,Device Displays Incorrect Message,2020,25,False
+da Vinci Si,1,Device Displays Incorrect Message,2021,4,False
+da Vinci Si,1,Device Displays Incorrect Message,2022,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2023,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2024,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2025,0,False
+da Vinci Si,1,Device Displays Incorrect Message,2026,0,True
+da Vinci Si,2,Insufficient Device Problem Information,2000,0,False
+da Vinci Si,2,Insufficient Device Problem Information,2001,0,False
+da Vinci Si,2,Insufficient Device Problem Information,2002,0,False
+da Vinci Si,2,Insufficient Device Problem Information,2003,0,False
+da Vinci Si,2,Insufficient Device Problem Information,2004,0,False
+da Vinci Si,2,Insufficient Device Problem Information,2005,0,False
+da Vinci Si,2,Insufficient Device Problem Information,2006,0,False
+da Vinci Si,2,Insufficient Device Problem Information,2007,0,False
+da Vinci Si,2,Insufficient Device Problem Information,2008,0,False
+da Vinci Si,2,Insufficient Device Problem Information,2009,2,False
+da Vinci Si,2,Insufficient Device Problem Information,2010,13,False
+da Vinci Si,2,Insufficient Device Problem Information,2011,6,False
+da Vinci Si,2,Insufficient Device Problem Information,2012,27,False
+da Vinci Si,2,Insufficient Device Problem Information,2013,222,False
+da Vinci Si,2,Insufficient Device Problem Information,2014,29,False
+da Vinci Si,2,Insufficient Device Problem Information,2015,23,False
+da Vinci Si,2,Insufficient Device Problem Information,2016,8,False
+da Vinci Si,2,Insufficient Device Problem Information,2017,11,False
+da Vinci Si,2,Insufficient Device Problem Information,2018,11,False
+da Vinci Si,2,Insufficient Device Problem Information,2019,12,False
+da Vinci Si,2,Insufficient Device Problem Information,2020,7,False
+da Vinci Si,2,Insufficient Device Problem Information,2021,5,False
+da Vinci Si,2,Insufficient Device Problem Information,2022,3,False
+da Vinci Si,2,Insufficient Device Problem Information,2023,2,False
+da Vinci Si,2,Insufficient Device Problem Information,2024,2,False
+da Vinci Si,2,Insufficient Device Problem Information,2025,1,False
+da Vinci Si,2,Insufficient Device Problem Information,2026,6,True
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2000,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2001,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2002,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2003,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2004,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2005,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2006,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2007,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2008,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2009,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2010,2,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2011,0,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2012,11,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2013,139,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2014,47,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2015,17,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2016,6,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2017,1,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2018,2,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2019,5,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2020,18,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2021,10,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2022,52,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2023,15,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2024,15,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2025,14,False
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,2026,2,True
+da Vinci Si,4,Device Operates Differently Than Expected,2000,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2001,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2002,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2003,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2004,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2005,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2006,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2007,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2008,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2009,1,False
+da Vinci Si,4,Device Operates Differently Than Expected,2010,2,False
+da Vinci Si,4,Device Operates Differently Than Expected,2011,4,False
+da Vinci Si,4,Device Operates Differently Than Expected,2012,11,False
+da Vinci Si,4,Device Operates Differently Than Expected,2013,45,False
+da Vinci Si,4,Device Operates Differently Than Expected,2014,37,False
+da Vinci Si,4,Device Operates Differently Than Expected,2015,84,False
+da Vinci Si,4,Device Operates Differently Than Expected,2016,24,False
+da Vinci Si,4,Device Operates Differently Than Expected,2017,78,False
+da Vinci Si,4,Device Operates Differently Than Expected,2018,35,False
+da Vinci Si,4,Device Operates Differently Than Expected,2019,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2020,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2021,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2022,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2023,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2024,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2025,0,False
+da Vinci Si,4,Device Operates Differently Than Expected,2026,0,True
+da Vinci Si,5,Visual Prompts will not Clear,2000,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2001,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2002,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2003,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2004,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2005,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2006,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2007,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2008,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2009,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2010,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2011,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2012,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2013,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2014,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2015,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2016,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2017,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2018,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2019,0,False
+da Vinci Si,5,Visual Prompts will not Clear,2020,1,False
+da Vinci Si,5,Visual Prompts will not Clear,2021,19,False
+da Vinci Si,5,Visual Prompts will not Clear,2022,53,False
+da Vinci Si,5,Visual Prompts will not Clear,2023,123,False
+da Vinci Si,5,Visual Prompts will not Clear,2024,42,False
+da Vinci Si,5,Visual Prompts will not Clear,2025,25,False
+da Vinci Si,5,Visual Prompts will not Clear,2026,50,True
+da Vinci Si,6,Defective Component,2000,0,False
+da Vinci Si,6,Defective Component,2001,0,False
+da Vinci Si,6,Defective Component,2002,0,False
+da Vinci Si,6,Defective Component,2003,0,False
+da Vinci Si,6,Defective Component,2004,0,False
+da Vinci Si,6,Defective Component,2005,0,False
+da Vinci Si,6,Defective Component,2006,0,False
+da Vinci Si,6,Defective Component,2007,0,False
+da Vinci Si,6,Defective Component,2008,0,False
+da Vinci Si,6,Defective Component,2009,0,False
+da Vinci Si,6,Defective Component,2010,0,False
+da Vinci Si,6,Defective Component,2011,0,False
+da Vinci Si,6,Defective Component,2012,0,False
+da Vinci Si,6,Defective Component,2013,0,False
+da Vinci Si,6,Defective Component,2014,4,False
+da Vinci Si,6,Defective Component,2015,0,False
+da Vinci Si,6,Defective Component,2016,2,False
+da Vinci Si,6,Defective Component,2017,14,False
+da Vinci Si,6,Defective Component,2018,35,False
+da Vinci Si,6,Defective Component,2019,43,False
+da Vinci Si,6,Defective Component,2020,19,False
+da Vinci Si,6,Defective Component,2021,1,False
+da Vinci Si,6,Defective Component,2022,1,False
+da Vinci Si,6,Defective Component,2023,6,False
+da Vinci Si,6,Defective Component,2024,0,False
+da Vinci Si,6,Defective Component,2025,0,False
+da Vinci Si,6,Defective Component,2026,0,True
+da Vinci Si,7,No Device Output,2000,0,False
+da Vinci Si,7,No Device Output,2001,0,False
+da Vinci Si,7,No Device Output,2002,0,False
+da Vinci Si,7,No Device Output,2003,0,False
+da Vinci Si,7,No Device Output,2004,0,False
+da Vinci Si,7,No Device Output,2005,0,False
+da Vinci Si,7,No Device Output,2006,0,False
+da Vinci Si,7,No Device Output,2007,0,False
+da Vinci Si,7,No Device Output,2008,0,False
+da Vinci Si,7,No Device Output,2009,0,False
+da Vinci Si,7,No Device Output,2010,0,False
+da Vinci Si,7,No Device Output,2011,0,False
+da Vinci Si,7,No Device Output,2012,1,False
+da Vinci Si,7,No Device Output,2013,0,False
+da Vinci Si,7,No Device Output,2014,0,False
+da Vinci Si,7,No Device Output,2015,0,False
+da Vinci Si,7,No Device Output,2016,2,False
+da Vinci Si,7,No Device Output,2017,11,False
+da Vinci Si,7,No Device Output,2018,11,False
+da Vinci Si,7,No Device Output,2019,1,False
+da Vinci Si,7,No Device Output,2020,0,False
+da Vinci Si,7,No Device Output,2021,0,False
+da Vinci Si,7,No Device Output,2022,25,False
+da Vinci Si,7,No Device Output,2023,24,False
+da Vinci Si,7,No Device Output,2024,8,False
+da Vinci Si,7,No Device Output,2025,9,False
+da Vinci Si,7,No Device Output,2026,4,True
+da Vinci Si,8,No Display/Image,2000,0,False
+da Vinci Si,8,No Display/Image,2001,0,False
+da Vinci Si,8,No Display/Image,2002,0,False
+da Vinci Si,8,No Display/Image,2003,0,False
+da Vinci Si,8,No Display/Image,2004,0,False
+da Vinci Si,8,No Display/Image,2005,0,False
+da Vinci Si,8,No Display/Image,2006,0,False
+da Vinci Si,8,No Display/Image,2007,0,False
+da Vinci Si,8,No Display/Image,2008,0,False
+da Vinci Si,8,No Display/Image,2009,1,False
+da Vinci Si,8,No Display/Image,2010,1,False
+da Vinci Si,8,No Display/Image,2011,2,False
+da Vinci Si,8,No Display/Image,2012,1,False
+da Vinci Si,8,No Display/Image,2013,4,False
+da Vinci Si,8,No Display/Image,2014,1,False
+da Vinci Si,8,No Display/Image,2015,0,False
+da Vinci Si,8,No Display/Image,2016,1,False
+da Vinci Si,8,No Display/Image,2017,3,False
+da Vinci Si,8,No Display/Image,2018,5,False
+da Vinci Si,8,No Display/Image,2019,5,False
+da Vinci Si,8,No Display/Image,2020,5,False
+da Vinci Si,8,No Display/Image,2021,10,False
+da Vinci Si,8,No Display/Image,2022,10,False
+da Vinci Si,8,No Display/Image,2023,27,False
+da Vinci Si,8,No Display/Image,2024,5,False
+da Vinci Si,8,No Display/Image,2025,3,False
+da Vinci Si,8,No Display/Image,2026,4,True
+da Vinci Si,9,Electrical /Electronic Property Problem,2000,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2001,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2002,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2003,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2004,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2005,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2006,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2007,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2008,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2009,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2010,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2011,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2012,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2013,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2014,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2015,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2016,14,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2017,46,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2018,16,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2019,4,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2020,2,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2021,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2022,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2023,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2024,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2025,0,False
+da Vinci Si,9,Electrical /Electronic Property Problem,2026,0,True
+da Vinci Si,10,Output Problem,2000,0,False
+da Vinci Si,10,Output Problem,2001,0,False
+da Vinci Si,10,Output Problem,2002,0,False
+da Vinci Si,10,Output Problem,2003,0,False
+da Vinci Si,10,Output Problem,2004,0,False
+da Vinci Si,10,Output Problem,2005,0,False
+da Vinci Si,10,Output Problem,2006,0,False
+da Vinci Si,10,Output Problem,2007,0,False
+da Vinci Si,10,Output Problem,2008,0,False
+da Vinci Si,10,Output Problem,2009,0,False
+da Vinci Si,10,Output Problem,2010,0,False
+da Vinci Si,10,Output Problem,2011,0,False
+da Vinci Si,10,Output Problem,2012,0,False
+da Vinci Si,10,Output Problem,2013,0,False
+da Vinci Si,10,Output Problem,2014,0,False
+da Vinci Si,10,Output Problem,2015,0,False
+da Vinci Si,10,Output Problem,2016,2,False
+da Vinci Si,10,Output Problem,2017,0,False
+da Vinci Si,10,Output Problem,2018,0,False
+da Vinci Si,10,Output Problem,2019,0,False
+da Vinci Si,10,Output Problem,2020,0,False
+da Vinci Si,10,Output Problem,2021,2,False
+da Vinci Si,10,Output Problem,2022,16,False
+da Vinci Si,10,Output Problem,2023,29,False
+da Vinci Si,10,Output Problem,2024,6,False
+da Vinci Si,10,Output Problem,2025,2,False
+da Vinci Si,10,Output Problem,2026,16,True
+da Vinci SP,1,Visual Prompts will not Clear,2000,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2001,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2002,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2003,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2004,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2005,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2006,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2007,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2008,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2009,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2010,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2011,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2012,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2013,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2014,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2015,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2016,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2017,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2018,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2019,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2020,0,False
+da Vinci SP,1,Visual Prompts will not Clear,2021,2,False
+da Vinci SP,1,Visual Prompts will not Clear,2022,6,False
+da Vinci SP,1,Visual Prompts will not Clear,2023,14,False
+da Vinci SP,1,Visual Prompts will not Clear,2024,13,False
+da Vinci SP,1,Visual Prompts will not Clear,2025,33,False
+da Vinci SP,1,Visual Prompts will not Clear,2026,136,True
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2000,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2001,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2002,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2003,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2004,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2005,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2006,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2007,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2008,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2009,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2010,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2011,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2012,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2013,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2014,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2015,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2016,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2017,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2018,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2019,1,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2020,0,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2021,1,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2022,21,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2023,31,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2024,30,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2025,37,False
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,2026,35,True
+da Vinci SP,3,Output Problem,2000,0,False
+da Vinci SP,3,Output Problem,2001,0,False
+da Vinci SP,3,Output Problem,2002,0,False
+da Vinci SP,3,Output Problem,2003,0,False
+da Vinci SP,3,Output Problem,2004,0,False
+da Vinci SP,3,Output Problem,2005,0,False
+da Vinci SP,3,Output Problem,2006,0,False
+da Vinci SP,3,Output Problem,2007,0,False
+da Vinci SP,3,Output Problem,2008,0,False
+da Vinci SP,3,Output Problem,2009,0,False
+da Vinci SP,3,Output Problem,2010,0,False
+da Vinci SP,3,Output Problem,2011,0,False
+da Vinci SP,3,Output Problem,2012,0,False
+da Vinci SP,3,Output Problem,2013,0,False
+da Vinci SP,3,Output Problem,2014,0,False
+da Vinci SP,3,Output Problem,2015,0,False
+da Vinci SP,3,Output Problem,2016,0,False
+da Vinci SP,3,Output Problem,2017,0,False
+da Vinci SP,3,Output Problem,2018,0,False
+da Vinci SP,3,Output Problem,2019,0,False
+da Vinci SP,3,Output Problem,2020,0,False
+da Vinci SP,3,Output Problem,2021,0,False
+da Vinci SP,3,Output Problem,2022,5,False
+da Vinci SP,3,Output Problem,2023,7,False
+da Vinci SP,3,Output Problem,2024,7,False
+da Vinci SP,3,Output Problem,2025,24,False
+da Vinci SP,3,Output Problem,2026,105,True
+da Vinci SP,4,No Device Output,2000,0,False
+da Vinci SP,4,No Device Output,2001,0,False
+da Vinci SP,4,No Device Output,2002,0,False
+da Vinci SP,4,No Device Output,2003,0,False
+da Vinci SP,4,No Device Output,2004,0,False
+da Vinci SP,4,No Device Output,2005,0,False
+da Vinci SP,4,No Device Output,2006,0,False
+da Vinci SP,4,No Device Output,2007,0,False
+da Vinci SP,4,No Device Output,2008,0,False
+da Vinci SP,4,No Device Output,2009,0,False
+da Vinci SP,4,No Device Output,2010,0,False
+da Vinci SP,4,No Device Output,2011,0,False
+da Vinci SP,4,No Device Output,2012,0,False
+da Vinci SP,4,No Device Output,2013,0,False
+da Vinci SP,4,No Device Output,2014,0,False
+da Vinci SP,4,No Device Output,2015,0,False
+da Vinci SP,4,No Device Output,2016,0,False
+da Vinci SP,4,No Device Output,2017,0,False
+da Vinci SP,4,No Device Output,2018,0,False
+da Vinci SP,4,No Device Output,2019,0,False
+da Vinci SP,4,No Device Output,2020,0,False
+da Vinci SP,4,No Device Output,2021,0,False
+da Vinci SP,4,No Device Output,2022,8,False
+da Vinci SP,4,No Device Output,2023,8,False
+da Vinci SP,4,No Device Output,2024,8,False
+da Vinci SP,4,No Device Output,2025,15,False
+da Vinci SP,4,No Device Output,2026,57,True
+da Vinci SP,5,Unintended System Motion,2000,0,False
+da Vinci SP,5,Unintended System Motion,2001,0,False
+da Vinci SP,5,Unintended System Motion,2002,0,False
+da Vinci SP,5,Unintended System Motion,2003,0,False
+da Vinci SP,5,Unintended System Motion,2004,0,False
+da Vinci SP,5,Unintended System Motion,2005,0,False
+da Vinci SP,5,Unintended System Motion,2006,0,False
+da Vinci SP,5,Unintended System Motion,2007,0,False
+da Vinci SP,5,Unintended System Motion,2008,0,False
+da Vinci SP,5,Unintended System Motion,2009,0,False
+da Vinci SP,5,Unintended System Motion,2010,0,False
+da Vinci SP,5,Unintended System Motion,2011,0,False
+da Vinci SP,5,Unintended System Motion,2012,0,False
+da Vinci SP,5,Unintended System Motion,2013,0,False
+da Vinci SP,5,Unintended System Motion,2014,0,False
+da Vinci SP,5,Unintended System Motion,2015,0,False
+da Vinci SP,5,Unintended System Motion,2016,0,False
+da Vinci SP,5,Unintended System Motion,2017,0,False
+da Vinci SP,5,Unintended System Motion,2018,0,False
+da Vinci SP,5,Unintended System Motion,2019,0,False
+da Vinci SP,5,Unintended System Motion,2020,0,False
+da Vinci SP,5,Unintended System Motion,2021,0,False
+da Vinci SP,5,Unintended System Motion,2022,2,False
+da Vinci SP,5,Unintended System Motion,2023,10,False
+da Vinci SP,5,Unintended System Motion,2024,6,False
+da Vinci SP,5,Unintended System Motion,2025,8,False
+da Vinci SP,5,Unintended System Motion,2026,31,True
+da Vinci SP,6,Energy Output Problem,2000,0,False
+da Vinci SP,6,Energy Output Problem,2001,0,False
+da Vinci SP,6,Energy Output Problem,2002,0,False
+da Vinci SP,6,Energy Output Problem,2003,0,False
+da Vinci SP,6,Energy Output Problem,2004,0,False
+da Vinci SP,6,Energy Output Problem,2005,0,False
+da Vinci SP,6,Energy Output Problem,2006,0,False
+da Vinci SP,6,Energy Output Problem,2007,0,False
+da Vinci SP,6,Energy Output Problem,2008,0,False
+da Vinci SP,6,Energy Output Problem,2009,0,False
+da Vinci SP,6,Energy Output Problem,2010,0,False
+da Vinci SP,6,Energy Output Problem,2011,0,False
+da Vinci SP,6,Energy Output Problem,2012,0,False
+da Vinci SP,6,Energy Output Problem,2013,0,False
+da Vinci SP,6,Energy Output Problem,2014,0,False
+da Vinci SP,6,Energy Output Problem,2015,0,False
+da Vinci SP,6,Energy Output Problem,2016,0,False
+da Vinci SP,6,Energy Output Problem,2017,0,False
+da Vinci SP,6,Energy Output Problem,2018,0,False
+da Vinci SP,6,Energy Output Problem,2019,0,False
+da Vinci SP,6,Energy Output Problem,2020,0,False
+da Vinci SP,6,Energy Output Problem,2021,0,False
+da Vinci SP,6,Energy Output Problem,2022,0,False
+da Vinci SP,6,Energy Output Problem,2023,0,False
+da Vinci SP,6,Energy Output Problem,2024,9,False
+da Vinci SP,6,Energy Output Problem,2025,12,False
+da Vinci SP,6,Energy Output Problem,2026,16,True
+da Vinci SP,7,Insufficient Device Problem Information,2000,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2001,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2002,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2003,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2004,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2005,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2006,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2007,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2008,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2009,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2010,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2011,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2012,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2013,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2014,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2015,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2016,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2017,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2018,0,False
+da Vinci SP,7,Insufficient Device Problem Information,2019,1,False
+da Vinci SP,7,Insufficient Device Problem Information,2020,1,False
+da Vinci SP,7,Insufficient Device Problem Information,2021,1,False
+da Vinci SP,7,Insufficient Device Problem Information,2022,1,False
+da Vinci SP,7,Insufficient Device Problem Information,2023,3,False
+da Vinci SP,7,Insufficient Device Problem Information,2024,2,False
+da Vinci SP,7,Insufficient Device Problem Information,2025,4,False
+da Vinci SP,7,Insufficient Device Problem Information,2026,14,True
+da Vinci SP,8,Unintended Movement,2000,0,False
+da Vinci SP,8,Unintended Movement,2001,0,False
+da Vinci SP,8,Unintended Movement,2002,0,False
+da Vinci SP,8,Unintended Movement,2003,0,False
+da Vinci SP,8,Unintended Movement,2004,0,False
+da Vinci SP,8,Unintended Movement,2005,0,False
+da Vinci SP,8,Unintended Movement,2006,0,False
+da Vinci SP,8,Unintended Movement,2007,0,False
+da Vinci SP,8,Unintended Movement,2008,0,False
+da Vinci SP,8,Unintended Movement,2009,0,False
+da Vinci SP,8,Unintended Movement,2010,0,False
+da Vinci SP,8,Unintended Movement,2011,0,False
+da Vinci SP,8,Unintended Movement,2012,0,False
+da Vinci SP,8,Unintended Movement,2013,0,False
+da Vinci SP,8,Unintended Movement,2014,0,False
+da Vinci SP,8,Unintended Movement,2015,0,False
+da Vinci SP,8,Unintended Movement,2016,0,False
+da Vinci SP,8,Unintended Movement,2017,0,False
+da Vinci SP,8,Unintended Movement,2018,0,False
+da Vinci SP,8,Unintended Movement,2019,0,False
+da Vinci SP,8,Unintended Movement,2020,0,False
+da Vinci SP,8,Unintended Movement,2021,0,False
+da Vinci SP,8,Unintended Movement,2022,0,False
+da Vinci SP,8,Unintended Movement,2023,0,False
+da Vinci SP,8,Unintended Movement,2024,2,False
+da Vinci SP,8,Unintended Movement,2025,14,False
+da Vinci SP,8,Unintended Movement,2026,8,True
+da Vinci SP,9,Material Integrity Problem,2000,0,False
+da Vinci SP,9,Material Integrity Problem,2001,0,False
+da Vinci SP,9,Material Integrity Problem,2002,0,False
+da Vinci SP,9,Material Integrity Problem,2003,0,False
+da Vinci SP,9,Material Integrity Problem,2004,0,False
+da Vinci SP,9,Material Integrity Problem,2005,0,False
+da Vinci SP,9,Material Integrity Problem,2006,0,False
+da Vinci SP,9,Material Integrity Problem,2007,0,False
+da Vinci SP,9,Material Integrity Problem,2008,0,False
+da Vinci SP,9,Material Integrity Problem,2009,0,False
+da Vinci SP,9,Material Integrity Problem,2010,0,False
+da Vinci SP,9,Material Integrity Problem,2011,0,False
+da Vinci SP,9,Material Integrity Problem,2012,0,False
+da Vinci SP,9,Material Integrity Problem,2013,0,False
+da Vinci SP,9,Material Integrity Problem,2014,0,False
+da Vinci SP,9,Material Integrity Problem,2015,0,False
+da Vinci SP,9,Material Integrity Problem,2016,0,False
+da Vinci SP,9,Material Integrity Problem,2017,0,False
+da Vinci SP,9,Material Integrity Problem,2018,0,False
+da Vinci SP,9,Material Integrity Problem,2019,0,False
+da Vinci SP,9,Material Integrity Problem,2020,0,False
+da Vinci SP,9,Material Integrity Problem,2021,0,False
+da Vinci SP,9,Material Integrity Problem,2022,0,False
+da Vinci SP,9,Material Integrity Problem,2023,1,False
+da Vinci SP,9,Material Integrity Problem,2024,2,False
+da Vinci SP,9,Material Integrity Problem,2025,2,False
+da Vinci SP,9,Material Integrity Problem,2026,14,True
+da Vinci SP,10,No Display/Image,2000,0,False
+da Vinci SP,10,No Display/Image,2001,0,False
+da Vinci SP,10,No Display/Image,2002,0,False
+da Vinci SP,10,No Display/Image,2003,0,False
+da Vinci SP,10,No Display/Image,2004,0,False
+da Vinci SP,10,No Display/Image,2005,0,False
+da Vinci SP,10,No Display/Image,2006,0,False
+da Vinci SP,10,No Display/Image,2007,0,False
+da Vinci SP,10,No Display/Image,2008,0,False
+da Vinci SP,10,No Display/Image,2009,0,False
+da Vinci SP,10,No Display/Image,2010,0,False
+da Vinci SP,10,No Display/Image,2011,0,False
+da Vinci SP,10,No Display/Image,2012,0,False
+da Vinci SP,10,No Display/Image,2013,0,False
+da Vinci SP,10,No Display/Image,2014,0,False
+da Vinci SP,10,No Display/Image,2015,0,False
+da Vinci SP,10,No Display/Image,2016,0,False
+da Vinci SP,10,No Display/Image,2017,0,False
+da Vinci SP,10,No Display/Image,2018,0,False
+da Vinci SP,10,No Display/Image,2019,0,False
+da Vinci SP,10,No Display/Image,2020,0,False
+da Vinci SP,10,No Display/Image,2021,1,False
+da Vinci SP,10,No Display/Image,2022,1,False
+da Vinci SP,10,No Display/Image,2023,2,False
+da Vinci SP,10,No Display/Image,2024,1,False
+da Vinci SP,10,No Display/Image,2025,4,False
+da Vinci SP,10,No Display/Image,2026,6,True
+da Vinci X,1,Visual Prompts will not Clear,2000,0,False
+da Vinci X,1,Visual Prompts will not Clear,2001,0,False
+da Vinci X,1,Visual Prompts will not Clear,2002,0,False
+da Vinci X,1,Visual Prompts will not Clear,2003,0,False
+da Vinci X,1,Visual Prompts will not Clear,2004,0,False
+da Vinci X,1,Visual Prompts will not Clear,2005,0,False
+da Vinci X,1,Visual Prompts will not Clear,2006,0,False
+da Vinci X,1,Visual Prompts will not Clear,2007,0,False
+da Vinci X,1,Visual Prompts will not Clear,2008,0,False
+da Vinci X,1,Visual Prompts will not Clear,2009,0,False
+da Vinci X,1,Visual Prompts will not Clear,2010,0,False
+da Vinci X,1,Visual Prompts will not Clear,2011,0,False
+da Vinci X,1,Visual Prompts will not Clear,2012,0,False
+da Vinci X,1,Visual Prompts will not Clear,2013,0,False
+da Vinci X,1,Visual Prompts will not Clear,2014,0,False
+da Vinci X,1,Visual Prompts will not Clear,2015,0,False
+da Vinci X,1,Visual Prompts will not Clear,2016,0,False
+da Vinci X,1,Visual Prompts will not Clear,2017,0,False
+da Vinci X,1,Visual Prompts will not Clear,2018,0,False
+da Vinci X,1,Visual Prompts will not Clear,2019,0,False
+da Vinci X,1,Visual Prompts will not Clear,2020,0,False
+da Vinci X,1,Visual Prompts will not Clear,2021,2,False
+da Vinci X,1,Visual Prompts will not Clear,2022,38,False
+da Vinci X,1,Visual Prompts will not Clear,2023,59,False
+da Vinci X,1,Visual Prompts will not Clear,2024,77,False
+da Vinci X,1,Visual Prompts will not Clear,2025,66,False
+da Vinci X,1,Visual Prompts will not Clear,2026,184,True
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2000,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2001,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2002,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2003,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2004,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2005,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2006,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2007,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2008,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2009,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2010,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2011,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2012,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2013,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2014,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2015,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2016,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2017,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2018,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2019,0,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2020,2,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2021,5,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2022,25,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2023,20,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2024,43,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2025,51,False
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,2026,72,True
+da Vinci X,3,Output Problem,2000,0,False
+da Vinci X,3,Output Problem,2001,0,False
+da Vinci X,3,Output Problem,2002,0,False
+da Vinci X,3,Output Problem,2003,0,False
+da Vinci X,3,Output Problem,2004,0,False
+da Vinci X,3,Output Problem,2005,0,False
+da Vinci X,3,Output Problem,2006,0,False
+da Vinci X,3,Output Problem,2007,0,False
+da Vinci X,3,Output Problem,2008,0,False
+da Vinci X,3,Output Problem,2009,0,False
+da Vinci X,3,Output Problem,2010,0,False
+da Vinci X,3,Output Problem,2011,0,False
+da Vinci X,3,Output Problem,2012,0,False
+da Vinci X,3,Output Problem,2013,0,False
+da Vinci X,3,Output Problem,2014,0,False
+da Vinci X,3,Output Problem,2015,0,False
+da Vinci X,3,Output Problem,2016,0,False
+da Vinci X,3,Output Problem,2017,0,False
+da Vinci X,3,Output Problem,2018,0,False
+da Vinci X,3,Output Problem,2019,0,False
+da Vinci X,3,Output Problem,2020,0,False
+da Vinci X,3,Output Problem,2021,0,False
+da Vinci X,3,Output Problem,2022,5,False
+da Vinci X,3,Output Problem,2023,13,False
+da Vinci X,3,Output Problem,2024,4,False
+da Vinci X,3,Output Problem,2025,32,False
+da Vinci X,3,Output Problem,2026,98,True
+da Vinci X,4,Unintended System Motion,2000,0,False
+da Vinci X,4,Unintended System Motion,2001,0,False
+da Vinci X,4,Unintended System Motion,2002,0,False
+da Vinci X,4,Unintended System Motion,2003,0,False
+da Vinci X,4,Unintended System Motion,2004,0,False
+da Vinci X,4,Unintended System Motion,2005,0,False
+da Vinci X,4,Unintended System Motion,2006,0,False
+da Vinci X,4,Unintended System Motion,2007,0,False
+da Vinci X,4,Unintended System Motion,2008,0,False
+da Vinci X,4,Unintended System Motion,2009,0,False
+da Vinci X,4,Unintended System Motion,2010,0,False
+da Vinci X,4,Unintended System Motion,2011,0,False
+da Vinci X,4,Unintended System Motion,2012,0,False
+da Vinci X,4,Unintended System Motion,2013,0,False
+da Vinci X,4,Unintended System Motion,2014,0,False
+da Vinci X,4,Unintended System Motion,2015,0,False
+da Vinci X,4,Unintended System Motion,2016,0,False
+da Vinci X,4,Unintended System Motion,2017,0,False
+da Vinci X,4,Unintended System Motion,2018,0,False
+da Vinci X,4,Unintended System Motion,2019,0,False
+da Vinci X,4,Unintended System Motion,2020,0,False
+da Vinci X,4,Unintended System Motion,2021,1,False
+da Vinci X,4,Unintended System Motion,2022,0,False
+da Vinci X,4,Unintended System Motion,2023,8,False
+da Vinci X,4,Unintended System Motion,2024,13,False
+da Vinci X,4,Unintended System Motion,2025,15,False
+da Vinci X,4,Unintended System Motion,2026,27,True
+da Vinci X,5,No Device Output,2000,0,False
+da Vinci X,5,No Device Output,2001,0,False
+da Vinci X,5,No Device Output,2002,0,False
+da Vinci X,5,No Device Output,2003,0,False
+da Vinci X,5,No Device Output,2004,0,False
+da Vinci X,5,No Device Output,2005,0,False
+da Vinci X,5,No Device Output,2006,0,False
+da Vinci X,5,No Device Output,2007,0,False
+da Vinci X,5,No Device Output,2008,0,False
+da Vinci X,5,No Device Output,2009,0,False
+da Vinci X,5,No Device Output,2010,0,False
+da Vinci X,5,No Device Output,2011,0,False
+da Vinci X,5,No Device Output,2012,0,False
+da Vinci X,5,No Device Output,2013,0,False
+da Vinci X,5,No Device Output,2014,0,False
+da Vinci X,5,No Device Output,2015,0,False
+da Vinci X,5,No Device Output,2016,0,False
+da Vinci X,5,No Device Output,2017,0,False
+da Vinci X,5,No Device Output,2018,0,False
+da Vinci X,5,No Device Output,2019,0,False
+da Vinci X,5,No Device Output,2020,0,False
+da Vinci X,5,No Device Output,2021,0,False
+da Vinci X,5,No Device Output,2022,3,False
+da Vinci X,5,No Device Output,2023,4,False
+da Vinci X,5,No Device Output,2024,7,False
+da Vinci X,5,No Device Output,2025,14,False
+da Vinci X,5,No Device Output,2026,18,True
+da Vinci X,6,Insufficient Device Problem Information,2000,0,False
+da Vinci X,6,Insufficient Device Problem Information,2001,0,False
+da Vinci X,6,Insufficient Device Problem Information,2002,0,False
+da Vinci X,6,Insufficient Device Problem Information,2003,0,False
+da Vinci X,6,Insufficient Device Problem Information,2004,0,False
+da Vinci X,6,Insufficient Device Problem Information,2005,0,False
+da Vinci X,6,Insufficient Device Problem Information,2006,0,False
+da Vinci X,6,Insufficient Device Problem Information,2007,0,False
+da Vinci X,6,Insufficient Device Problem Information,2008,0,False
+da Vinci X,6,Insufficient Device Problem Information,2009,0,False
+da Vinci X,6,Insufficient Device Problem Information,2010,0,False
+da Vinci X,6,Insufficient Device Problem Information,2011,0,False
+da Vinci X,6,Insufficient Device Problem Information,2012,0,False
+da Vinci X,6,Insufficient Device Problem Information,2013,0,False
+da Vinci X,6,Insufficient Device Problem Information,2014,0,False
+da Vinci X,6,Insufficient Device Problem Information,2015,0,False
+da Vinci X,6,Insufficient Device Problem Information,2016,0,False
+da Vinci X,6,Insufficient Device Problem Information,2017,0,False
+da Vinci X,6,Insufficient Device Problem Information,2018,0,False
+da Vinci X,6,Insufficient Device Problem Information,2019,2,False
+da Vinci X,6,Insufficient Device Problem Information,2020,3,False
+da Vinci X,6,Insufficient Device Problem Information,2021,1,False
+da Vinci X,6,Insufficient Device Problem Information,2022,0,False
+da Vinci X,6,Insufficient Device Problem Information,2023,2,False
+da Vinci X,6,Insufficient Device Problem Information,2024,3,False
+da Vinci X,6,Insufficient Device Problem Information,2025,3,False
+da Vinci X,6,Insufficient Device Problem Information,2026,12,True
+da Vinci X,7,Positioning Problem,2000,0,False
+da Vinci X,7,Positioning Problem,2001,0,False
+da Vinci X,7,Positioning Problem,2002,0,False
+da Vinci X,7,Positioning Problem,2003,0,False
+da Vinci X,7,Positioning Problem,2004,0,False
+da Vinci X,7,Positioning Problem,2005,0,False
+da Vinci X,7,Positioning Problem,2006,0,False
+da Vinci X,7,Positioning Problem,2007,0,False
+da Vinci X,7,Positioning Problem,2008,0,False
+da Vinci X,7,Positioning Problem,2009,0,False
+da Vinci X,7,Positioning Problem,2010,0,False
+da Vinci X,7,Positioning Problem,2011,0,False
+da Vinci X,7,Positioning Problem,2012,0,False
+da Vinci X,7,Positioning Problem,2013,0,False
+da Vinci X,7,Positioning Problem,2014,0,False
+da Vinci X,7,Positioning Problem,2015,0,False
+da Vinci X,7,Positioning Problem,2016,0,False
+da Vinci X,7,Positioning Problem,2017,0,False
+da Vinci X,7,Positioning Problem,2018,0,False
+da Vinci X,7,Positioning Problem,2019,0,False
+da Vinci X,7,Positioning Problem,2020,0,False
+da Vinci X,7,Positioning Problem,2021,1,False
+da Vinci X,7,Positioning Problem,2022,0,False
+da Vinci X,7,Positioning Problem,2023,1,False
+da Vinci X,7,Positioning Problem,2024,3,False
+da Vinci X,7,Positioning Problem,2025,4,False
+da Vinci X,7,Positioning Problem,2026,15,True
+da Vinci X,8,Physical Resistance/Sticking,2000,0,False
+da Vinci X,8,Physical Resistance/Sticking,2001,0,False
+da Vinci X,8,Physical Resistance/Sticking,2002,0,False
+da Vinci X,8,Physical Resistance/Sticking,2003,0,False
+da Vinci X,8,Physical Resistance/Sticking,2004,0,False
+da Vinci X,8,Physical Resistance/Sticking,2005,0,False
+da Vinci X,8,Physical Resistance/Sticking,2006,0,False
+da Vinci X,8,Physical Resistance/Sticking,2007,0,False
+da Vinci X,8,Physical Resistance/Sticking,2008,0,False
+da Vinci X,8,Physical Resistance/Sticking,2009,0,False
+da Vinci X,8,Physical Resistance/Sticking,2010,0,False
+da Vinci X,8,Physical Resistance/Sticking,2011,0,False
+da Vinci X,8,Physical Resistance/Sticking,2012,0,False
+da Vinci X,8,Physical Resistance/Sticking,2013,0,False
+da Vinci X,8,Physical Resistance/Sticking,2014,0,False
+da Vinci X,8,Physical Resistance/Sticking,2015,0,False
+da Vinci X,8,Physical Resistance/Sticking,2016,0,False
+da Vinci X,8,Physical Resistance/Sticking,2017,0,False
+da Vinci X,8,Physical Resistance/Sticking,2018,0,False
+da Vinci X,8,Physical Resistance/Sticking,2019,0,False
+da Vinci X,8,Physical Resistance/Sticking,2020,0,False
+da Vinci X,8,Physical Resistance/Sticking,2021,0,False
+da Vinci X,8,Physical Resistance/Sticking,2022,1,False
+da Vinci X,8,Physical Resistance/Sticking,2023,6,False
+da Vinci X,8,Physical Resistance/Sticking,2024,4,False
+da Vinci X,8,Physical Resistance/Sticking,2025,1,False
+da Vinci X,8,Physical Resistance/Sticking,2026,8,True
+da Vinci X,9,Unintended Movement,2000,0,False
+da Vinci X,9,Unintended Movement,2001,0,False
+da Vinci X,9,Unintended Movement,2002,0,False
+da Vinci X,9,Unintended Movement,2003,0,False
+da Vinci X,9,Unintended Movement,2004,0,False
+da Vinci X,9,Unintended Movement,2005,0,False
+da Vinci X,9,Unintended Movement,2006,0,False
+da Vinci X,9,Unintended Movement,2007,0,False
+da Vinci X,9,Unintended Movement,2008,0,False
+da Vinci X,9,Unintended Movement,2009,0,False
+da Vinci X,9,Unintended Movement,2010,0,False
+da Vinci X,9,Unintended Movement,2011,0,False
+da Vinci X,9,Unintended Movement,2012,0,False
+da Vinci X,9,Unintended Movement,2013,0,False
+da Vinci X,9,Unintended Movement,2014,0,False
+da Vinci X,9,Unintended Movement,2015,0,False
+da Vinci X,9,Unintended Movement,2016,0,False
+da Vinci X,9,Unintended Movement,2017,0,False
+da Vinci X,9,Unintended Movement,2018,0,False
+da Vinci X,9,Unintended Movement,2019,0,False
+da Vinci X,9,Unintended Movement,2020,0,False
+da Vinci X,9,Unintended Movement,2021,0,False
+da Vinci X,9,Unintended Movement,2022,0,False
+da Vinci X,9,Unintended Movement,2023,0,False
+da Vinci X,9,Unintended Movement,2024,7,False
+da Vinci X,9,Unintended Movement,2025,5,False
+da Vinci X,9,Unintended Movement,2026,5,True
+da Vinci X,10,Positioning Failure,2000,0,False
+da Vinci X,10,Positioning Failure,2001,0,False
+da Vinci X,10,Positioning Failure,2002,0,False
+da Vinci X,10,Positioning Failure,2003,0,False
+da Vinci X,10,Positioning Failure,2004,0,False
+da Vinci X,10,Positioning Failure,2005,0,False
+da Vinci X,10,Positioning Failure,2006,0,False
+da Vinci X,10,Positioning Failure,2007,0,False
+da Vinci X,10,Positioning Failure,2008,0,False
+da Vinci X,10,Positioning Failure,2009,0,False
+da Vinci X,10,Positioning Failure,2010,0,False
+da Vinci X,10,Positioning Failure,2011,0,False
+da Vinci X,10,Positioning Failure,2012,0,False
+da Vinci X,10,Positioning Failure,2013,0,False
+da Vinci X,10,Positioning Failure,2014,0,False
+da Vinci X,10,Positioning Failure,2015,0,False
+da Vinci X,10,Positioning Failure,2016,0,False
+da Vinci X,10,Positioning Failure,2017,0,False
+da Vinci X,10,Positioning Failure,2018,0,False
+da Vinci X,10,Positioning Failure,2019,0,False
+da Vinci X,10,Positioning Failure,2020,0,False
+da Vinci X,10,Positioning Failure,2021,0,False
+da Vinci X,10,Positioning Failure,2022,3,False
+da Vinci X,10,Positioning Failure,2023,3,False
+da Vinci X,10,Positioning Failure,2024,0,False
+da Vinci X,10,Positioning Failure,2025,0,False
+da Vinci X,10,Positioning Failure,2026,5,True
+da Vinci S,1,Device Displays Incorrect Message,2000,0,False
+da Vinci S,1,Device Displays Incorrect Message,2001,0,False
+da Vinci S,1,Device Displays Incorrect Message,2002,0,False
+da Vinci S,1,Device Displays Incorrect Message,2003,0,False
+da Vinci S,1,Device Displays Incorrect Message,2004,0,False
+da Vinci S,1,Device Displays Incorrect Message,2005,0,False
+da Vinci S,1,Device Displays Incorrect Message,2006,1,False
+da Vinci S,1,Device Displays Incorrect Message,2007,16,False
+da Vinci S,1,Device Displays Incorrect Message,2008,42,False
+da Vinci S,1,Device Displays Incorrect Message,2009,39,False
+da Vinci S,1,Device Displays Incorrect Message,2010,27,False
+da Vinci S,1,Device Displays Incorrect Message,2011,26,False
+da Vinci S,1,Device Displays Incorrect Message,2012,27,False
+da Vinci S,1,Device Displays Incorrect Message,2013,18,False
+da Vinci S,1,Device Displays Incorrect Message,2014,20,False
+da Vinci S,1,Device Displays Incorrect Message,2015,24,False
+da Vinci S,1,Device Displays Incorrect Message,2016,7,False
+da Vinci S,1,Device Displays Incorrect Message,2017,8,False
+da Vinci S,1,Device Displays Incorrect Message,2018,6,False
+da Vinci S,1,Device Displays Incorrect Message,2019,3,False
+da Vinci S,1,Device Displays Incorrect Message,2020,1,False
+da Vinci S,1,Device Displays Incorrect Message,2021,0,False
+da Vinci S,1,Device Displays Incorrect Message,2022,0,False
+da Vinci S,1,Device Displays Incorrect Message,2023,0,False
+da Vinci S,1,Device Displays Incorrect Message,2024,0,False
+da Vinci S,1,Device Displays Incorrect Message,2025,0,False
+da Vinci S,1,Device Displays Incorrect Message,2026,0,True
+da Vinci S,2,Insufficient Device Problem Information,2000,0,False
+da Vinci S,2,Insufficient Device Problem Information,2001,0,False
+da Vinci S,2,Insufficient Device Problem Information,2002,0,False
+da Vinci S,2,Insufficient Device Problem Information,2003,0,False
+da Vinci S,2,Insufficient Device Problem Information,2004,0,False
+da Vinci S,2,Insufficient Device Problem Information,2005,0,False
+da Vinci S,2,Insufficient Device Problem Information,2006,0,False
+da Vinci S,2,Insufficient Device Problem Information,2007,0,False
+da Vinci S,2,Insufficient Device Problem Information,2008,1,False
+da Vinci S,2,Insufficient Device Problem Information,2009,7,False
+da Vinci S,2,Insufficient Device Problem Information,2010,15,False
+da Vinci S,2,Insufficient Device Problem Information,2011,8,False
+da Vinci S,2,Insufficient Device Problem Information,2012,15,False
+da Vinci S,2,Insufficient Device Problem Information,2013,61,False
+da Vinci S,2,Insufficient Device Problem Information,2014,7,False
+da Vinci S,2,Insufficient Device Problem Information,2015,2,False
+da Vinci S,2,Insufficient Device Problem Information,2016,1,False
+da Vinci S,2,Insufficient Device Problem Information,2017,0,False
+da Vinci S,2,Insufficient Device Problem Information,2018,1,False
+da Vinci S,2,Insufficient Device Problem Information,2019,0,False
+da Vinci S,2,Insufficient Device Problem Information,2020,0,False
+da Vinci S,2,Insufficient Device Problem Information,2021,0,False
+da Vinci S,2,Insufficient Device Problem Information,2022,0,False
+da Vinci S,2,Insufficient Device Problem Information,2023,0,False
+da Vinci S,2,Insufficient Device Problem Information,2024,0,False
+da Vinci S,2,Insufficient Device Problem Information,2025,0,False
+da Vinci S,2,Insufficient Device Problem Information,2026,0,True
+da Vinci S,3,Device Operates Differently Than Expected,2000,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2001,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2002,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2003,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2004,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2005,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2006,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2007,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2008,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2009,2,False
+da Vinci S,3,Device Operates Differently Than Expected,2010,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2011,3,False
+da Vinci S,3,Device Operates Differently Than Expected,2012,11,False
+da Vinci S,3,Device Operates Differently Than Expected,2013,19,False
+da Vinci S,3,Device Operates Differently Than Expected,2014,13,False
+da Vinci S,3,Device Operates Differently Than Expected,2015,23,False
+da Vinci S,3,Device Operates Differently Than Expected,2016,2,False
+da Vinci S,3,Device Operates Differently Than Expected,2017,11,False
+da Vinci S,3,Device Operates Differently Than Expected,2018,5,False
+da Vinci S,3,Device Operates Differently Than Expected,2019,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2020,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2021,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2022,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2023,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2024,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2025,0,False
+da Vinci S,3,Device Operates Differently Than Expected,2026,0,True
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2000,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2001,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2002,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2003,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2004,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2005,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2006,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2007,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2008,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2009,2,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2010,2,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2011,1,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2012,2,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2013,55,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2014,8,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2015,1,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2016,1,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2017,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2018,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2019,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2020,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2021,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2022,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2023,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2024,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2025,0,False
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,2026,0,True
+da Vinci S,5,Break,2000,0,False
+da Vinci S,5,Break,2001,0,False
+da Vinci S,5,Break,2002,0,False
+da Vinci S,5,Break,2003,0,False
+da Vinci S,5,Break,2004,0,False
+da Vinci S,5,Break,2005,0,False
+da Vinci S,5,Break,2006,0,False
+da Vinci S,5,Break,2007,0,False
+da Vinci S,5,Break,2008,2,False
+da Vinci S,5,Break,2009,6,False
+da Vinci S,5,Break,2010,2,False
+da Vinci S,5,Break,2011,7,False
+da Vinci S,5,Break,2012,2,False
+da Vinci S,5,Break,2013,3,False
+da Vinci S,5,Break,2014,4,False
+da Vinci S,5,Break,2015,0,False
+da Vinci S,5,Break,2016,3,False
+da Vinci S,5,Break,2017,0,False
+da Vinci S,5,Break,2018,1,False
+da Vinci S,5,Break,2019,0,False
+da Vinci S,5,Break,2020,0,False
+da Vinci S,5,Break,2021,0,False
+da Vinci S,5,Break,2022,0,False
+da Vinci S,5,Break,2023,0,False
+da Vinci S,5,Break,2024,0,False
+da Vinci S,5,Break,2025,0,False
+da Vinci S,5,Break,2026,0,True
+da Vinci S,5,Poor Quality Image,2000,0,False
+da Vinci S,5,Poor Quality Image,2001,0,False
+da Vinci S,5,Poor Quality Image,2002,0,False
+da Vinci S,5,Poor Quality Image,2003,0,False
+da Vinci S,5,Poor Quality Image,2004,0,False
+da Vinci S,5,Poor Quality Image,2005,0,False
+da Vinci S,5,Poor Quality Image,2006,0,False
+da Vinci S,5,Poor Quality Image,2007,2,False
+da Vinci S,5,Poor Quality Image,2008,4,False
+da Vinci S,5,Poor Quality Image,2009,11,False
+da Vinci S,5,Poor Quality Image,2010,6,False
+da Vinci S,5,Poor Quality Image,2011,1,False
+da Vinci S,5,Poor Quality Image,2012,2,False
+da Vinci S,5,Poor Quality Image,2013,0,False
+da Vinci S,5,Poor Quality Image,2014,2,False
+da Vinci S,5,Poor Quality Image,2015,0,False
+da Vinci S,5,Poor Quality Image,2016,1,False
+da Vinci S,5,Poor Quality Image,2017,1,False
+da Vinci S,5,Poor Quality Image,2018,0,False
+da Vinci S,5,Poor Quality Image,2019,0,False
+da Vinci S,5,Poor Quality Image,2020,0,False
+da Vinci S,5,Poor Quality Image,2021,0,False
+da Vinci S,5,Poor Quality Image,2022,0,False
+da Vinci S,5,Poor Quality Image,2023,0,False
+da Vinci S,5,Poor Quality Image,2024,0,False
+da Vinci S,5,Poor Quality Image,2025,0,False
+da Vinci S,5,Poor Quality Image,2026,0,True
+da Vinci S,7,No Display/Image,2000,0,False
+da Vinci S,7,No Display/Image,2001,0,False
+da Vinci S,7,No Display/Image,2002,0,False
+da Vinci S,7,No Display/Image,2003,0,False
+da Vinci S,7,No Display/Image,2004,0,False
+da Vinci S,7,No Display/Image,2005,0,False
+da Vinci S,7,No Display/Image,2006,0,False
+da Vinci S,7,No Display/Image,2007,0,False
+da Vinci S,7,No Display/Image,2008,7,False
+da Vinci S,7,No Display/Image,2009,9,False
+da Vinci S,7,No Display/Image,2010,3,False
+da Vinci S,7,No Display/Image,2011,0,False
+da Vinci S,7,No Display/Image,2012,1,False
+da Vinci S,7,No Display/Image,2013,2,False
+da Vinci S,7,No Display/Image,2014,2,False
+da Vinci S,7,No Display/Image,2015,1,False
+da Vinci S,7,No Display/Image,2016,0,False
+da Vinci S,7,No Display/Image,2017,0,False
+da Vinci S,7,No Display/Image,2018,0,False
+da Vinci S,7,No Display/Image,2019,0,False
+da Vinci S,7,No Display/Image,2020,0,False
+da Vinci S,7,No Display/Image,2021,0,False
+da Vinci S,7,No Display/Image,2022,0,False
+da Vinci S,7,No Display/Image,2023,0,False
+da Vinci S,7,No Display/Image,2024,0,False
+da Vinci S,7,No Display/Image,2025,0,False
+da Vinci S,7,No Display/Image,2026,0,True
+da Vinci S,8,Image Display Error/Artifact,2000,0,False
+da Vinci S,8,Image Display Error/Artifact,2001,0,False
+da Vinci S,8,Image Display Error/Artifact,2002,0,False
+da Vinci S,8,Image Display Error/Artifact,2003,0,False
+da Vinci S,8,Image Display Error/Artifact,2004,0,False
+da Vinci S,8,Image Display Error/Artifact,2005,0,False
+da Vinci S,8,Image Display Error/Artifact,2006,0,False
+da Vinci S,8,Image Display Error/Artifact,2007,0,False
+da Vinci S,8,Image Display Error/Artifact,2008,2,False
+da Vinci S,8,Image Display Error/Artifact,2009,0,False
+da Vinci S,8,Image Display Error/Artifact,2010,9,False
+da Vinci S,8,Image Display Error/Artifact,2011,8,False
+da Vinci S,8,Image Display Error/Artifact,2012,0,False
+da Vinci S,8,Image Display Error/Artifact,2013,1,False
+da Vinci S,8,Image Display Error/Artifact,2014,0,False
+da Vinci S,8,Image Display Error/Artifact,2015,1,False
+da Vinci S,8,Image Display Error/Artifact,2016,0,False
+da Vinci S,8,Image Display Error/Artifact,2017,0,False
+da Vinci S,8,Image Display Error/Artifact,2018,0,False
+da Vinci S,8,Image Display Error/Artifact,2019,0,False
+da Vinci S,8,Image Display Error/Artifact,2020,0,False
+da Vinci S,8,Image Display Error/Artifact,2021,0,False
+da Vinci S,8,Image Display Error/Artifact,2022,0,False
+da Vinci S,8,Image Display Error/Artifact,2023,0,False
+da Vinci S,8,Image Display Error/Artifact,2024,0,False
+da Vinci S,8,Image Display Error/Artifact,2025,0,False
+da Vinci S,8,Image Display Error/Artifact,2026,0,True
+da Vinci S,9,Unknown (for use when the device problem is not known),2000,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2001,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2002,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2003,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2004,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2005,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2006,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2007,1,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2008,14,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2009,5,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2010,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2011,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2012,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2013,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2014,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2015,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2016,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2017,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2018,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2019,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2020,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2021,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2022,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2023,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2024,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2025,0,False
+da Vinci S,9,Unknown (for use when the device problem is not known),2026,0,True
+da Vinci S,10,Replace,2000,0,False
+da Vinci S,10,Replace,2001,0,False
+da Vinci S,10,Replace,2002,0,False
+da Vinci S,10,Replace,2003,0,False
+da Vinci S,10,Replace,2004,0,False
+da Vinci S,10,Replace,2005,0,False
+da Vinci S,10,Replace,2006,0,False
+da Vinci S,10,Replace,2007,7,False
+da Vinci S,10,Replace,2008,10,False
+da Vinci S,10,Replace,2009,1,False
+da Vinci S,10,Replace,2010,0,False
+da Vinci S,10,Replace,2011,0,False
+da Vinci S,10,Replace,2012,0,False
+da Vinci S,10,Replace,2013,0,False
+da Vinci S,10,Replace,2014,0,False
+da Vinci S,10,Replace,2015,0,False
+da Vinci S,10,Replace,2016,0,False
+da Vinci S,10,Replace,2017,0,False
+da Vinci S,10,Replace,2018,0,False
+da Vinci S,10,Replace,2019,0,False
+da Vinci S,10,Replace,2020,0,False
+da Vinci S,10,Replace,2021,0,False
+da Vinci S,10,Replace,2022,0,False
+da Vinci S,10,Replace,2023,0,False
+da Vinci S,10,Replace,2024,0,False
+da Vinci S,10,Replace,2025,0,False
+da Vinci S,10,Replace,2026,0,True
+da Vinci 5,1,Visual Prompts will not Clear,2000,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2001,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2002,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2003,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2004,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2005,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2006,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2007,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2008,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2009,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2010,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2011,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2012,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2013,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2014,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2015,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2016,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2017,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2018,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2019,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2020,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2021,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2022,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2023,0,False
+da Vinci 5,1,Visual Prompts will not Clear,2024,15,False
+da Vinci 5,1,Visual Prompts will not Clear,2025,207,False
+da Vinci 5,1,Visual Prompts will not Clear,2026,1191,True
+da Vinci 5,2,Output Problem,2000,0,False
+da Vinci 5,2,Output Problem,2001,0,False
+da Vinci 5,2,Output Problem,2002,0,False
+da Vinci 5,2,Output Problem,2003,0,False
+da Vinci 5,2,Output Problem,2004,0,False
+da Vinci 5,2,Output Problem,2005,0,False
+da Vinci 5,2,Output Problem,2006,0,False
+da Vinci 5,2,Output Problem,2007,0,False
+da Vinci 5,2,Output Problem,2008,0,False
+da Vinci 5,2,Output Problem,2009,0,False
+da Vinci 5,2,Output Problem,2010,0,False
+da Vinci 5,2,Output Problem,2011,0,False
+da Vinci 5,2,Output Problem,2012,0,False
+da Vinci 5,2,Output Problem,2013,0,False
+da Vinci 5,2,Output Problem,2014,0,False
+da Vinci 5,2,Output Problem,2015,0,False
+da Vinci 5,2,Output Problem,2016,0,False
+da Vinci 5,2,Output Problem,2017,0,False
+da Vinci 5,2,Output Problem,2018,0,False
+da Vinci 5,2,Output Problem,2019,0,False
+da Vinci 5,2,Output Problem,2020,0,False
+da Vinci 5,2,Output Problem,2021,0,False
+da Vinci 5,2,Output Problem,2022,0,False
+da Vinci 5,2,Output Problem,2023,0,False
+da Vinci 5,2,Output Problem,2024,5,False
+da Vinci 5,2,Output Problem,2025,32,False
+da Vinci 5,2,Output Problem,2026,481,True
+da Vinci 5,3,Human-Device Interface Problem,2000,0,False
+da Vinci 5,3,Human-Device Interface Problem,2001,0,False
+da Vinci 5,3,Human-Device Interface Problem,2002,0,False
+da Vinci 5,3,Human-Device Interface Problem,2003,0,False
+da Vinci 5,3,Human-Device Interface Problem,2004,0,False
+da Vinci 5,3,Human-Device Interface Problem,2005,0,False
+da Vinci 5,3,Human-Device Interface Problem,2006,0,False
+da Vinci 5,3,Human-Device Interface Problem,2007,0,False
+da Vinci 5,3,Human-Device Interface Problem,2008,0,False
+da Vinci 5,3,Human-Device Interface Problem,2009,0,False
+da Vinci 5,3,Human-Device Interface Problem,2010,0,False
+da Vinci 5,3,Human-Device Interface Problem,2011,0,False
+da Vinci 5,3,Human-Device Interface Problem,2012,0,False
+da Vinci 5,3,Human-Device Interface Problem,2013,0,False
+da Vinci 5,3,Human-Device Interface Problem,2014,0,False
+da Vinci 5,3,Human-Device Interface Problem,2015,0,False
+da Vinci 5,3,Human-Device Interface Problem,2016,0,False
+da Vinci 5,3,Human-Device Interface Problem,2017,0,False
+da Vinci 5,3,Human-Device Interface Problem,2018,0,False
+da Vinci 5,3,Human-Device Interface Problem,2019,0,False
+da Vinci 5,3,Human-Device Interface Problem,2020,0,False
+da Vinci 5,3,Human-Device Interface Problem,2021,0,False
+da Vinci 5,3,Human-Device Interface Problem,2022,0,False
+da Vinci 5,3,Human-Device Interface Problem,2023,0,False
+da Vinci 5,3,Human-Device Interface Problem,2024,2,False
+da Vinci 5,3,Human-Device Interface Problem,2025,4,False
+da Vinci 5,3,Human-Device Interface Problem,2026,113,True
+da Vinci 5,4,Positioning Problem,2000,0,False
+da Vinci 5,4,Positioning Problem,2001,0,False
+da Vinci 5,4,Positioning Problem,2002,0,False
+da Vinci 5,4,Positioning Problem,2003,0,False
+da Vinci 5,4,Positioning Problem,2004,0,False
+da Vinci 5,4,Positioning Problem,2005,0,False
+da Vinci 5,4,Positioning Problem,2006,0,False
+da Vinci 5,4,Positioning Problem,2007,0,False
+da Vinci 5,4,Positioning Problem,2008,0,False
+da Vinci 5,4,Positioning Problem,2009,0,False
+da Vinci 5,4,Positioning Problem,2010,0,False
+da Vinci 5,4,Positioning Problem,2011,0,False
+da Vinci 5,4,Positioning Problem,2012,0,False
+da Vinci 5,4,Positioning Problem,2013,0,False
+da Vinci 5,4,Positioning Problem,2014,0,False
+da Vinci 5,4,Positioning Problem,2015,0,False
+da Vinci 5,4,Positioning Problem,2016,0,False
+da Vinci 5,4,Positioning Problem,2017,0,False
+da Vinci 5,4,Positioning Problem,2018,0,False
+da Vinci 5,4,Positioning Problem,2019,0,False
+da Vinci 5,4,Positioning Problem,2020,0,False
+da Vinci 5,4,Positioning Problem,2021,0,False
+da Vinci 5,4,Positioning Problem,2022,0,False
+da Vinci 5,4,Positioning Problem,2023,0,False
+da Vinci 5,4,Positioning Problem,2024,0,False
+da Vinci 5,4,Positioning Problem,2025,14,False
+da Vinci 5,4,Positioning Problem,2026,77,True
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2000,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2001,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2002,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2003,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2004,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2005,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2006,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2007,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2008,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2009,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2010,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2011,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2012,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2013,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2014,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2015,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2016,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2017,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2018,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2019,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2020,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2021,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2022,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2023,0,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2024,13,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2025,30,False
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,2026,47,True
+da Vinci 5,6,No Device Output,2000,0,False
+da Vinci 5,6,No Device Output,2001,0,False
+da Vinci 5,6,No Device Output,2002,0,False
+da Vinci 5,6,No Device Output,2003,0,False
+da Vinci 5,6,No Device Output,2004,0,False
+da Vinci 5,6,No Device Output,2005,0,False
+da Vinci 5,6,No Device Output,2006,0,False
+da Vinci 5,6,No Device Output,2007,0,False
+da Vinci 5,6,No Device Output,2008,0,False
+da Vinci 5,6,No Device Output,2009,0,False
+da Vinci 5,6,No Device Output,2010,0,False
+da Vinci 5,6,No Device Output,2011,0,False
+da Vinci 5,6,No Device Output,2012,0,False
+da Vinci 5,6,No Device Output,2013,0,False
+da Vinci 5,6,No Device Output,2014,0,False
+da Vinci 5,6,No Device Output,2015,0,False
+da Vinci 5,6,No Device Output,2016,0,False
+da Vinci 5,6,No Device Output,2017,0,False
+da Vinci 5,6,No Device Output,2018,0,False
+da Vinci 5,6,No Device Output,2019,0,False
+da Vinci 5,6,No Device Output,2020,0,False
+da Vinci 5,6,No Device Output,2021,0,False
+da Vinci 5,6,No Device Output,2022,0,False
+da Vinci 5,6,No Device Output,2023,0,False
+da Vinci 5,6,No Device Output,2024,2,False
+da Vinci 5,6,No Device Output,2025,13,False
+da Vinci 5,6,No Device Output,2026,60,True
+da Vinci 5,6,Unintended System Motion,2000,0,False
+da Vinci 5,6,Unintended System Motion,2001,0,False
+da Vinci 5,6,Unintended System Motion,2002,0,False
+da Vinci 5,6,Unintended System Motion,2003,0,False
+da Vinci 5,6,Unintended System Motion,2004,0,False
+da Vinci 5,6,Unintended System Motion,2005,0,False
+da Vinci 5,6,Unintended System Motion,2006,0,False
+da Vinci 5,6,Unintended System Motion,2007,0,False
+da Vinci 5,6,Unintended System Motion,2008,0,False
+da Vinci 5,6,Unintended System Motion,2009,0,False
+da Vinci 5,6,Unintended System Motion,2010,0,False
+da Vinci 5,6,Unintended System Motion,2011,0,False
+da Vinci 5,6,Unintended System Motion,2012,0,False
+da Vinci 5,6,Unintended System Motion,2013,0,False
+da Vinci 5,6,Unintended System Motion,2014,0,False
+da Vinci 5,6,Unintended System Motion,2015,0,False
+da Vinci 5,6,Unintended System Motion,2016,0,False
+da Vinci 5,6,Unintended System Motion,2017,0,False
+da Vinci 5,6,Unintended System Motion,2018,0,False
+da Vinci 5,6,Unintended System Motion,2019,0,False
+da Vinci 5,6,Unintended System Motion,2020,0,False
+da Vinci 5,6,Unintended System Motion,2021,0,False
+da Vinci 5,6,Unintended System Motion,2022,0,False
+da Vinci 5,6,Unintended System Motion,2023,0,False
+da Vinci 5,6,Unintended System Motion,2024,4,False
+da Vinci 5,6,Unintended System Motion,2025,14,False
+da Vinci 5,6,Unintended System Motion,2026,57,True
+da Vinci 5,8,Connection Problem,2000,0,False
+da Vinci 5,8,Connection Problem,2001,0,False
+da Vinci 5,8,Connection Problem,2002,0,False
+da Vinci 5,8,Connection Problem,2003,0,False
+da Vinci 5,8,Connection Problem,2004,0,False
+da Vinci 5,8,Connection Problem,2005,0,False
+da Vinci 5,8,Connection Problem,2006,0,False
+da Vinci 5,8,Connection Problem,2007,0,False
+da Vinci 5,8,Connection Problem,2008,0,False
+da Vinci 5,8,Connection Problem,2009,0,False
+da Vinci 5,8,Connection Problem,2010,0,False
+da Vinci 5,8,Connection Problem,2011,0,False
+da Vinci 5,8,Connection Problem,2012,0,False
+da Vinci 5,8,Connection Problem,2013,0,False
+da Vinci 5,8,Connection Problem,2014,0,False
+da Vinci 5,8,Connection Problem,2015,0,False
+da Vinci 5,8,Connection Problem,2016,0,False
+da Vinci 5,8,Connection Problem,2017,0,False
+da Vinci 5,8,Connection Problem,2018,0,False
+da Vinci 5,8,Connection Problem,2019,0,False
+da Vinci 5,8,Connection Problem,2020,0,False
+da Vinci 5,8,Connection Problem,2021,0,False
+da Vinci 5,8,Connection Problem,2022,0,False
+da Vinci 5,8,Connection Problem,2023,0,False
+da Vinci 5,8,Connection Problem,2024,0,False
+da Vinci 5,8,Connection Problem,2025,3,False
+da Vinci 5,8,Connection Problem,2026,59,True
+da Vinci 5,9,Unintended Movement,2000,0,False
+da Vinci 5,9,Unintended Movement,2001,0,False
+da Vinci 5,9,Unintended Movement,2002,0,False
+da Vinci 5,9,Unintended Movement,2003,0,False
+da Vinci 5,9,Unintended Movement,2004,0,False
+da Vinci 5,9,Unintended Movement,2005,0,False
+da Vinci 5,9,Unintended Movement,2006,0,False
+da Vinci 5,9,Unintended Movement,2007,0,False
+da Vinci 5,9,Unintended Movement,2008,0,False
+da Vinci 5,9,Unintended Movement,2009,0,False
+da Vinci 5,9,Unintended Movement,2010,0,False
+da Vinci 5,9,Unintended Movement,2011,0,False
+da Vinci 5,9,Unintended Movement,2012,0,False
+da Vinci 5,9,Unintended Movement,2013,0,False
+da Vinci 5,9,Unintended Movement,2014,0,False
+da Vinci 5,9,Unintended Movement,2015,0,False
+da Vinci 5,9,Unintended Movement,2016,0,False
+da Vinci 5,9,Unintended Movement,2017,0,False
+da Vinci 5,9,Unintended Movement,2018,0,False
+da Vinci 5,9,Unintended Movement,2019,0,False
+da Vinci 5,9,Unintended Movement,2020,0,False
+da Vinci 5,9,Unintended Movement,2021,0,False
+da Vinci 5,9,Unintended Movement,2022,0,False
+da Vinci 5,9,Unintended Movement,2023,0,False
+da Vinci 5,9,Unintended Movement,2024,5,False
+da Vinci 5,9,Unintended Movement,2025,18,False
+da Vinci 5,9,Unintended Movement,2026,34,True
+da Vinci 5,10,Failure to Power Up,2000,0,False
+da Vinci 5,10,Failure to Power Up,2001,0,False
+da Vinci 5,10,Failure to Power Up,2002,0,False
+da Vinci 5,10,Failure to Power Up,2003,0,False
+da Vinci 5,10,Failure to Power Up,2004,0,False
+da Vinci 5,10,Failure to Power Up,2005,0,False
+da Vinci 5,10,Failure to Power Up,2006,0,False
+da Vinci 5,10,Failure to Power Up,2007,0,False
+da Vinci 5,10,Failure to Power Up,2008,0,False
+da Vinci 5,10,Failure to Power Up,2009,0,False
+da Vinci 5,10,Failure to Power Up,2010,0,False
+da Vinci 5,10,Failure to Power Up,2011,0,False
+da Vinci 5,10,Failure to Power Up,2012,0,False
+da Vinci 5,10,Failure to Power Up,2013,0,False
+da Vinci 5,10,Failure to Power Up,2014,0,False
+da Vinci 5,10,Failure to Power Up,2015,0,False
+da Vinci 5,10,Failure to Power Up,2016,0,False
+da Vinci 5,10,Failure to Power Up,2017,0,False
+da Vinci 5,10,Failure to Power Up,2018,0,False
+da Vinci 5,10,Failure to Power Up,2019,0,False
+da Vinci 5,10,Failure to Power Up,2020,0,False
+da Vinci 5,10,Failure to Power Up,2021,0,False
+da Vinci 5,10,Failure to Power Up,2022,0,False
+da Vinci 5,10,Failure to Power Up,2023,0,False
+da Vinci 5,10,Failure to Power Up,2024,4,False
+da Vinci 5,10,Failure to Power Up,2025,1,False
+da Vinci 5,10,Failure to Power Up,2026,49,True
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2000,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2001,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2002,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2003,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2004,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2005,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2006,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2007,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2008,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2009,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2010,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2011,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2012,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2013,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2014,1,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2015,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2016,1,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2017,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2018,0,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2019,1,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2020,59,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2021,68,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2022,47,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2023,86,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2024,83,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2025,135,False
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,2026,83,True
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2000,0,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2001,0,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2002,0,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2003,0,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2004,0,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2005,0,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2006,0,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2007,0,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2008,0,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2009,2,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2010,1,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2011,1,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2012,10,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2013,146,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2014,29,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2015,18,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2016,17,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2017,10,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2018,8,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2019,13,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2020,9,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2021,15,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2022,8,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2023,3,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2024,2,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2025,8,False
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,2026,63,True
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2000,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2001,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2002,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2003,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2004,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2005,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2006,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2007,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2008,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2009,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2010,1,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2011,0,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2012,1,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2013,62,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2014,15,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2015,10,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2016,3,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2017,1,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2018,4,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2019,9,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2020,18,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2021,35,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2022,48,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2023,12,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2024,31,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2025,37,False
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,2026,39,True
+da Vinci(모델 미표기),4,Material Fragmentation,2000,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2001,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2002,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2003,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2004,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2005,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2006,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2007,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2008,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2009,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2010,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2011,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2012,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2013,1,False
+da Vinci(모델 미표기),4,Material Fragmentation,2014,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2015,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2016,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2017,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2018,0,False
+da Vinci(모델 미표기),4,Material Fragmentation,2019,2,False
+da Vinci(모델 미표기),4,Material Fragmentation,2020,6,False
+da Vinci(모델 미표기),4,Material Fragmentation,2021,3,False
+da Vinci(모델 미표기),4,Material Fragmentation,2022,2,False
+da Vinci(모델 미표기),4,Material Fragmentation,2023,12,False
+da Vinci(모델 미표기),4,Material Fragmentation,2024,29,False
+da Vinci(모델 미표기),4,Material Fragmentation,2025,91,False
+da Vinci(모델 미표기),4,Material Fragmentation,2026,127,True
+da Vinci(모델 미표기),5,Break,2000,0,False
+da Vinci(모델 미표기),5,Break,2001,0,False
+da Vinci(모델 미표기),5,Break,2002,0,False
+da Vinci(모델 미표기),5,Break,2003,0,False
+da Vinci(모델 미표기),5,Break,2004,0,False
+da Vinci(모델 미표기),5,Break,2005,0,False
+da Vinci(모델 미표기),5,Break,2006,0,False
+da Vinci(모델 미표기),5,Break,2007,0,False
+da Vinci(모델 미표기),5,Break,2008,1,False
+da Vinci(모델 미표기),5,Break,2009,7,False
+da Vinci(모델 미표기),5,Break,2010,9,False
+da Vinci(모델 미표기),5,Break,2011,5,False
+da Vinci(모델 미표기),5,Break,2012,14,False
+da Vinci(모델 미표기),5,Break,2013,16,False
+da Vinci(모델 미표기),5,Break,2014,18,False
+da Vinci(모델 미표기),5,Break,2015,8,False
+da Vinci(모델 미표기),5,Break,2016,6,False
+da Vinci(모델 미표기),5,Break,2017,2,False
+da Vinci(모델 미표기),5,Break,2018,6,False
+da Vinci(모델 미표기),5,Break,2019,2,False
+da Vinci(모델 미표기),5,Break,2020,25,False
+da Vinci(모델 미표기),5,Break,2021,6,False
+da Vinci(모델 미표기),5,Break,2022,7,False
+da Vinci(모델 미표기),5,Break,2023,10,False
+da Vinci(모델 미표기),5,Break,2024,24,False
+da Vinci(모델 미표기),5,Break,2025,44,False
+da Vinci(모델 미표기),5,Break,2026,30,True
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2000,0,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2001,0,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2002,0,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2003,1,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2004,1,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2005,4,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2006,3,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2007,31,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2008,30,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2009,14,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2010,31,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2011,12,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2012,7,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2013,4,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2014,5,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2015,22,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2016,2,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2017,1,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2018,3,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2019,1,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2020,2,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2021,0,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2022,0,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2023,0,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2024,0,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2025,1,False
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,2026,0,True
+da Vinci(모델 미표기),7,Material Separation,2000,0,False
+da Vinci(모델 미표기),7,Material Separation,2001,0,False
+da Vinci(모델 미표기),7,Material Separation,2002,0,False
+da Vinci(모델 미표기),7,Material Separation,2003,0,False
+da Vinci(모델 미표기),7,Material Separation,2004,0,False
+da Vinci(모델 미표기),7,Material Separation,2005,1,False
+da Vinci(모델 미표기),7,Material Separation,2006,0,False
+da Vinci(모델 미표기),7,Material Separation,2007,0,False
+da Vinci(모델 미표기),7,Material Separation,2008,0,False
+da Vinci(모델 미표기),7,Material Separation,2009,0,False
+da Vinci(모델 미표기),7,Material Separation,2010,1,False
+da Vinci(모델 미표기),7,Material Separation,2011,2,False
+da Vinci(모델 미표기),7,Material Separation,2012,2,False
+da Vinci(모델 미표기),7,Material Separation,2013,0,False
+da Vinci(모델 미표기),7,Material Separation,2014,0,False
+da Vinci(모델 미표기),7,Material Separation,2015,0,False
+da Vinci(모델 미표기),7,Material Separation,2016,0,False
+da Vinci(모델 미표기),7,Material Separation,2017,0,False
+da Vinci(모델 미표기),7,Material Separation,2018,1,False
+da Vinci(모델 미표기),7,Material Separation,2019,0,False
+da Vinci(모델 미표기),7,Material Separation,2020,0,False
+da Vinci(모델 미표기),7,Material Separation,2021,24,False
+da Vinci(모델 미표기),7,Material Separation,2022,7,False
+da Vinci(모델 미표기),7,Material Separation,2023,11,False
+da Vinci(모델 미표기),7,Material Separation,2024,11,False
+da Vinci(모델 미표기),7,Material Separation,2025,43,False
+da Vinci(모델 미표기),7,Material Separation,2026,67,True
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2000,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2001,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2002,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2003,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2004,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2005,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2006,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2007,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2008,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2009,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2010,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2011,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2012,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2013,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2014,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2015,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2016,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2017,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2018,0,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2019,1,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2020,1,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2021,16,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2022,5,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2023,12,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2024,37,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2025,27,False
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",2026,32,True
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2000,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2001,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2002,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2003,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2004,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2005,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2006,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2007,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2008,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2009,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2010,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2011,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2012,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2013,1,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2014,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2015,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2016,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2017,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2018,2,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2019,0,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2020,2,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2021,14,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2022,11,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2023,14,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2024,11,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2025,17,False
+da Vinci(모델 미표기),9,Failure to Deliver Energy,2026,36,True
+da Vinci(모델 미표기),10,Difficult to Open or Close,2000,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2001,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2002,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2003,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2004,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2005,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2006,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2007,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2008,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2009,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2010,1,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2011,1,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2012,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2013,3,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2014,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2015,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2016,0,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2017,1,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2018,2,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2019,1,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2020,2,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2021,2,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2022,5,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2023,11,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2024,23,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2025,21,False
+da Vinci(모델 미표기),10,Difficult to Open or Close,2026,34,True
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2000,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2001,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2002,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2003,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2004,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2005,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2006,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2007,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2008,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2009,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2010,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2011,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2012,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2013,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2014,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2015,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2016,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2017,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2018,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2019,0,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2020,36,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2021,248,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2022,264,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2023,444,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2024,585,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2025,26440,False
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",2026,18017,True
+EndoWrist·기구·부속,2,Break,2000,0,False
+EndoWrist·기구·부속,2,Break,2001,1,False
+EndoWrist·기구·부속,2,Break,2002,0,False
+EndoWrist·기구·부속,2,Break,2003,0,False
+EndoWrist·기구·부속,2,Break,2004,9,False
+EndoWrist·기구·부속,2,Break,2005,2,False
+EndoWrist·기구·부속,2,Break,2006,0,False
+EndoWrist·기구·부속,2,Break,2007,9,False
+EndoWrist·기구·부속,2,Break,2008,16,False
+EndoWrist·기구·부속,2,Break,2009,93,False
+EndoWrist·기구·부속,2,Break,2010,166,False
+EndoWrist·기구·부속,2,Break,2011,88,False
+EndoWrist·기구·부속,2,Break,2012,491,False
+EndoWrist·기구·부속,2,Break,2013,2168,False
+EndoWrist·기구·부속,2,Break,2014,2472,False
+EndoWrist·기구·부속,2,Break,2015,583,False
+EndoWrist·기구·부속,2,Break,2016,305,False
+EndoWrist·기구·부속,2,Break,2017,378,False
+EndoWrist·기구·부속,2,Break,2018,272,False
+EndoWrist·기구·부속,2,Break,2019,322,False
+EndoWrist·기구·부속,2,Break,2020,482,False
+EndoWrist·기구·부속,2,Break,2021,105,False
+EndoWrist·기구·부속,2,Break,2022,116,False
+EndoWrist·기구·부속,2,Break,2023,628,False
+EndoWrist·기구·부속,2,Break,2024,791,False
+EndoWrist·기구·부속,2,Break,2025,1446,False
+EndoWrist·기구·부속,2,Break,2026,1703,True
+EndoWrist·기구·부속,3,Material Frayed,2000,0,False
+EndoWrist·기구·부속,3,Material Frayed,2001,0,False
+EndoWrist·기구·부속,3,Material Frayed,2002,0,False
+EndoWrist·기구·부속,3,Material Frayed,2003,0,False
+EndoWrist·기구·부속,3,Material Frayed,2004,0,False
+EndoWrist·기구·부속,3,Material Frayed,2005,0,False
+EndoWrist·기구·부속,3,Material Frayed,2006,0,False
+EndoWrist·기구·부속,3,Material Frayed,2007,1,False
+EndoWrist·기구·부속,3,Material Frayed,2008,1,False
+EndoWrist·기구·부속,3,Material Frayed,2009,3,False
+EndoWrist·기구·부속,3,Material Frayed,2010,4,False
+EndoWrist·기구·부속,3,Material Frayed,2011,0,False
+EndoWrist·기구·부속,3,Material Frayed,2012,117,False
+EndoWrist·기구·부속,3,Material Frayed,2013,454,False
+EndoWrist·기구·부속,3,Material Frayed,2014,788,False
+EndoWrist·기구·부속,3,Material Frayed,2015,60,False
+EndoWrist·기구·부속,3,Material Frayed,2016,13,False
+EndoWrist·기구·부속,3,Material Frayed,2017,2,False
+EndoWrist·기구·부속,3,Material Frayed,2018,2,False
+EndoWrist·기구·부속,3,Material Frayed,2019,4,False
+EndoWrist·기구·부속,3,Material Frayed,2020,4,False
+EndoWrist·기구·부속,3,Material Frayed,2021,19,False
+EndoWrist·기구·부속,3,Material Frayed,2022,64,False
+EndoWrist·기구·부속,3,Material Frayed,2023,101,False
+EndoWrist·기구·부속,3,Material Frayed,2024,54,False
+EndoWrist·기구·부속,3,Material Frayed,2025,5027,False
+EndoWrist·기구·부속,3,Material Frayed,2026,4995,True
+EndoWrist·기구·부속,4,Material Fragmentation,2000,0,False
+EndoWrist·기구·부속,4,Material Fragmentation,2001,0,False
+EndoWrist·기구·부속,4,Material Fragmentation,2002,0,False
+EndoWrist·기구·부속,4,Material Fragmentation,2003,0,False
+EndoWrist·기구·부속,4,Material Fragmentation,2004,0,False
+EndoWrist·기구·부속,4,Material Fragmentation,2005,1,False
+EndoWrist·기구·부속,4,Material Fragmentation,2006,0,False
+EndoWrist·기구·부속,4,Material Fragmentation,2007,0,False
+EndoWrist·기구·부속,4,Material Fragmentation,2008,0,False
+EndoWrist·기구·부속,4,Material Fragmentation,2009,2,False
+EndoWrist·기구·부속,4,Material Fragmentation,2010,7,False
+EndoWrist·기구·부속,4,Material Fragmentation,2011,0,False
+EndoWrist·기구·부속,4,Material Fragmentation,2012,10,False
+EndoWrist·기구·부속,4,Material Fragmentation,2013,9,False
+EndoWrist·기구·부속,4,Material Fragmentation,2014,7,False
+EndoWrist·기구·부속,4,Material Fragmentation,2015,9,False
+EndoWrist·기구·부속,4,Material Fragmentation,2016,10,False
+EndoWrist·기구·부속,4,Material Fragmentation,2017,3,False
+EndoWrist·기구·부속,4,Material Fragmentation,2018,6,False
+EndoWrist·기구·부속,4,Material Fragmentation,2019,42,False
+EndoWrist·기구·부속,4,Material Fragmentation,2020,26,False
+EndoWrist·기구·부속,4,Material Fragmentation,2021,20,False
+EndoWrist·기구·부속,4,Material Fragmentation,2022,187,False
+EndoWrist·기구·부속,4,Material Fragmentation,2023,638,False
+EndoWrist·기구·부속,4,Material Fragmentation,2024,2533,False
+EndoWrist·기구·부속,4,Material Fragmentation,2025,3556,False
+EndoWrist·기구·부속,4,Material Fragmentation,2026,535,True
+EndoWrist·기구·부속,5,Difficult to Open or Close,2000,0,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2001,0,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2002,0,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2003,0,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2004,0,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2005,0,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2006,0,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2007,0,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2008,2,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2009,2,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2010,3,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2011,1,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2012,30,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2013,149,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2014,132,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2015,20,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2016,18,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2017,33,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2018,24,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2019,16,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2020,97,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2021,77,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2022,310,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2023,976,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2024,1042,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2025,1635,False
+EndoWrist·기구·부속,5,Difficult to Open or Close,2026,1576,True
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2000,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2001,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2002,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2003,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2004,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2005,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2006,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2007,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2008,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2009,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2010,1,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2011,1,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2012,0,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2013,25,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2014,12,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2015,7,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2016,8,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2017,2,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2018,32,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2019,100,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2020,120,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2021,421,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2022,572,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2023,1105,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2024,755,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2025,890,False
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,2026,808,True
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2000,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2001,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2002,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2003,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2004,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2005,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2006,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2007,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2008,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2009,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2010,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2011,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2012,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2013,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2014,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2015,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2016,1,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2017,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2018,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2019,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2020,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2021,0,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2022,39,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2023,138,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2024,60,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2025,1066,False
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2026,1224,True
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2000,0,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2001,0,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2002,0,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2003,1,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2004,2,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2005,5,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2006,0,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2007,0,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2008,1,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2009,4,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2010,11,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2011,2,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2012,7,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2013,22,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2014,10,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2015,2,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2016,3,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2017,1,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2018,2,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2019,2,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2020,67,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2021,53,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2022,195,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2023,468,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2024,642,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2025,523,False
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2026,471,True
+EndoWrist·기구·부속,9,Unintended Movement,2000,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2001,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2002,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2003,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2004,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2005,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2006,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2007,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2008,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2009,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2010,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2011,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2012,4,False
+EndoWrist·기구·부속,9,Unintended Movement,2013,6,False
+EndoWrist·기구·부속,9,Unintended Movement,2014,14,False
+EndoWrist·기구·부속,9,Unintended Movement,2015,1,False
+EndoWrist·기구·부속,9,Unintended Movement,2016,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2017,1,False
+EndoWrist·기구·부속,9,Unintended Movement,2018,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2019,1,False
+EndoWrist·기구·부속,9,Unintended Movement,2020,0,False
+EndoWrist·기구·부속,9,Unintended Movement,2021,13,False
+EndoWrist·기구·부속,9,Unintended Movement,2022,25,False
+EndoWrist·기구·부속,9,Unintended Movement,2023,92,False
+EndoWrist·기구·부속,9,Unintended Movement,2024,176,False
+EndoWrist·기구·부속,9,Unintended Movement,2025,976,False
+EndoWrist·기구·부속,9,Unintended Movement,2026,1019,True
+EndoWrist·기구·부속,10,Unintended System Motion,2000,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2001,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2002,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2003,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2004,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2005,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2006,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2007,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2008,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2009,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2010,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2011,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2012,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2013,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2014,2,False
+EndoWrist·기구·부속,10,Unintended System Motion,2015,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2016,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2017,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2018,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2019,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2020,0,False
+EndoWrist·기구·부속,10,Unintended System Motion,2021,20,False
+EndoWrist·기구·부속,10,Unintended System Motion,2022,124,False
+EndoWrist·기구·부속,10,Unintended System Motion,2023,297,False
+EndoWrist·기구·부속,10,Unintended System Motion,2024,277,False
+EndoWrist·기구·부속,10,Unintended System Motion,2025,417,False
+EndoWrist·기구·부속,10,Unintended System Motion,2026,412,True
+복수 표기,1,"Material Split, Cut or Torn",2000,0,False
+복수 표기,1,"Material Split, Cut or Torn",2001,0,False
+복수 표기,1,"Material Split, Cut or Torn",2002,0,False
+복수 표기,1,"Material Split, Cut or Torn",2003,0,False
+복수 표기,1,"Material Split, Cut or Torn",2004,0,False
+복수 표기,1,"Material Split, Cut or Torn",2005,0,False
+복수 표기,1,"Material Split, Cut or Torn",2006,0,False
+복수 표기,1,"Material Split, Cut or Torn",2007,0,False
+복수 표기,1,"Material Split, Cut or Torn",2008,0,False
+복수 표기,1,"Material Split, Cut or Torn",2009,0,False
+복수 표기,1,"Material Split, Cut or Torn",2010,0,False
+복수 표기,1,"Material Split, Cut or Torn",2011,0,False
+복수 표기,1,"Material Split, Cut or Torn",2012,0,False
+복수 표기,1,"Material Split, Cut or Torn",2013,0,False
+복수 표기,1,"Material Split, Cut or Torn",2014,0,False
+복수 표기,1,"Material Split, Cut or Torn",2015,0,False
+복수 표기,1,"Material Split, Cut or Torn",2016,0,False
+복수 표기,1,"Material Split, Cut or Torn",2017,0,False
+복수 표기,1,"Material Split, Cut or Torn",2018,0,False
+복수 표기,1,"Material Split, Cut or Torn",2019,0,False
+복수 표기,1,"Material Split, Cut or Torn",2020,5,False
+복수 표기,1,"Material Split, Cut or Torn",2021,33,False
+복수 표기,1,"Material Split, Cut or Torn",2022,22,False
+복수 표기,1,"Material Split, Cut or Torn",2023,22,False
+복수 표기,1,"Material Split, Cut or Torn",2024,3,False
+복수 표기,1,"Material Split, Cut or Torn",2025,298,False
+복수 표기,1,"Material Split, Cut or Torn",2026,216,True
+복수 표기,2,Break,2000,0,False
+복수 표기,2,Break,2001,0,False
+복수 표기,2,Break,2002,0,False
+복수 표기,2,Break,2003,0,False
+복수 표기,2,Break,2004,0,False
+복수 표기,2,Break,2005,0,False
+복수 표기,2,Break,2006,0,False
+복수 표기,2,Break,2007,0,False
+복수 표기,2,Break,2008,0,False
+복수 표기,2,Break,2009,0,False
+복수 표기,2,Break,2010,0,False
+복수 표기,2,Break,2011,0,False
+복수 표기,2,Break,2012,0,False
+복수 표기,2,Break,2013,0,False
+복수 표기,2,Break,2014,0,False
+복수 표기,2,Break,2015,0,False
+복수 표기,2,Break,2016,0,False
+복수 표기,2,Break,2017,4,False
+복수 표기,2,Break,2018,120,False
+복수 표기,2,Break,2019,59,False
+복수 표기,2,Break,2020,51,False
+복수 표기,2,Break,2021,14,False
+복수 표기,2,Break,2022,5,False
+복수 표기,2,Break,2023,49,False
+복수 표기,2,Break,2024,5,False
+복수 표기,2,Break,2025,10,False
+복수 표기,2,Break,2026,2,True
+복수 표기,3,Detachment of Device or Device Component,2000,0,False
+복수 표기,3,Detachment of Device or Device Component,2001,0,False
+복수 표기,3,Detachment of Device or Device Component,2002,0,False
+복수 표기,3,Detachment of Device or Device Component,2003,0,False
+복수 표기,3,Detachment of Device or Device Component,2004,0,False
+복수 표기,3,Detachment of Device or Device Component,2005,0,False
+복수 표기,3,Detachment of Device or Device Component,2006,0,False
+복수 표기,3,Detachment of Device or Device Component,2007,0,False
+복수 표기,3,Detachment of Device or Device Component,2008,0,False
+복수 표기,3,Detachment of Device or Device Component,2009,0,False
+복수 표기,3,Detachment of Device or Device Component,2010,0,False
+복수 표기,3,Detachment of Device or Device Component,2011,0,False
+복수 표기,3,Detachment of Device or Device Component,2012,0,False
+복수 표기,3,Detachment of Device or Device Component,2013,0,False
+복수 표기,3,Detachment of Device or Device Component,2014,0,False
+복수 표기,3,Detachment of Device or Device Component,2015,0,False
+복수 표기,3,Detachment of Device or Device Component,2016,0,False
+복수 표기,3,Detachment of Device or Device Component,2017,0,False
+복수 표기,3,Detachment of Device or Device Component,2018,13,False
+복수 표기,3,Detachment of Device or Device Component,2019,17,False
+복수 표기,3,Detachment of Device or Device Component,2020,18,False
+복수 표기,3,Detachment of Device or Device Component,2021,57,False
+복수 표기,3,Detachment of Device or Device Component,2022,34,False
+복수 표기,3,Detachment of Device or Device Component,2023,52,False
+복수 표기,3,Detachment of Device or Device Component,2024,4,False
+복수 표기,3,Detachment of Device or Device Component,2025,7,False
+복수 표기,3,Detachment of Device or Device Component,2026,5,True
+복수 표기,4,Thermal Decomposition of Device,2000,0,False
+복수 표기,4,Thermal Decomposition of Device,2001,0,False
+복수 표기,4,Thermal Decomposition of Device,2002,0,False
+복수 표기,4,Thermal Decomposition of Device,2003,0,False
+복수 표기,4,Thermal Decomposition of Device,2004,0,False
+복수 표기,4,Thermal Decomposition of Device,2005,0,False
+복수 표기,4,Thermal Decomposition of Device,2006,0,False
+복수 표기,4,Thermal Decomposition of Device,2007,0,False
+복수 표기,4,Thermal Decomposition of Device,2008,0,False
+복수 표기,4,Thermal Decomposition of Device,2009,0,False
+복수 표기,4,Thermal Decomposition of Device,2010,0,False
+복수 표기,4,Thermal Decomposition of Device,2011,0,False
+복수 표기,4,Thermal Decomposition of Device,2012,0,False
+복수 표기,4,Thermal Decomposition of Device,2013,0,False
+복수 표기,4,Thermal Decomposition of Device,2014,0,False
+복수 표기,4,Thermal Decomposition of Device,2015,0,False
+복수 표기,4,Thermal Decomposition of Device,2016,0,False
+복수 표기,4,Thermal Decomposition of Device,2017,0,False
+복수 표기,4,Thermal Decomposition of Device,2018,0,False
+복수 표기,4,Thermal Decomposition of Device,2019,2,False
+복수 표기,4,Thermal Decomposition of Device,2020,33,False
+복수 표기,4,Thermal Decomposition of Device,2021,16,False
+복수 표기,4,Thermal Decomposition of Device,2022,23,False
+복수 표기,4,Thermal Decomposition of Device,2023,33,False
+복수 표기,4,Thermal Decomposition of Device,2024,14,False
+복수 표기,4,Thermal Decomposition of Device,2025,9,False
+복수 표기,4,Thermal Decomposition of Device,2026,2,True
+복수 표기,5,Arcing,2000,0,False
+복수 표기,5,Arcing,2001,0,False
+복수 표기,5,Arcing,2002,0,False
+복수 표기,5,Arcing,2003,0,False
+복수 표기,5,Arcing,2004,0,False
+복수 표기,5,Arcing,2005,0,False
+복수 표기,5,Arcing,2006,0,False
+복수 표기,5,Arcing,2007,0,False
+복수 표기,5,Arcing,2008,0,False
+복수 표기,5,Arcing,2009,0,False
+복수 표기,5,Arcing,2010,0,False
+복수 표기,5,Arcing,2011,0,False
+복수 표기,5,Arcing,2012,0,False
+복수 표기,5,Arcing,2013,1,False
+복수 표기,5,Arcing,2014,0,False
+복수 표기,5,Arcing,2015,0,False
+복수 표기,5,Arcing,2016,0,False
+복수 표기,5,Arcing,2017,0,False
+복수 표기,5,Arcing,2018,13,False
+복수 표기,5,Arcing,2019,14,False
+복수 표기,5,Arcing,2020,22,False
+복수 표기,5,Arcing,2021,19,False
+복수 표기,5,Arcing,2022,17,False
+복수 표기,5,Arcing,2023,14,False
+복수 표기,5,Arcing,2024,9,False
+복수 표기,5,Arcing,2025,9,False
+복수 표기,5,Arcing,2026,5,True
+복수 표기,6,Material Fragmentation,2000,0,False
+복수 표기,6,Material Fragmentation,2001,0,False
+복수 표기,6,Material Fragmentation,2002,0,False
+복수 표기,6,Material Fragmentation,2003,0,False
+복수 표기,6,Material Fragmentation,2004,0,False
+복수 표기,6,Material Fragmentation,2005,0,False
+복수 표기,6,Material Fragmentation,2006,0,False
+복수 표기,6,Material Fragmentation,2007,0,False
+복수 표기,6,Material Fragmentation,2008,0,False
+복수 표기,6,Material Fragmentation,2009,0,False
+복수 표기,6,Material Fragmentation,2010,0,False
+복수 표기,6,Material Fragmentation,2011,0,False
+복수 표기,6,Material Fragmentation,2012,0,False
+복수 표기,6,Material Fragmentation,2013,0,False
+복수 표기,6,Material Fragmentation,2014,0,False
+복수 표기,6,Material Fragmentation,2015,0,False
+복수 표기,6,Material Fragmentation,2016,0,False
+복수 표기,6,Material Fragmentation,2017,0,False
+복수 표기,6,Material Fragmentation,2018,2,False
+복수 표기,6,Material Fragmentation,2019,2,False
+복수 표기,6,Material Fragmentation,2020,5,False
+복수 표기,6,Material Fragmentation,2021,2,False
+복수 표기,6,Material Fragmentation,2022,12,False
+복수 표기,6,Material Fragmentation,2023,22,False
+복수 표기,6,Material Fragmentation,2024,22,False
+복수 표기,6,Material Fragmentation,2025,35,False
+복수 표기,6,Material Fragmentation,2026,2,True
+복수 표기,7,Difficult to Open or Close,2000,0,False
+복수 표기,7,Difficult to Open or Close,2001,0,False
+복수 표기,7,Difficult to Open or Close,2002,0,False
+복수 표기,7,Difficult to Open or Close,2003,0,False
+복수 표기,7,Difficult to Open or Close,2004,0,False
+복수 표기,7,Difficult to Open or Close,2005,0,False
+복수 표기,7,Difficult to Open or Close,2006,0,False
+복수 표기,7,Difficult to Open or Close,2007,0,False
+복수 표기,7,Difficult to Open or Close,2008,0,False
+복수 표기,7,Difficult to Open or Close,2009,0,False
+복수 표기,7,Difficult to Open or Close,2010,0,False
+복수 표기,7,Difficult to Open or Close,2011,0,False
+복수 표기,7,Difficult to Open or Close,2012,0,False
+복수 표기,7,Difficult to Open or Close,2013,0,False
+복수 표기,7,Difficult to Open or Close,2014,0,False
+복수 표기,7,Difficult to Open or Close,2015,0,False
+복수 표기,7,Difficult to Open or Close,2016,0,False
+복수 표기,7,Difficult to Open or Close,2017,0,False
+복수 표기,7,Difficult to Open or Close,2018,5,False
+복수 표기,7,Difficult to Open or Close,2019,2,False
+복수 표기,7,Difficult to Open or Close,2020,12,False
+복수 표기,7,Difficult to Open or Close,2021,5,False
+복수 표기,7,Difficult to Open or Close,2022,10,False
+복수 표기,7,Difficult to Open or Close,2023,30,False
+복수 표기,7,Difficult to Open or Close,2024,4,False
+복수 표기,7,Difficult to Open or Close,2025,5,False
+복수 표기,7,Difficult to Open or Close,2026,10,True
+복수 표기,8,Failure to Deliver Energy,2000,0,False
+복수 표기,8,Failure to Deliver Energy,2001,0,False
+복수 표기,8,Failure to Deliver Energy,2002,0,False
+복수 표기,8,Failure to Deliver Energy,2003,0,False
+복수 표기,8,Failure to Deliver Energy,2004,0,False
+복수 표기,8,Failure to Deliver Energy,2005,0,False
+복수 표기,8,Failure to Deliver Energy,2006,0,False
+복수 표기,8,Failure to Deliver Energy,2007,0,False
+복수 표기,8,Failure to Deliver Energy,2008,0,False
+복수 표기,8,Failure to Deliver Energy,2009,0,False
+복수 표기,8,Failure to Deliver Energy,2010,0,False
+복수 표기,8,Failure to Deliver Energy,2011,0,False
+복수 표기,8,Failure to Deliver Energy,2012,0,False
+복수 표기,8,Failure to Deliver Energy,2013,0,False
+복수 표기,8,Failure to Deliver Energy,2014,0,False
+복수 표기,8,Failure to Deliver Energy,2015,0,False
+복수 표기,8,Failure to Deliver Energy,2016,0,False
+복수 표기,8,Failure to Deliver Energy,2017,0,False
+복수 표기,8,Failure to Deliver Energy,2018,19,False
+복수 표기,8,Failure to Deliver Energy,2019,22,False
+복수 표기,8,Failure to Deliver Energy,2020,15,False
+복수 표기,8,Failure to Deliver Energy,2021,4,False
+복수 표기,8,Failure to Deliver Energy,2022,1,False
+복수 표기,8,Failure to Deliver Energy,2023,9,False
+복수 표기,8,Failure to Deliver Energy,2024,0,False
+복수 표기,8,Failure to Deliver Energy,2025,0,False
+복수 표기,8,Failure to Deliver Energy,2026,0,True
+복수 표기,9,Unintended System Motion,2000,0,False
+복수 표기,9,Unintended System Motion,2001,0,False
+복수 표기,9,Unintended System Motion,2002,0,False
+복수 표기,9,Unintended System Motion,2003,0,False
+복수 표기,9,Unintended System Motion,2004,0,False
+복수 표기,9,Unintended System Motion,2005,0,False
+복수 표기,9,Unintended System Motion,2006,0,False
+복수 표기,9,Unintended System Motion,2007,0,False
+복수 표기,9,Unintended System Motion,2008,0,False
+복수 표기,9,Unintended System Motion,2009,0,False
+복수 표기,9,Unintended System Motion,2010,0,False
+복수 표기,9,Unintended System Motion,2011,0,False
+복수 표기,9,Unintended System Motion,2012,0,False
+복수 표기,9,Unintended System Motion,2013,0,False
+복수 표기,9,Unintended System Motion,2014,0,False
+복수 표기,9,Unintended System Motion,2015,0,False
+복수 표기,9,Unintended System Motion,2016,0,False
+복수 표기,9,Unintended System Motion,2017,0,False
+복수 표기,9,Unintended System Motion,2018,0,False
+복수 표기,9,Unintended System Motion,2019,0,False
+복수 표기,9,Unintended System Motion,2020,0,False
+복수 표기,9,Unintended System Motion,2021,0,False
+복수 표기,9,Unintended System Motion,2022,11,False
+복수 표기,9,Unintended System Motion,2023,37,False
+복수 표기,9,Unintended System Motion,2024,2,False
+복수 표기,9,Unintended System Motion,2025,0,False
+복수 표기,9,Unintended System Motion,2026,0,True
+복수 표기,10,No Apparent Adverse Event,2000,0,False
+복수 표기,10,No Apparent Adverse Event,2001,0,False
+복수 표기,10,No Apparent Adverse Event,2002,0,False
+복수 표기,10,No Apparent Adverse Event,2003,0,False
+복수 표기,10,No Apparent Adverse Event,2004,0,False
+복수 표기,10,No Apparent Adverse Event,2005,0,False
+복수 표기,10,No Apparent Adverse Event,2006,0,False
+복수 표기,10,No Apparent Adverse Event,2007,0,False
+복수 표기,10,No Apparent Adverse Event,2008,0,False
+복수 표기,10,No Apparent Adverse Event,2009,0,False
+복수 표기,10,No Apparent Adverse Event,2010,0,False
+복수 표기,10,No Apparent Adverse Event,2011,0,False
+복수 표기,10,No Apparent Adverse Event,2012,0,False
+복수 표기,10,No Apparent Adverse Event,2013,0,False
+복수 표기,10,No Apparent Adverse Event,2014,0,False
+복수 표기,10,No Apparent Adverse Event,2015,0,False
+복수 표기,10,No Apparent Adverse Event,2016,0,False
+복수 표기,10,No Apparent Adverse Event,2017,0,False
+복수 표기,10,No Apparent Adverse Event,2018,0,False
+복수 표기,10,No Apparent Adverse Event,2019,0,False
+복수 표기,10,No Apparent Adverse Event,2020,1,False
+복수 표기,10,No Apparent Adverse Event,2021,0,False
+복수 표기,10,No Apparent Adverse Event,2022,2,False
+복수 표기,10,No Apparent Adverse Event,2023,20,False
+복수 표기,10,No Apparent Adverse Event,2024,0,False
+복수 표기,10,No Apparent Adverse Event,2025,12,False
+복수 표기,10,No Apparent Adverse Event,2026,7,True
+브랜드명 없음,1,Detachment of Device or Device Component,2000,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2001,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2002,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2003,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2004,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2005,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2006,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2007,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2008,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2009,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2010,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2011,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2012,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2013,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2014,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2015,1,False
+브랜드명 없음,1,Detachment of Device or Device Component,2016,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2017,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2018,0,False
+브랜드명 없음,1,Detachment of Device or Device Component,2019,48,False
+브랜드명 없음,1,Detachment of Device or Device Component,2020,11,False
+브랜드명 없음,1,Detachment of Device or Device Component,2021,16,False
+브랜드명 없음,1,Detachment of Device or Device Component,2022,201,False
+브랜드명 없음,1,Detachment of Device or Device Component,2023,573,False
+브랜드명 없음,1,Detachment of Device or Device Component,2024,222,False
+브랜드명 없음,1,Detachment of Device or Device Component,2025,101,False
+브랜드명 없음,1,Detachment of Device or Device Component,2026,181,True
+브랜드명 없음,2,Break,2000,0,False
+브랜드명 없음,2,Break,2001,0,False
+브랜드명 없음,2,Break,2002,0,False
+브랜드명 없음,2,Break,2003,0,False
+브랜드명 없음,2,Break,2004,0,False
+브랜드명 없음,2,Break,2005,0,False
+브랜드명 없음,2,Break,2006,0,False
+브랜드명 없음,2,Break,2007,0,False
+브랜드명 없음,2,Break,2008,0,False
+브랜드명 없음,2,Break,2009,1,False
+브랜드명 없음,2,Break,2010,1,False
+브랜드명 없음,2,Break,2011,0,False
+브랜드명 없음,2,Break,2012,0,False
+브랜드명 없음,2,Break,2013,0,False
+브랜드명 없음,2,Break,2014,0,False
+브랜드명 없음,2,Break,2015,2,False
+브랜드명 없음,2,Break,2016,2,False
+브랜드명 없음,2,Break,2017,2,False
+브랜드명 없음,2,Break,2018,0,False
+브랜드명 없음,2,Break,2019,19,False
+브랜드명 없음,2,Break,2020,11,False
+브랜드명 없음,2,Break,2021,3,False
+브랜드명 없음,2,Break,2022,10,False
+브랜드명 없음,2,Break,2023,240,False
+브랜드명 없음,2,Break,2024,117,False
+브랜드명 없음,2,Break,2025,274,False
+브랜드명 없음,2,Break,2026,452,True
+브랜드명 없음,3,Image Orientation Incorrect,2000,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2001,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2002,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2003,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2004,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2005,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2006,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2007,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2008,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2009,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2010,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2011,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2012,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2013,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2014,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2015,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2016,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2017,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2018,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2019,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2020,1,False
+브랜드명 없음,3,Image Orientation Incorrect,2021,0,False
+브랜드명 없음,3,Image Orientation Incorrect,2022,15,False
+브랜드명 없음,3,Image Orientation Incorrect,2023,84,False
+브랜드명 없음,3,Image Orientation Incorrect,2024,106,False
+브랜드명 없음,3,Image Orientation Incorrect,2025,222,False
+브랜드명 없음,3,Image Orientation Incorrect,2026,159,True
+브랜드명 없음,4,No Device Output,2000,0,False
+브랜드명 없음,4,No Device Output,2001,0,False
+브랜드명 없음,4,No Device Output,2002,0,False
+브랜드명 없음,4,No Device Output,2003,0,False
+브랜드명 없음,4,No Device Output,2004,0,False
+브랜드명 없음,4,No Device Output,2005,0,False
+브랜드명 없음,4,No Device Output,2006,0,False
+브랜드명 없음,4,No Device Output,2007,0,False
+브랜드명 없음,4,No Device Output,2008,0,False
+브랜드명 없음,4,No Device Output,2009,0,False
+브랜드명 없음,4,No Device Output,2010,0,False
+브랜드명 없음,4,No Device Output,2011,0,False
+브랜드명 없음,4,No Device Output,2012,0,False
+브랜드명 없음,4,No Device Output,2013,0,False
+브랜드명 없음,4,No Device Output,2014,0,False
+브랜드명 없음,4,No Device Output,2015,0,False
+브랜드명 없음,4,No Device Output,2016,0,False
+브랜드명 없음,4,No Device Output,2017,0,False
+브랜드명 없음,4,No Device Output,2018,0,False
+브랜드명 없음,4,No Device Output,2019,0,False
+브랜드명 없음,4,No Device Output,2020,0,False
+브랜드명 없음,4,No Device Output,2021,0,False
+브랜드명 없음,4,No Device Output,2022,4,False
+브랜드명 없음,4,No Device Output,2023,40,False
+브랜드명 없음,4,No Device Output,2024,34,False
+브랜드명 없음,4,No Device Output,2025,83,False
+브랜드명 없음,4,No Device Output,2026,205,True
+브랜드명 없음,5,"Material Split, Cut or Torn",2000,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2001,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2002,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2003,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2004,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2005,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2006,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2007,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2008,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2009,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2010,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2011,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2012,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2013,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2014,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2015,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2016,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2017,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2018,0,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2019,4,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2020,1,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2021,3,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2022,21,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2023,35,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2024,64,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2025,75,False
+브랜드명 없음,5,"Material Split, Cut or Torn",2026,112,True
+브랜드명 없음,6,Material Fragmentation,2000,0,False
+브랜드명 없음,6,Material Fragmentation,2001,0,False
+브랜드명 없음,6,Material Fragmentation,2002,0,False
+브랜드명 없음,6,Material Fragmentation,2003,0,False
+브랜드명 없음,6,Material Fragmentation,2004,0,False
+브랜드명 없음,6,Material Fragmentation,2005,0,False
+브랜드명 없음,6,Material Fragmentation,2006,0,False
+브랜드명 없음,6,Material Fragmentation,2007,0,False
+브랜드명 없음,6,Material Fragmentation,2008,0,False
+브랜드명 없음,6,Material Fragmentation,2009,0,False
+브랜드명 없음,6,Material Fragmentation,2010,1,False
+브랜드명 없음,6,Material Fragmentation,2011,0,False
+브랜드명 없음,6,Material Fragmentation,2012,0,False
+브랜드명 없음,6,Material Fragmentation,2013,0,False
+브랜드명 없음,6,Material Fragmentation,2014,0,False
+브랜드명 없음,6,Material Fragmentation,2015,1,False
+브랜드명 없음,6,Material Fragmentation,2016,0,False
+브랜드명 없음,6,Material Fragmentation,2017,0,False
+브랜드명 없음,6,Material Fragmentation,2018,0,False
+브랜드명 없음,6,Material Fragmentation,2019,5,False
+브랜드명 없음,6,Material Fragmentation,2020,3,False
+브랜드명 없음,6,Material Fragmentation,2021,0,False
+브랜드명 없음,6,Material Fragmentation,2022,18,False
+브랜드명 없음,6,Material Fragmentation,2023,18,False
+브랜드명 없음,6,Material Fragmentation,2024,58,False
+브랜드명 없음,6,Material Fragmentation,2025,26,False
+브랜드명 없음,6,Material Fragmentation,2026,25,True
+브랜드명 없음,7,Output Problem,2000,0,False
+브랜드명 없음,7,Output Problem,2001,0,False
+브랜드명 없음,7,Output Problem,2002,0,False
+브랜드명 없음,7,Output Problem,2003,0,False
+브랜드명 없음,7,Output Problem,2004,0,False
+브랜드명 없음,7,Output Problem,2005,0,False
+브랜드명 없음,7,Output Problem,2006,0,False
+브랜드명 없음,7,Output Problem,2007,0,False
+브랜드명 없음,7,Output Problem,2008,0,False
+브랜드명 없음,7,Output Problem,2009,0,False
+브랜드명 없음,7,Output Problem,2010,0,False
+브랜드명 없음,7,Output Problem,2011,0,False
+브랜드명 없음,7,Output Problem,2012,0,False
+브랜드명 없음,7,Output Problem,2013,0,False
+브랜드명 없음,7,Output Problem,2014,0,False
+브랜드명 없음,7,Output Problem,2015,0,False
+브랜드명 없음,7,Output Problem,2016,0,False
+브랜드명 없음,7,Output Problem,2017,0,False
+브랜드명 없음,7,Output Problem,2018,0,False
+브랜드명 없음,7,Output Problem,2019,0,False
+브랜드명 없음,7,Output Problem,2020,0,False
+브랜드명 없음,7,Output Problem,2021,1,False
+브랜드명 없음,7,Output Problem,2022,0,False
+브랜드명 없음,7,Output Problem,2023,12,False
+브랜드명 없음,7,Output Problem,2024,16,False
+브랜드명 없음,7,Output Problem,2025,39,False
+브랜드명 없음,7,Output Problem,2026,82,True
+브랜드명 없음,8,Material Separation,2000,0,False
+브랜드명 없음,8,Material Separation,2001,0,False
+브랜드명 없음,8,Material Separation,2002,0,False
+브랜드명 없음,8,Material Separation,2003,0,False
+브랜드명 없음,8,Material Separation,2004,0,False
+브랜드명 없음,8,Material Separation,2005,0,False
+브랜드명 없음,8,Material Separation,2006,0,False
+브랜드명 없음,8,Material Separation,2007,0,False
+브랜드명 없음,8,Material Separation,2008,0,False
+브랜드명 없음,8,Material Separation,2009,0,False
+브랜드명 없음,8,Material Separation,2010,0,False
+브랜드명 없음,8,Material Separation,2011,0,False
+브랜드명 없음,8,Material Separation,2012,0,False
+브랜드명 없음,8,Material Separation,2013,0,False
+브랜드명 없음,8,Material Separation,2014,0,False
+브랜드명 없음,8,Material Separation,2015,0,False
+브랜드명 없음,8,Material Separation,2016,0,False
+브랜드명 없음,8,Material Separation,2017,0,False
+브랜드명 없음,8,Material Separation,2018,0,False
+브랜드명 없음,8,Material Separation,2019,0,False
+브랜드명 없음,8,Material Separation,2020,1,False
+브랜드명 없음,8,Material Separation,2021,3,False
+브랜드명 없음,8,Material Separation,2022,21,False
+브랜드명 없음,8,Material Separation,2023,26,False
+브랜드명 없음,8,Material Separation,2024,15,False
+브랜드명 없음,8,Material Separation,2025,37,False
+브랜드명 없음,8,Material Separation,2026,11,True
+브랜드명 없음,9,Thermal Decomposition of Device,2000,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2001,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2002,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2003,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2004,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2005,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2006,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2007,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2008,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2009,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2010,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2011,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2012,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2013,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2014,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2015,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2016,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2017,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2018,0,False
+브랜드명 없음,9,Thermal Decomposition of Device,2019,1,False
+브랜드명 없음,9,Thermal Decomposition of Device,2020,1,False
+브랜드명 없음,9,Thermal Decomposition of Device,2021,1,False
+브랜드명 없음,9,Thermal Decomposition of Device,2022,20,False
+브랜드명 없음,9,Thermal Decomposition of Device,2023,26,False
+브랜드명 없음,9,Thermal Decomposition of Device,2024,25,False
+브랜드명 없음,9,Thermal Decomposition of Device,2025,19,False
+브랜드명 없음,9,Thermal Decomposition of Device,2026,18,True
+브랜드명 없음,10,Unintended System Motion,2000,0,False
+브랜드명 없음,10,Unintended System Motion,2001,0,False
+브랜드명 없음,10,Unintended System Motion,2002,0,False
+브랜드명 없음,10,Unintended System Motion,2003,0,False
+브랜드명 없음,10,Unintended System Motion,2004,0,False
+브랜드명 없음,10,Unintended System Motion,2005,0,False
+브랜드명 없음,10,Unintended System Motion,2006,0,False
+브랜드명 없음,10,Unintended System Motion,2007,0,False
+브랜드명 없음,10,Unintended System Motion,2008,0,False
+브랜드명 없음,10,Unintended System Motion,2009,0,False
+브랜드명 없음,10,Unintended System Motion,2010,0,False
+브랜드명 없음,10,Unintended System Motion,2011,0,False
+브랜드명 없음,10,Unintended System Motion,2012,0,False
+브랜드명 없음,10,Unintended System Motion,2013,0,False
+브랜드명 없음,10,Unintended System Motion,2014,0,False
+브랜드명 없음,10,Unintended System Motion,2015,0,False
+브랜드명 없음,10,Unintended System Motion,2016,0,False
+브랜드명 없음,10,Unintended System Motion,2017,0,False
+브랜드명 없음,10,Unintended System Motion,2018,0,False
+브랜드명 없음,10,Unintended System Motion,2019,0,False
+브랜드명 없음,10,Unintended System Motion,2020,0,False
+브랜드명 없음,10,Unintended System Motion,2021,0,False
+브랜드명 없음,10,Unintended System Motion,2022,13,False
+브랜드명 없음,10,Unintended System Motion,2023,49,False
+브랜드명 없음,10,Unintended System Motion,2024,8,False
+브랜드명 없음,10,Unintended System Motion,2025,15,False
+브랜드명 없음,10,Unintended System Motion,2026,9,True
+미분류,1,Break,2000,0,False
+미분류,1,Break,2001,4,False
+미분류,1,Break,2002,1,False
+미분류,1,Break,2003,1,False
+미분류,1,Break,2004,1,False
+미분류,1,Break,2005,0,False
+미분류,1,Break,2006,0,False
+미분류,1,Break,2007,0,False
+미분류,1,Break,2008,1,False
+미분류,1,Break,2009,9,False
+미분류,1,Break,2010,55,False
+미분류,1,Break,2011,22,False
+미분류,1,Break,2012,52,False
+미분류,1,Break,2013,62,False
+미분류,1,Break,2014,57,False
+미분류,1,Break,2015,41,False
+미분류,1,Break,2016,101,False
+미분류,1,Break,2017,100,False
+미분류,1,Break,2018,25,False
+미분류,1,Break,2019,16,False
+미분류,1,Break,2020,12,False
+미분류,1,Break,2021,10,False
+미분류,1,Break,2022,2,False
+미분류,1,Break,2023,11,False
+미분류,1,Break,2024,24,False
+미분류,1,Break,2025,64,False
+미분류,1,Break,2026,54,True
+미분류,2,Difficult to Open or Close,2000,0,False
+미분류,2,Difficult to Open or Close,2001,0,False
+미분류,2,Difficult to Open or Close,2002,0,False
+미분류,2,Difficult to Open or Close,2003,0,False
+미분류,2,Difficult to Open or Close,2004,0,False
+미분류,2,Difficult to Open or Close,2005,0,False
+미분류,2,Difficult to Open or Close,2006,0,False
+미분류,2,Difficult to Open or Close,2007,0,False
+미분류,2,Difficult to Open or Close,2008,0,False
+미분류,2,Difficult to Open or Close,2009,1,False
+미분류,2,Difficult to Open or Close,2010,2,False
+미분류,2,Difficult to Open or Close,2011,1,False
+미분류,2,Difficult to Open or Close,2012,2,False
+미분류,2,Difficult to Open or Close,2013,1,False
+미분류,2,Difficult to Open or Close,2014,2,False
+미분류,2,Difficult to Open or Close,2015,1,False
+미분류,2,Difficult to Open or Close,2016,1,False
+미분류,2,Difficult to Open or Close,2017,0,False
+미분류,2,Difficult to Open or Close,2018,2,False
+미분류,2,Difficult to Open or Close,2019,2,False
+미분류,2,Difficult to Open or Close,2020,6,False
+미분류,2,Difficult to Open or Close,2021,10,False
+미분류,2,Difficult to Open or Close,2022,67,False
+미분류,2,Difficult to Open or Close,2023,55,False
+미분류,2,Difficult to Open or Close,2024,37,False
+미분류,2,Difficult to Open or Close,2025,82,False
+미분류,2,Difficult to Open or Close,2026,62,True
+미분류,3,Arcing,2000,0,False
+미분류,3,Arcing,2001,5,False
+미분류,3,Arcing,2002,34,False
+미분류,3,Arcing,2003,0,False
+미분류,3,Arcing,2004,0,False
+미분류,3,Arcing,2005,0,False
+미분류,3,Arcing,2006,0,False
+미분류,3,Arcing,2007,0,False
+미분류,3,Arcing,2008,4,False
+미분류,3,Arcing,2009,38,False
+미분류,3,Arcing,2010,39,False
+미분류,3,Arcing,2011,54,False
+미분류,3,Arcing,2012,48,False
+미분류,3,Arcing,2013,15,False
+미분류,3,Arcing,2014,6,False
+미분류,3,Arcing,2015,12,False
+미분류,3,Arcing,2016,18,False
+미분류,3,Arcing,2017,43,False
+미분류,3,Arcing,2018,4,False
+미분류,3,Arcing,2019,1,False
+미분류,3,Arcing,2020,2,False
+미분류,3,Arcing,2021,0,False
+미분류,3,Arcing,2022,1,False
+미분류,3,Arcing,2023,1,False
+미분류,3,Arcing,2024,0,False
+미분류,3,Arcing,2025,4,False
+미분류,3,Arcing,2026,2,True
+미분류,4,Detachment Of Device Component,2000,1,False
+미분류,4,Detachment Of Device Component,2001,10,False
+미분류,4,Detachment Of Device Component,2002,7,False
+미분류,4,Detachment Of Device Component,2003,1,False
+미분류,4,Detachment Of Device Component,2004,0,False
+미분류,4,Detachment Of Device Component,2005,0,False
+미분류,4,Detachment Of Device Component,2006,0,False
+미분류,4,Detachment Of Device Component,2007,0,False
+미분류,4,Detachment Of Device Component,2008,0,False
+미분류,4,Detachment Of Device Component,2009,4,False
+미분류,4,Detachment Of Device Component,2010,44,False
+미분류,4,Detachment Of Device Component,2011,14,False
+미분류,4,Detachment Of Device Component,2012,23,False
+미분류,4,Detachment Of Device Component,2013,41,False
+미분류,4,Detachment Of Device Component,2014,24,False
+미분류,4,Detachment Of Device Component,2015,12,False
+미분류,4,Detachment Of Device Component,2016,26,False
+미분류,4,Detachment Of Device Component,2017,39,False
+미분류,4,Detachment Of Device Component,2018,7,False
+미분류,4,Detachment Of Device Component,2019,0,False
+미분류,4,Detachment Of Device Component,2020,0,False
+미분류,4,Detachment Of Device Component,2021,0,False
+미분류,4,Detachment Of Device Component,2022,0,False
+미분류,4,Detachment Of Device Component,2023,0,False
+미분류,4,Detachment Of Device Component,2024,0,False
+미분류,4,Detachment Of Device Component,2025,0,False
+미분류,4,Detachment Of Device Component,2026,0,True
+미분류,5,Component Falling,2000,1,False
+미분류,5,Component Falling,2001,1,False
+미분류,5,Component Falling,2002,1,False
+미분류,5,Component Falling,2003,0,False
+미분류,5,Component Falling,2004,0,False
+미분류,5,Component Falling,2005,0,False
+미분류,5,Component Falling,2006,2,False
+미분류,5,Component Falling,2007,1,False
+미분류,5,Component Falling,2008,0,False
+미분류,5,Component Falling,2009,8,False
+미분류,5,Component Falling,2010,51,False
+미분류,5,Component Falling,2011,16,False
+미분류,5,Component Falling,2012,39,False
+미분류,5,Component Falling,2013,33,False
+미분류,5,Component Falling,2014,27,False
+미분류,5,Component Falling,2015,19,False
+미분류,5,Component Falling,2016,26,False
+미분류,5,Component Falling,2017,4,False
+미분류,5,Component Falling,2018,1,False
+미분류,5,Component Falling,2019,0,False
+미분류,5,Component Falling,2020,0,False
+미분류,5,Component Falling,2021,0,False
+미분류,5,Component Falling,2022,0,False
+미분류,5,Component Falling,2023,0,False
+미분류,5,Component Falling,2024,0,False
+미분류,5,Component Falling,2025,0,False
+미분류,5,Component Falling,2026,0,True
+미분류,6,Detachment of Device or Device Component,2000,0,False
+미분류,6,Detachment of Device or Device Component,2001,0,False
+미분류,6,Detachment of Device or Device Component,2002,0,False
+미분류,6,Detachment of Device or Device Component,2003,0,False
+미분류,6,Detachment of Device or Device Component,2004,0,False
+미분류,6,Detachment of Device or Device Component,2005,0,False
+미분류,6,Detachment of Device or Device Component,2006,0,False
+미분류,6,Detachment of Device or Device Component,2007,0,False
+미분류,6,Detachment of Device or Device Component,2008,0,False
+미분류,6,Detachment of Device or Device Component,2009,0,False
+미분류,6,Detachment of Device or Device Component,2010,0,False
+미분류,6,Detachment of Device or Device Component,2011,3,False
+미분류,6,Detachment of Device or Device Component,2012,0,False
+미분류,6,Detachment of Device or Device Component,2013,3,False
+미분류,6,Detachment of Device or Device Component,2014,1,False
+미분류,6,Detachment of Device or Device Component,2015,6,False
+미분류,6,Detachment of Device or Device Component,2016,2,False
+미분류,6,Detachment of Device or Device Component,2017,1,False
+미분류,6,Detachment of Device or Device Component,2018,2,False
+미분류,6,Detachment of Device or Device Component,2019,13,False
+미분류,6,Detachment of Device or Device Component,2020,12,False
+미분류,6,Detachment of Device or Device Component,2021,10,False
+미분류,6,Detachment of Device or Device Component,2022,24,False
+미분류,6,Detachment of Device or Device Component,2023,54,False
+미분류,6,Detachment of Device or Device Component,2024,21,False
+미분류,6,Detachment of Device or Device Component,2025,17,False
+미분류,6,Detachment of Device or Device Component,2026,24,True
+미분류,7,Unintended System Motion,2000,0,False
+미분류,7,Unintended System Motion,2001,0,False
+미분류,7,Unintended System Motion,2002,0,False
+미분류,7,Unintended System Motion,2003,0,False
+미분류,7,Unintended System Motion,2004,0,False
+미분류,7,Unintended System Motion,2005,0,False
+미분류,7,Unintended System Motion,2006,0,False
+미분류,7,Unintended System Motion,2007,0,False
+미분류,7,Unintended System Motion,2008,0,False
+미분류,7,Unintended System Motion,2009,0,False
+미분류,7,Unintended System Motion,2010,0,False
+미분류,7,Unintended System Motion,2011,0,False
+미분류,7,Unintended System Motion,2012,0,False
+미분류,7,Unintended System Motion,2013,0,False
+미분류,7,Unintended System Motion,2014,0,False
+미분류,7,Unintended System Motion,2015,0,False
+미분류,7,Unintended System Motion,2016,0,False
+미분류,7,Unintended System Motion,2017,0,False
+미분류,7,Unintended System Motion,2018,0,False
+미분류,7,Unintended System Motion,2019,0,False
+미분류,7,Unintended System Motion,2020,0,False
+미분류,7,Unintended System Motion,2021,0,False
+미분류,7,Unintended System Motion,2022,41,False
+미분류,7,Unintended System Motion,2023,64,False
+미분류,7,Unintended System Motion,2024,18,False
+미분류,7,Unintended System Motion,2025,9,False
+미분류,7,Unintended System Motion,2026,18,True
+미분류,8,Hole In Material,2000,0,False
+미분류,8,Hole In Material,2001,0,False
+미분류,8,Hole In Material,2002,0,False
+미분류,8,Hole In Material,2003,0,False
+미분류,8,Hole In Material,2004,0,False
+미분류,8,Hole In Material,2005,0,False
+미분류,8,Hole In Material,2006,0,False
+미분류,8,Hole In Material,2007,0,False
+미분류,8,Hole In Material,2008,6,False
+미분류,8,Hole In Material,2009,18,False
+미분류,8,Hole In Material,2010,18,False
+미분류,8,Hole In Material,2011,17,False
+미분류,8,Hole In Material,2012,36,False
+미분류,8,Hole In Material,2013,12,False
+미분류,8,Hole In Material,2014,7,False
+미분류,8,Hole In Material,2015,6,False
+미분류,8,Hole In Material,2016,3,False
+미분류,8,Hole In Material,2017,1,False
+미분류,8,Hole In Material,2018,1,False
+미분류,8,Hole In Material,2019,0,False
+미분류,8,Hole In Material,2020,0,False
+미분류,8,Hole In Material,2021,0,False
+미분류,8,Hole In Material,2022,0,False
+미분류,8,Hole In Material,2023,0,False
+미분류,8,Hole In Material,2024,0,False
+미분류,8,Hole In Material,2025,0,False
+미분류,8,Hole In Material,2026,0,True
+미분류,9,Device Operates Differently Than Expected,2000,0,False
+미분류,9,Device Operates Differently Than Expected,2001,0,False
+미분류,9,Device Operates Differently Than Expected,2002,0,False
+미분류,9,Device Operates Differently Than Expected,2003,0,False
+미분류,9,Device Operates Differently Than Expected,2004,0,False
+미분류,9,Device Operates Differently Than Expected,2005,0,False
+미분류,9,Device Operates Differently Than Expected,2006,0,False
+미분류,9,Device Operates Differently Than Expected,2007,0,False
+미분류,9,Device Operates Differently Than Expected,2008,0,False
+미분류,9,Device Operates Differently Than Expected,2009,1,False
+미분류,9,Device Operates Differently Than Expected,2010,2,False
+미분류,9,Device Operates Differently Than Expected,2011,8,False
+미분류,9,Device Operates Differently Than Expected,2012,16,False
+미분류,9,Device Operates Differently Than Expected,2013,13,False
+미분류,9,Device Operates Differently Than Expected,2014,9,False
+미분류,9,Device Operates Differently Than Expected,2015,9,False
+미분류,9,Device Operates Differently Than Expected,2016,16,False
+미분류,9,Device Operates Differently Than Expected,2017,8,False
+미분류,9,Device Operates Differently Than Expected,2018,0,False
+미분류,9,Device Operates Differently Than Expected,2019,0,False
+미분류,9,Device Operates Differently Than Expected,2020,0,False
+미분류,9,Device Operates Differently Than Expected,2021,0,False
+미분류,9,Device Operates Differently Than Expected,2022,0,False
+미분류,9,Device Operates Differently Than Expected,2023,0,False
+미분류,9,Device Operates Differently Than Expected,2024,0,False
+미분류,9,Device Operates Differently Than Expected,2025,0,False
+미분류,9,Device Operates Differently Than Expected,2026,0,True
+미분류,9,Material Fragmentation,2000,0,False
+미분류,9,Material Fragmentation,2001,0,False
+미분류,9,Material Fragmentation,2002,0,False
+미분류,9,Material Fragmentation,2003,0,False
+미분류,9,Material Fragmentation,2004,0,False
+미분류,9,Material Fragmentation,2005,0,False
+미분류,9,Material Fragmentation,2006,0,False
+미분류,9,Material Fragmentation,2007,0,False
+미분류,9,Material Fragmentation,2008,0,False
+미분류,9,Material Fragmentation,2009,0,False
+미분류,9,Material Fragmentation,2010,1,False
+미분류,9,Material Fragmentation,2011,0,False
+미분류,9,Material Fragmentation,2012,0,False
+미분류,9,Material Fragmentation,2013,3,False
+미분류,9,Material Fragmentation,2014,1,False
+미분류,9,Material Fragmentation,2015,5,False
+미분류,9,Material Fragmentation,2016,5,False
+미분류,9,Material Fragmentation,2017,1,False
+미분류,9,Material Fragmentation,2018,0,False
+미분류,9,Material Fragmentation,2019,0,False
+미분류,9,Material Fragmentation,2020,1,False
+미분류,9,Material Fragmentation,2021,0,False
+미분류,9,Material Fragmentation,2022,5,False
+미분류,9,Material Fragmentation,2023,5,False
+미분류,9,Material Fragmentation,2024,6,False
+미분류,9,Material Fragmentation,2025,18,False
+미분류,9,Material Fragmentation,2026,31,True

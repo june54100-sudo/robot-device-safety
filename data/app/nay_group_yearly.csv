@@ -1,0 +1,1189 @@
+device_group,year,event_category,n_reports,is_partial_year
+da Vinci Xi,2000,Malfunction,0,False
+da Vinci Xi,2000,Injury,0,False
+da Vinci Xi,2000,Death,0,False
+da Vinci Xi,2000,Other/Unknown,0,False
+da Vinci Xi,2001,Malfunction,0,False
+da Vinci Xi,2001,Injury,0,False
+da Vinci Xi,2001,Death,0,False
+da Vinci Xi,2001,Other/Unknown,0,False
+da Vinci Xi,2002,Malfunction,0,False
+da Vinci Xi,2002,Injury,0,False
+da Vinci Xi,2002,Death,0,False
+da Vinci Xi,2002,Other/Unknown,0,False
+da Vinci Xi,2003,Malfunction,0,False
+da Vinci Xi,2003,Injury,0,False
+da Vinci Xi,2003,Death,0,False
+da Vinci Xi,2003,Other/Unknown,0,False
+da Vinci Xi,2004,Malfunction,0,False
+da Vinci Xi,2004,Injury,0,False
+da Vinci Xi,2004,Death,0,False
+da Vinci Xi,2004,Other/Unknown,0,False
+da Vinci Xi,2005,Malfunction,0,False
+da Vinci Xi,2005,Injury,0,False
+da Vinci Xi,2005,Death,0,False
+da Vinci Xi,2005,Other/Unknown,0,False
+da Vinci Xi,2006,Malfunction,0,False
+da Vinci Xi,2006,Injury,0,False
+da Vinci Xi,2006,Death,0,False
+da Vinci Xi,2006,Other/Unknown,0,False
+da Vinci Xi,2007,Malfunction,0,False
+da Vinci Xi,2007,Injury,0,False
+da Vinci Xi,2007,Death,0,False
+da Vinci Xi,2007,Other/Unknown,0,False
+da Vinci Xi,2008,Malfunction,0,False
+da Vinci Xi,2008,Injury,0,False
+da Vinci Xi,2008,Death,0,False
+da Vinci Xi,2008,Other/Unknown,0,False
+da Vinci Xi,2009,Malfunction,0,False
+da Vinci Xi,2009,Injury,0,False
+da Vinci Xi,2009,Death,0,False
+da Vinci Xi,2009,Other/Unknown,0,False
+da Vinci Xi,2010,Malfunction,0,False
+da Vinci Xi,2010,Injury,0,False
+da Vinci Xi,2010,Death,0,False
+da Vinci Xi,2010,Other/Unknown,0,False
+da Vinci Xi,2011,Malfunction,0,False
+da Vinci Xi,2011,Injury,0,False
+da Vinci Xi,2011,Death,0,False
+da Vinci Xi,2011,Other/Unknown,0,False
+da Vinci Xi,2012,Malfunction,0,False
+da Vinci Xi,2012,Injury,0,False
+da Vinci Xi,2012,Death,0,False
+da Vinci Xi,2012,Other/Unknown,0,False
+da Vinci Xi,2013,Malfunction,0,False
+da Vinci Xi,2013,Injury,0,False
+da Vinci Xi,2013,Death,0,False
+da Vinci Xi,2013,Other/Unknown,0,False
+da Vinci Xi,2014,Malfunction,0,False
+da Vinci Xi,2014,Injury,0,False
+da Vinci Xi,2014,Death,0,False
+da Vinci Xi,2014,Other/Unknown,0,False
+da Vinci Xi,2015,Malfunction,10,False
+da Vinci Xi,2015,Injury,3,False
+da Vinci Xi,2015,Death,2,False
+da Vinci Xi,2015,Other/Unknown,0,False
+da Vinci Xi,2016,Malfunction,35,False
+da Vinci Xi,2016,Injury,13,False
+da Vinci Xi,2016,Death,1,False
+da Vinci Xi,2016,Other/Unknown,0,False
+da Vinci Xi,2017,Malfunction,53,False
+da Vinci Xi,2017,Injury,8,False
+da Vinci Xi,2017,Death,3,False
+da Vinci Xi,2017,Other/Unknown,0,False
+da Vinci Xi,2018,Malfunction,77,False
+da Vinci Xi,2018,Injury,23,False
+da Vinci Xi,2018,Death,3,False
+da Vinci Xi,2018,Other/Unknown,0,False
+da Vinci Xi,2019,Malfunction,105,False
+da Vinci Xi,2019,Injury,33,False
+da Vinci Xi,2019,Death,10,False
+da Vinci Xi,2019,Other/Unknown,2,False
+da Vinci Xi,2020,Malfunction,104,False
+da Vinci Xi,2020,Injury,38,False
+da Vinci Xi,2020,Death,16,False
+da Vinci Xi,2020,Other/Unknown,0,False
+da Vinci Xi,2021,Malfunction,118,False
+da Vinci Xi,2021,Injury,100,False
+da Vinci Xi,2021,Death,25,False
+da Vinci Xi,2021,Other/Unknown,1,False
+da Vinci Xi,2022,Malfunction,1431,False
+da Vinci Xi,2022,Injury,370,False
+da Vinci Xi,2022,Death,62,False
+da Vinci Xi,2022,Other/Unknown,0,False
+da Vinci Xi,2023,Malfunction,2430,False
+da Vinci Xi,2023,Injury,331,False
+da Vinci Xi,2023,Death,47,False
+da Vinci Xi,2023,Other/Unknown,2,False
+da Vinci Xi,2024,Malfunction,2324,False
+da Vinci Xi,2024,Injury,417,False
+da Vinci Xi,2024,Death,47,False
+da Vinci Xi,2024,Other/Unknown,0,False
+da Vinci Xi,2025,Malfunction,3004,False
+da Vinci Xi,2025,Injury,376,False
+da Vinci Xi,2025,Death,60,False
+da Vinci Xi,2025,Other/Unknown,0,False
+da Vinci Xi,2026,Malfunction,5972,True
+da Vinci Xi,2026,Injury,470,True
+da Vinci Xi,2026,Death,59,True
+da Vinci Xi,2026,Other/Unknown,12,True
+da Vinci Si,2000,Malfunction,0,False
+da Vinci Si,2000,Injury,0,False
+da Vinci Si,2000,Death,0,False
+da Vinci Si,2000,Other/Unknown,0,False
+da Vinci Si,2001,Malfunction,0,False
+da Vinci Si,2001,Injury,0,False
+da Vinci Si,2001,Death,0,False
+da Vinci Si,2001,Other/Unknown,0,False
+da Vinci Si,2002,Malfunction,0,False
+da Vinci Si,2002,Injury,0,False
+da Vinci Si,2002,Death,0,False
+da Vinci Si,2002,Other/Unknown,0,False
+da Vinci Si,2003,Malfunction,0,False
+da Vinci Si,2003,Injury,0,False
+da Vinci Si,2003,Death,0,False
+da Vinci Si,2003,Other/Unknown,0,False
+da Vinci Si,2004,Malfunction,0,False
+da Vinci Si,2004,Injury,0,False
+da Vinci Si,2004,Death,0,False
+da Vinci Si,2004,Other/Unknown,0,False
+da Vinci Si,2005,Malfunction,0,False
+da Vinci Si,2005,Injury,0,False
+da Vinci Si,2005,Death,0,False
+da Vinci Si,2005,Other/Unknown,0,False
+da Vinci Si,2006,Malfunction,0,False
+da Vinci Si,2006,Injury,0,False
+da Vinci Si,2006,Death,0,False
+da Vinci Si,2006,Other/Unknown,0,False
+da Vinci Si,2007,Malfunction,0,False
+da Vinci Si,2007,Injury,0,False
+da Vinci Si,2007,Death,0,False
+da Vinci Si,2007,Other/Unknown,0,False
+da Vinci Si,2008,Malfunction,0,False
+da Vinci Si,2008,Injury,0,False
+da Vinci Si,2008,Death,0,False
+da Vinci Si,2008,Other/Unknown,0,False
+da Vinci Si,2009,Malfunction,0,False
+da Vinci Si,2009,Injury,1,False
+da Vinci Si,2009,Death,0,False
+da Vinci Si,2009,Other/Unknown,4,False
+da Vinci Si,2010,Malfunction,2,False
+da Vinci Si,2010,Injury,16,False
+da Vinci Si,2010,Death,6,False
+da Vinci Si,2010,Other/Unknown,34,False
+da Vinci Si,2011,Malfunction,1,False
+da Vinci Si,2011,Injury,5,False
+da Vinci Si,2011,Death,5,False
+da Vinci Si,2011,Other/Unknown,48,False
+da Vinci Si,2012,Malfunction,4,False
+da Vinci Si,2012,Injury,34,False
+da Vinci Si,2012,Death,22,False
+da Vinci Si,2012,Other/Unknown,56,False
+da Vinci Si,2013,Malfunction,11,False
+da Vinci Si,2013,Injury,389,False
+da Vinci Si,2013,Death,43,False
+da Vinci Si,2013,Other/Unknown,74,False
+da Vinci Si,2014,Malfunction,91,False
+da Vinci Si,2014,Injury,68,False
+da Vinci Si,2014,Death,48,False
+da Vinci Si,2014,Other/Unknown,43,False
+da Vinci Si,2015,Malfunction,207,False
+da Vinci Si,2015,Injury,35,False
+da Vinci Si,2015,Death,20,False
+da Vinci Si,2015,Other/Unknown,0,False
+da Vinci Si,2016,Malfunction,87,False
+da Vinci Si,2016,Injury,15,False
+da Vinci Si,2016,Death,8,False
+da Vinci Si,2016,Other/Unknown,0,False
+da Vinci Si,2017,Malfunction,121,False
+da Vinci Si,2017,Injury,11,False
+da Vinci Si,2017,Death,7,False
+da Vinci Si,2017,Other/Unknown,0,False
+da Vinci Si,2018,Malfunction,109,False
+da Vinci Si,2018,Injury,11,False
+da Vinci Si,2018,Death,4,False
+da Vinci Si,2018,Other/Unknown,1,False
+da Vinci Si,2019,Malfunction,82,False
+da Vinci Si,2019,Injury,14,False
+da Vinci Si,2019,Death,3,False
+da Vinci Si,2019,Other/Unknown,0,False
+da Vinci Si,2020,Malfunction,41,False
+da Vinci Si,2020,Injury,16,False
+da Vinci Si,2020,Death,8,False
+da Vinci Si,2020,Other/Unknown,1,False
+da Vinci Si,2021,Malfunction,43,False
+da Vinci Si,2021,Injury,14,False
+da Vinci Si,2021,Death,2,False
+da Vinci Si,2021,Other/Unknown,0,False
+da Vinci Si,2022,Malfunction,198,False
+da Vinci Si,2022,Injury,60,False
+da Vinci Si,2022,Death,9,False
+da Vinci Si,2022,Other/Unknown,0,False
+da Vinci Si,2023,Malfunction,277,False
+da Vinci Si,2023,Injury,52,False
+da Vinci Si,2023,Death,2,False
+da Vinci Si,2023,Other/Unknown,0,False
+da Vinci Si,2024,Malfunction,102,False
+da Vinci Si,2024,Injury,31,False
+da Vinci Si,2024,Death,2,False
+da Vinci Si,2024,Other/Unknown,0,False
+da Vinci Si,2025,Malfunction,65,False
+da Vinci Si,2025,Injury,15,False
+da Vinci Si,2025,Death,3,False
+da Vinci Si,2025,Other/Unknown,0,False
+da Vinci Si,2026,Malfunction,120,True
+da Vinci Si,2026,Injury,8,True
+da Vinci Si,2026,Death,1,True
+da Vinci Si,2026,Other/Unknown,0,True
+da Vinci SP,2000,Malfunction,0,False
+da Vinci SP,2000,Injury,0,False
+da Vinci SP,2000,Death,0,False
+da Vinci SP,2000,Other/Unknown,0,False
+da Vinci SP,2001,Malfunction,0,False
+da Vinci SP,2001,Injury,0,False
+da Vinci SP,2001,Death,0,False
+da Vinci SP,2001,Other/Unknown,0,False
+da Vinci SP,2002,Malfunction,0,False
+da Vinci SP,2002,Injury,0,False
+da Vinci SP,2002,Death,0,False
+da Vinci SP,2002,Other/Unknown,0,False
+da Vinci SP,2003,Malfunction,0,False
+da Vinci SP,2003,Injury,0,False
+da Vinci SP,2003,Death,0,False
+da Vinci SP,2003,Other/Unknown,0,False
+da Vinci SP,2004,Malfunction,0,False
+da Vinci SP,2004,Injury,0,False
+da Vinci SP,2004,Death,0,False
+da Vinci SP,2004,Other/Unknown,0,False
+da Vinci SP,2005,Malfunction,0,False
+da Vinci SP,2005,Injury,0,False
+da Vinci SP,2005,Death,0,False
+da Vinci SP,2005,Other/Unknown,0,False
+da Vinci SP,2006,Malfunction,0,False
+da Vinci SP,2006,Injury,0,False
+da Vinci SP,2006,Death,0,False
+da Vinci SP,2006,Other/Unknown,0,False
+da Vinci SP,2007,Malfunction,0,False
+da Vinci SP,2007,Injury,0,False
+da Vinci SP,2007,Death,0,False
+da Vinci SP,2007,Other/Unknown,0,False
+da Vinci SP,2008,Malfunction,0,False
+da Vinci SP,2008,Injury,0,False
+da Vinci SP,2008,Death,0,False
+da Vinci SP,2008,Other/Unknown,0,False
+da Vinci SP,2009,Malfunction,0,False
+da Vinci SP,2009,Injury,0,False
+da Vinci SP,2009,Death,0,False
+da Vinci SP,2009,Other/Unknown,0,False
+da Vinci SP,2010,Malfunction,0,False
+da Vinci SP,2010,Injury,0,False
+da Vinci SP,2010,Death,0,False
+da Vinci SP,2010,Other/Unknown,0,False
+da Vinci SP,2011,Malfunction,0,False
+da Vinci SP,2011,Injury,0,False
+da Vinci SP,2011,Death,0,False
+da Vinci SP,2011,Other/Unknown,0,False
+da Vinci SP,2012,Malfunction,0,False
+da Vinci SP,2012,Injury,0,False
+da Vinci SP,2012,Death,0,False
+da Vinci SP,2012,Other/Unknown,0,False
+da Vinci SP,2013,Malfunction,0,False
+da Vinci SP,2013,Injury,0,False
+da Vinci SP,2013,Death,0,False
+da Vinci SP,2013,Other/Unknown,0,False
+da Vinci SP,2014,Malfunction,0,False
+da Vinci SP,2014,Injury,0,False
+da Vinci SP,2014,Death,0,False
+da Vinci SP,2014,Other/Unknown,0,False
+da Vinci SP,2015,Malfunction,0,False
+da Vinci SP,2015,Injury,0,False
+da Vinci SP,2015,Death,0,False
+da Vinci SP,2015,Other/Unknown,0,False
+da Vinci SP,2016,Malfunction,0,False
+da Vinci SP,2016,Injury,0,False
+da Vinci SP,2016,Death,0,False
+da Vinci SP,2016,Other/Unknown,0,False
+da Vinci SP,2017,Malfunction,0,False
+da Vinci SP,2017,Injury,0,False
+da Vinci SP,2017,Death,0,False
+da Vinci SP,2017,Other/Unknown,0,False
+da Vinci SP,2018,Malfunction,2,False
+da Vinci SP,2018,Injury,0,False
+da Vinci SP,2018,Death,0,False
+da Vinci SP,2018,Other/Unknown,0,False
+da Vinci SP,2019,Malfunction,1,False
+da Vinci SP,2019,Injury,2,False
+da Vinci SP,2019,Death,0,False
+da Vinci SP,2019,Other/Unknown,0,False
+da Vinci SP,2020,Malfunction,3,False
+da Vinci SP,2020,Injury,1,False
+da Vinci SP,2020,Death,0,False
+da Vinci SP,2020,Other/Unknown,0,False
+da Vinci SP,2021,Malfunction,2,False
+da Vinci SP,2021,Injury,0,False
+da Vinci SP,2021,Death,1,False
+da Vinci SP,2021,Other/Unknown,0,False
+da Vinci SP,2022,Malfunction,21,False
+da Vinci SP,2022,Injury,21,False
+da Vinci SP,2022,Death,4,False
+da Vinci SP,2022,Other/Unknown,0,False
+da Vinci SP,2023,Malfunction,34,False
+da Vinci SP,2023,Injury,51,False
+da Vinci SP,2023,Death,0,False
+da Vinci SP,2023,Other/Unknown,0,False
+da Vinci SP,2024,Malfunction,44,False
+da Vinci SP,2024,Injury,45,False
+da Vinci SP,2024,Death,3,False
+da Vinci SP,2024,Other/Unknown,0,False
+da Vinci SP,2025,Malfunction,91,False
+da Vinci SP,2025,Injury,81,False
+da Vinci SP,2025,Death,0,False
+da Vinci SP,2025,Other/Unknown,0,False
+da Vinci SP,2026,Malfunction,378,True
+da Vinci SP,2026,Injury,97,True
+da Vinci SP,2026,Death,2,True
+da Vinci SP,2026,Other/Unknown,5,True
+da Vinci X,2000,Malfunction,0,False
+da Vinci X,2000,Injury,0,False
+da Vinci X,2000,Death,0,False
+da Vinci X,2000,Other/Unknown,0,False
+da Vinci X,2001,Malfunction,0,False
+da Vinci X,2001,Injury,0,False
+da Vinci X,2001,Death,0,False
+da Vinci X,2001,Other/Unknown,0,False
+da Vinci X,2002,Malfunction,0,False
+da Vinci X,2002,Injury,0,False
+da Vinci X,2002,Death,0,False
+da Vinci X,2002,Other/Unknown,0,False
+da Vinci X,2003,Malfunction,0,False
+da Vinci X,2003,Injury,0,False
+da Vinci X,2003,Death,0,False
+da Vinci X,2003,Other/Unknown,0,False
+da Vinci X,2004,Malfunction,0,False
+da Vinci X,2004,Injury,0,False
+da Vinci X,2004,Death,0,False
+da Vinci X,2004,Other/Unknown,0,False
+da Vinci X,2005,Malfunction,0,False
+da Vinci X,2005,Injury,0,False
+da Vinci X,2005,Death,0,False
+da Vinci X,2005,Other/Unknown,0,False
+da Vinci X,2006,Malfunction,0,False
+da Vinci X,2006,Injury,0,False
+da Vinci X,2006,Death,0,False
+da Vinci X,2006,Other/Unknown,0,False
+da Vinci X,2007,Malfunction,0,False
+da Vinci X,2007,Injury,0,False
+da Vinci X,2007,Death,0,False
+da Vinci X,2007,Other/Unknown,0,False
+da Vinci X,2008,Malfunction,0,False
+da Vinci X,2008,Injury,0,False
+da Vinci X,2008,Death,0,False
+da Vinci X,2008,Other/Unknown,0,False
+da Vinci X,2009,Malfunction,0,False
+da Vinci X,2009,Injury,0,False
+da Vinci X,2009,Death,0,False
+da Vinci X,2009,Other/Unknown,0,False
+da Vinci X,2010,Malfunction,0,False
+da Vinci X,2010,Injury,0,False
+da Vinci X,2010,Death,0,False
+da Vinci X,2010,Other/Unknown,0,False
+da Vinci X,2011,Malfunction,0,False
+da Vinci X,2011,Injury,0,False
+da Vinci X,2011,Death,0,False
+da Vinci X,2011,Other/Unknown,0,False
+da Vinci X,2012,Malfunction,0,False
+da Vinci X,2012,Injury,0,False
+da Vinci X,2012,Death,0,False
+da Vinci X,2012,Other/Unknown,0,False
+da Vinci X,2013,Malfunction,0,False
+da Vinci X,2013,Injury,0,False
+da Vinci X,2013,Death,0,False
+da Vinci X,2013,Other/Unknown,0,False
+da Vinci X,2014,Malfunction,0,False
+da Vinci X,2014,Injury,0,False
+da Vinci X,2014,Death,0,False
+da Vinci X,2014,Other/Unknown,0,False
+da Vinci X,2015,Malfunction,0,False
+da Vinci X,2015,Injury,0,False
+da Vinci X,2015,Death,0,False
+da Vinci X,2015,Other/Unknown,0,False
+da Vinci X,2016,Malfunction,0,False
+da Vinci X,2016,Injury,0,False
+da Vinci X,2016,Death,0,False
+da Vinci X,2016,Other/Unknown,0,False
+da Vinci X,2017,Malfunction,0,False
+da Vinci X,2017,Injury,0,False
+da Vinci X,2017,Death,0,False
+da Vinci X,2017,Other/Unknown,0,False
+da Vinci X,2018,Malfunction,0,False
+da Vinci X,2018,Injury,0,False
+da Vinci X,2018,Death,0,False
+da Vinci X,2018,Other/Unknown,0,False
+da Vinci X,2019,Malfunction,1,False
+da Vinci X,2019,Injury,2,False
+da Vinci X,2019,Death,0,False
+da Vinci X,2019,Other/Unknown,0,False
+da Vinci X,2020,Malfunction,0,False
+da Vinci X,2020,Injury,2,False
+da Vinci X,2020,Death,3,False
+da Vinci X,2020,Other/Unknown,0,False
+da Vinci X,2021,Malfunction,1,False
+da Vinci X,2021,Injury,6,False
+da Vinci X,2021,Death,2,False
+da Vinci X,2021,Other/Unknown,0,False
+da Vinci X,2022,Malfunction,50,False
+da Vinci X,2022,Injury,24,False
+da Vinci X,2022,Death,8,False
+da Vinci X,2022,Other/Unknown,0,False
+da Vinci X,2023,Malfunction,97,False
+da Vinci X,2023,Injury,29,False
+da Vinci X,2023,Death,6,False
+da Vinci X,2023,Other/Unknown,0,False
+da Vinci X,2024,Malfunction,107,False
+da Vinci X,2024,Injury,49,False
+da Vinci X,2024,Death,8,False
+da Vinci X,2024,Other/Unknown,0,False
+da Vinci X,2025,Malfunction,128,False
+da Vinci X,2025,Injury,53,False
+da Vinci X,2025,Death,16,False
+da Vinci X,2025,Other/Unknown,0,False
+da Vinci X,2026,Malfunction,377,True
+da Vinci X,2026,Injury,84,True
+da Vinci X,2026,Death,10,True
+da Vinci X,2026,Other/Unknown,0,True
+da Vinci S,2000,Malfunction,0,False
+da Vinci S,2000,Injury,0,False
+da Vinci S,2000,Death,0,False
+da Vinci S,2000,Other/Unknown,0,False
+da Vinci S,2001,Malfunction,0,False
+da Vinci S,2001,Injury,0,False
+da Vinci S,2001,Death,0,False
+da Vinci S,2001,Other/Unknown,0,False
+da Vinci S,2002,Malfunction,0,False
+da Vinci S,2002,Injury,0,False
+da Vinci S,2002,Death,0,False
+da Vinci S,2002,Other/Unknown,0,False
+da Vinci S,2003,Malfunction,0,False
+da Vinci S,2003,Injury,0,False
+da Vinci S,2003,Death,0,False
+da Vinci S,2003,Other/Unknown,0,False
+da Vinci S,2004,Malfunction,0,False
+da Vinci S,2004,Injury,0,False
+da Vinci S,2004,Death,0,False
+da Vinci S,2004,Other/Unknown,0,False
+da Vinci S,2005,Malfunction,0,False
+da Vinci S,2005,Injury,0,False
+da Vinci S,2005,Death,0,False
+da Vinci S,2005,Other/Unknown,0,False
+da Vinci S,2006,Malfunction,1,False
+da Vinci S,2006,Injury,0,False
+da Vinci S,2006,Death,0,False
+da Vinci S,2006,Other/Unknown,0,False
+da Vinci S,2007,Malfunction,1,False
+da Vinci S,2007,Injury,2,False
+da Vinci S,2007,Death,0,False
+da Vinci S,2007,Other/Unknown,26,False
+da Vinci S,2008,Malfunction,3,False
+da Vinci S,2008,Injury,8,False
+da Vinci S,2008,Death,12,False
+da Vinci S,2008,Other/Unknown,70,False
+da Vinci S,2009,Malfunction,9,False
+da Vinci S,2009,Injury,9,False
+da Vinci S,2009,Death,10,False
+da Vinci S,2009,Other/Unknown,74,False
+da Vinci S,2010,Malfunction,4,False
+da Vinci S,2010,Injury,10,False
+da Vinci S,2010,Death,11,False
+da Vinci S,2010,Other/Unknown,60,False
+da Vinci S,2011,Malfunction,4,False
+da Vinci S,2011,Injury,9,False
+da Vinci S,2011,Death,4,False
+da Vinci S,2011,Other/Unknown,71,False
+da Vinci S,2012,Malfunction,10,False
+da Vinci S,2012,Injury,17,False
+da Vinci S,2012,Death,7,False
+da Vinci S,2012,Other/Unknown,49,False
+da Vinci S,2013,Malfunction,15,False
+da Vinci S,2013,Injury,145,False
+da Vinci S,2013,Death,5,False
+da Vinci S,2013,Other/Unknown,34,False
+da Vinci S,2014,Malfunction,19,False
+da Vinci S,2014,Injury,8,False
+da Vinci S,2014,Death,11,False
+da Vinci S,2014,Other/Unknown,26,False
+da Vinci S,2015,Malfunction,55,False
+da Vinci S,2015,Injury,4,False
+da Vinci S,2015,Death,4,False
+da Vinci S,2015,Other/Unknown,0,False
+da Vinci S,2016,Malfunction,16,False
+da Vinci S,2016,Injury,4,False
+da Vinci S,2016,Death,1,False
+da Vinci S,2016,Other/Unknown,0,False
+da Vinci S,2017,Malfunction,13,False
+da Vinci S,2017,Injury,0,False
+da Vinci S,2017,Death,0,False
+da Vinci S,2017,Other/Unknown,1,False
+da Vinci S,2018,Malfunction,9,False
+da Vinci S,2018,Injury,1,False
+da Vinci S,2018,Death,0,False
+da Vinci S,2018,Other/Unknown,0,False
+da Vinci S,2019,Malfunction,7,False
+da Vinci S,2019,Injury,0,False
+da Vinci S,2019,Death,0,False
+da Vinci S,2019,Other/Unknown,0,False
+da Vinci S,2020,Malfunction,1,False
+da Vinci S,2020,Injury,1,False
+da Vinci S,2020,Death,0,False
+da Vinci S,2020,Other/Unknown,0,False
+da Vinci S,2021,Malfunction,3,False
+da Vinci S,2021,Injury,0,False
+da Vinci S,2021,Death,0,False
+da Vinci S,2021,Other/Unknown,0,False
+da Vinci S,2022,Malfunction,2,False
+da Vinci S,2022,Injury,0,False
+da Vinci S,2022,Death,0,False
+da Vinci S,2022,Other/Unknown,0,False
+da Vinci S,2023,Malfunction,1,False
+da Vinci S,2023,Injury,2,False
+da Vinci S,2023,Death,0,False
+da Vinci S,2023,Other/Unknown,0,False
+da Vinci S,2024,Malfunction,1,False
+da Vinci S,2024,Injury,0,False
+da Vinci S,2024,Death,0,False
+da Vinci S,2024,Other/Unknown,0,False
+da Vinci S,2025,Malfunction,0,False
+da Vinci S,2025,Injury,0,False
+da Vinci S,2025,Death,0,False
+da Vinci S,2025,Other/Unknown,0,False
+da Vinci S,2026,Malfunction,0,True
+da Vinci S,2026,Injury,0,True
+da Vinci S,2026,Death,0,True
+da Vinci S,2026,Other/Unknown,0,True
+da Vinci 5,2000,Malfunction,0,False
+da Vinci 5,2000,Injury,0,False
+da Vinci 5,2000,Death,0,False
+da Vinci 5,2000,Other/Unknown,0,False
+da Vinci 5,2001,Malfunction,0,False
+da Vinci 5,2001,Injury,0,False
+da Vinci 5,2001,Death,0,False
+da Vinci 5,2001,Other/Unknown,0,False
+da Vinci 5,2002,Malfunction,0,False
+da Vinci 5,2002,Injury,0,False
+da Vinci 5,2002,Death,0,False
+da Vinci 5,2002,Other/Unknown,0,False
+da Vinci 5,2003,Malfunction,0,False
+da Vinci 5,2003,Injury,0,False
+da Vinci 5,2003,Death,0,False
+da Vinci 5,2003,Other/Unknown,0,False
+da Vinci 5,2004,Malfunction,0,False
+da Vinci 5,2004,Injury,0,False
+da Vinci 5,2004,Death,0,False
+da Vinci 5,2004,Other/Unknown,0,False
+da Vinci 5,2005,Malfunction,0,False
+da Vinci 5,2005,Injury,0,False
+da Vinci 5,2005,Death,0,False
+da Vinci 5,2005,Other/Unknown,0,False
+da Vinci 5,2006,Malfunction,0,False
+da Vinci 5,2006,Injury,0,False
+da Vinci 5,2006,Death,0,False
+da Vinci 5,2006,Other/Unknown,0,False
+da Vinci 5,2007,Malfunction,0,False
+da Vinci 5,2007,Injury,0,False
+da Vinci 5,2007,Death,0,False
+da Vinci 5,2007,Other/Unknown,0,False
+da Vinci 5,2008,Malfunction,0,False
+da Vinci 5,2008,Injury,0,False
+da Vinci 5,2008,Death,0,False
+da Vinci 5,2008,Other/Unknown,0,False
+da Vinci 5,2009,Malfunction,0,False
+da Vinci 5,2009,Injury,0,False
+da Vinci 5,2009,Death,0,False
+da Vinci 5,2009,Other/Unknown,0,False
+da Vinci 5,2010,Malfunction,0,False
+da Vinci 5,2010,Injury,0,False
+da Vinci 5,2010,Death,0,False
+da Vinci 5,2010,Other/Unknown,0,False
+da Vinci 5,2011,Malfunction,0,False
+da Vinci 5,2011,Injury,0,False
+da Vinci 5,2011,Death,0,False
+da Vinci 5,2011,Other/Unknown,0,False
+da Vinci 5,2012,Malfunction,0,False
+da Vinci 5,2012,Injury,0,False
+da Vinci 5,2012,Death,0,False
+da Vinci 5,2012,Other/Unknown,0,False
+da Vinci 5,2013,Malfunction,2,False
+da Vinci 5,2013,Injury,0,False
+da Vinci 5,2013,Death,0,False
+da Vinci 5,2013,Other/Unknown,0,False
+da Vinci 5,2014,Malfunction,0,False
+da Vinci 5,2014,Injury,0,False
+da Vinci 5,2014,Death,0,False
+da Vinci 5,2014,Other/Unknown,0,False
+da Vinci 5,2015,Malfunction,0,False
+da Vinci 5,2015,Injury,0,False
+da Vinci 5,2015,Death,0,False
+da Vinci 5,2015,Other/Unknown,0,False
+da Vinci 5,2016,Malfunction,0,False
+da Vinci 5,2016,Injury,0,False
+da Vinci 5,2016,Death,0,False
+da Vinci 5,2016,Other/Unknown,0,False
+da Vinci 5,2017,Malfunction,0,False
+da Vinci 5,2017,Injury,0,False
+da Vinci 5,2017,Death,0,False
+da Vinci 5,2017,Other/Unknown,0,False
+da Vinci 5,2018,Malfunction,0,False
+da Vinci 5,2018,Injury,0,False
+da Vinci 5,2018,Death,0,False
+da Vinci 5,2018,Other/Unknown,0,False
+da Vinci 5,2019,Malfunction,0,False
+da Vinci 5,2019,Injury,0,False
+da Vinci 5,2019,Death,0,False
+da Vinci 5,2019,Other/Unknown,0,False
+da Vinci 5,2020,Malfunction,0,False
+da Vinci 5,2020,Injury,0,False
+da Vinci 5,2020,Death,0,False
+da Vinci 5,2020,Other/Unknown,0,False
+da Vinci 5,2021,Malfunction,0,False
+da Vinci 5,2021,Injury,0,False
+da Vinci 5,2021,Death,0,False
+da Vinci 5,2021,Other/Unknown,0,False
+da Vinci 5,2022,Malfunction,0,False
+da Vinci 5,2022,Injury,0,False
+da Vinci 5,2022,Death,0,False
+da Vinci 5,2022,Other/Unknown,0,False
+da Vinci 5,2023,Malfunction,0,False
+da Vinci 5,2023,Injury,0,False
+da Vinci 5,2023,Death,0,False
+da Vinci 5,2023,Other/Unknown,0,False
+da Vinci 5,2024,Malfunction,36,False
+da Vinci 5,2024,Injury,23,False
+da Vinci 5,2024,Death,1,False
+da Vinci 5,2024,Other/Unknown,0,False
+da Vinci 5,2025,Malfunction,334,False
+da Vinci 5,2025,Injury,78,False
+da Vinci 5,2025,Death,10,False
+da Vinci 5,2025,Other/Unknown,0,False
+da Vinci 5,2026,Malfunction,2360,True
+da Vinci 5,2026,Injury,113,True
+da Vinci 5,2026,Death,10,True
+da Vinci 5,2026,Other/Unknown,7,True
+da Vinci(모델 미표기),2000,Malfunction,0,False
+da Vinci(모델 미표기),2000,Injury,0,False
+da Vinci(모델 미표기),2000,Death,0,False
+da Vinci(모델 미표기),2000,Other/Unknown,0,False
+da Vinci(모델 미표기),2001,Malfunction,0,False
+da Vinci(모델 미표기),2001,Injury,0,False
+da Vinci(모델 미표기),2001,Death,0,False
+da Vinci(모델 미표기),2001,Other/Unknown,0,False
+da Vinci(모델 미표기),2002,Malfunction,0,False
+da Vinci(모델 미표기),2002,Injury,0,False
+da Vinci(모델 미표기),2002,Death,0,False
+da Vinci(모델 미표기),2002,Other/Unknown,1,False
+da Vinci(모델 미표기),2003,Malfunction,4,False
+da Vinci(모델 미표기),2003,Injury,2,False
+da Vinci(모델 미표기),2003,Death,0,False
+da Vinci(모델 미표기),2003,Other/Unknown,3,False
+da Vinci(모델 미표기),2004,Malfunction,3,False
+da Vinci(모델 미표기),2004,Injury,1,False
+da Vinci(모델 미표기),2004,Death,0,False
+da Vinci(모델 미표기),2004,Other/Unknown,1,False
+da Vinci(모델 미표기),2005,Malfunction,3,False
+da Vinci(모델 미표기),2005,Injury,0,False
+da Vinci(모델 미표기),2005,Death,0,False
+da Vinci(모델 미표기),2005,Other/Unknown,7,False
+da Vinci(모델 미표기),2006,Malfunction,0,False
+da Vinci(모델 미표기),2006,Injury,0,False
+da Vinci(모델 미표기),2006,Death,0,False
+da Vinci(모델 미표기),2006,Other/Unknown,6,False
+da Vinci(모델 미표기),2007,Malfunction,2,False
+da Vinci(모델 미표기),2007,Injury,1,False
+da Vinci(모델 미표기),2007,Death,0,False
+da Vinci(모델 미표기),2007,Other/Unknown,41,False
+da Vinci(모델 미표기),2008,Malfunction,1,False
+da Vinci(모델 미표기),2008,Injury,3,False
+da Vinci(모델 미표기),2008,Death,1,False
+da Vinci(모델 미표기),2008,Other/Unknown,58,False
+da Vinci(모델 미표기),2009,Malfunction,13,False
+da Vinci(모델 미표기),2009,Injury,3,False
+da Vinci(모델 미표기),2009,Death,2,False
+da Vinci(모델 미표기),2009,Other/Unknown,29,False
+da Vinci(모델 미표기),2010,Malfunction,16,False
+da Vinci(모델 미표기),2010,Injury,11,False
+da Vinci(모델 미표기),2010,Death,1,False
+da Vinci(모델 미표기),2010,Other/Unknown,42,False
+da Vinci(모델 미표기),2011,Malfunction,36,False
+da Vinci(모델 미표기),2011,Injury,3,False
+da Vinci(모델 미표기),2011,Death,0,False
+da Vinci(모델 미표기),2011,Other/Unknown,27,False
+da Vinci(모델 미표기),2012,Malfunction,35,False
+da Vinci(모델 미표기),2012,Injury,21,False
+da Vinci(모델 미표기),2012,Death,2,False
+da Vinci(모델 미표기),2012,Other/Unknown,23,False
+da Vinci(모델 미표기),2013,Malfunction,26,False
+da Vinci(모델 미표기),2013,Injury,241,False
+da Vinci(모델 미표기),2013,Death,9,False
+da Vinci(모델 미표기),2013,Other/Unknown,12,False
+da Vinci(모델 미표기),2014,Malfunction,42,False
+da Vinci(모델 미표기),2014,Injury,42,False
+da Vinci(모델 미표기),2014,Death,12,False
+da Vinci(모델 미표기),2014,Other/Unknown,10,False
+da Vinci(모델 미표기),2015,Malfunction,68,False
+da Vinci(모델 미표기),2015,Injury,42,False
+da Vinci(모델 미표기),2015,Death,7,False
+da Vinci(모델 미표기),2015,Other/Unknown,1,False
+da Vinci(모델 미표기),2016,Malfunction,12,False
+da Vinci(모델 미표기),2016,Injury,28,False
+da Vinci(모델 미표기),2016,Death,4,False
+da Vinci(모델 미표기),2016,Other/Unknown,0,False
+da Vinci(모델 미표기),2017,Malfunction,13,False
+da Vinci(모델 미표기),2017,Injury,12,False
+da Vinci(모델 미표기),2017,Death,3,False
+da Vinci(모델 미표기),2017,Other/Unknown,0,False
+da Vinci(모델 미표기),2018,Malfunction,21,False
+da Vinci(모델 미표기),2018,Injury,13,False
+da Vinci(모델 미표기),2018,Death,6,False
+da Vinci(모델 미표기),2018,Other/Unknown,2,False
+da Vinci(모델 미표기),2019,Malfunction,13,False
+da Vinci(모델 미표기),2019,Injury,31,False
+da Vinci(모델 미표기),2019,Death,2,False
+da Vinci(모델 미표기),2019,Other/Unknown,0,False
+da Vinci(모델 미표기),2020,Malfunction,49,False
+da Vinci(모델 미표기),2020,Injury,87,False
+da Vinci(모델 미표기),2020,Death,4,False
+da Vinci(모델 미표기),2020,Other/Unknown,0,False
+da Vinci(모델 미표기),2021,Malfunction,77,False
+da Vinci(모델 미표기),2021,Injury,138,False
+da Vinci(모델 미표기),2021,Death,5,False
+da Vinci(모델 미표기),2021,Other/Unknown,1,False
+da Vinci(모델 미표기),2022,Malfunction,93,False
+da Vinci(모델 미표기),2022,Injury,102,False
+da Vinci(모델 미표기),2022,Death,5,False
+da Vinci(모델 미표기),2022,Other/Unknown,1,False
+da Vinci(모델 미표기),2023,Malfunction,140,False
+da Vinci(모델 미표기),2023,Injury,113,False
+da Vinci(모델 미표기),2023,Death,2,False
+da Vinci(모델 미표기),2023,Other/Unknown,0,False
+da Vinci(모델 미표기),2024,Malfunction,244,False
+da Vinci(모델 미표기),2024,Injury,162,False
+da Vinci(모델 미표기),2024,Death,4,False
+da Vinci(모델 미표기),2024,Other/Unknown,0,False
+da Vinci(모델 미표기),2025,Malfunction,188,False
+da Vinci(모델 미표기),2025,Injury,328,False
+da Vinci(모델 미표기),2025,Death,5,False
+da Vinci(모델 미표기),2025,Other/Unknown,3,False
+da Vinci(모델 미표기),2026,Malfunction,232,True
+da Vinci(모델 미표기),2026,Injury,396,True
+da Vinci(모델 미표기),2026,Death,7,True
+da Vinci(모델 미표기),2026,Other/Unknown,14,True
+EndoWrist·기구·부속,2000,Malfunction,0,False
+EndoWrist·기구·부속,2000,Injury,0,False
+EndoWrist·기구·부속,2000,Death,0,False
+EndoWrist·기구·부속,2000,Other/Unknown,0,False
+EndoWrist·기구·부속,2001,Malfunction,14,False
+EndoWrist·기구·부속,2001,Injury,1,False
+EndoWrist·기구·부속,2001,Death,0,False
+EndoWrist·기구·부속,2001,Other/Unknown,0,False
+EndoWrist·기구·부속,2002,Malfunction,19,False
+EndoWrist·기구·부속,2002,Injury,0,False
+EndoWrist·기구·부속,2002,Death,0,False
+EndoWrist·기구·부속,2002,Other/Unknown,0,False
+EndoWrist·기구·부속,2003,Malfunction,38,False
+EndoWrist·기구·부속,2003,Injury,1,False
+EndoWrist·기구·부속,2003,Death,0,False
+EndoWrist·기구·부속,2003,Other/Unknown,0,False
+EndoWrist·기구·부속,2004,Malfunction,65,False
+EndoWrist·기구·부속,2004,Injury,1,False
+EndoWrist·기구·부속,2004,Death,0,False
+EndoWrist·기구·부속,2004,Other/Unknown,0,False
+EndoWrist·기구·부속,2005,Malfunction,44,False
+EndoWrist·기구·부속,2005,Injury,0,False
+EndoWrist·기구·부속,2005,Death,0,False
+EndoWrist·기구·부속,2005,Other/Unknown,0,False
+EndoWrist·기구·부속,2006,Malfunction,12,False
+EndoWrist·기구·부속,2006,Injury,0,False
+EndoWrist·기구·부속,2006,Death,0,False
+EndoWrist·기구·부속,2006,Other/Unknown,0,False
+EndoWrist·기구·부속,2007,Malfunction,52,False
+EndoWrist·기구·부속,2007,Injury,0,False
+EndoWrist·기구·부속,2007,Death,0,False
+EndoWrist·기구·부속,2007,Other/Unknown,1,False
+EndoWrist·기구·부속,2008,Malfunction,53,False
+EndoWrist·기구·부속,2008,Injury,0,False
+EndoWrist·기구·부속,2008,Death,0,False
+EndoWrist·기구·부속,2008,Other/Unknown,0,False
+EndoWrist·기구·부속,2009,Malfunction,142,False
+EndoWrist·기구·부속,2009,Injury,3,False
+EndoWrist·기구·부속,2009,Death,0,False
+EndoWrist·기구·부속,2009,Other/Unknown,5,False
+EndoWrist·기구·부속,2010,Malfunction,254,False
+EndoWrist·기구·부속,2010,Injury,13,False
+EndoWrist·기구·부속,2010,Death,0,False
+EndoWrist·기구·부속,2010,Other/Unknown,4,False
+EndoWrist·기구·부속,2011,Malfunction,154,False
+EndoWrist·기구·부속,2011,Injury,9,False
+EndoWrist·기구·부속,2011,Death,0,False
+EndoWrist·기구·부속,2011,Other/Unknown,8,False
+EndoWrist·기구·부속,2012,Malfunction,1013,False
+EndoWrist·기구·부속,2012,Injury,29,False
+EndoWrist·기구·부속,2012,Death,1,False
+EndoWrist·기구·부속,2012,Other/Unknown,27,False
+EndoWrist·기구·부속,2013,Malfunction,4878,False
+EndoWrist·기구·부속,2013,Injury,97,False
+EndoWrist·기구·부속,2013,Death,1,False
+EndoWrist·기구·부속,2013,Other/Unknown,18,False
+EndoWrist·기구·부속,2014,Malfunction,5428,False
+EndoWrist·기구·부속,2014,Injury,93,False
+EndoWrist·기구·부속,2014,Death,0,False
+EndoWrist·기구·부속,2014,Other/Unknown,22,False
+EndoWrist·기구·부속,2015,Malfunction,1103,False
+EndoWrist·기구·부속,2015,Injury,45,False
+EndoWrist·기구·부속,2015,Death,1,False
+EndoWrist·기구·부속,2015,Other/Unknown,3,False
+EndoWrist·기구·부속,2016,Malfunction,576,False
+EndoWrist·기구·부속,2016,Injury,88,False
+EndoWrist·기구·부속,2016,Death,3,False
+EndoWrist·기구·부속,2016,Other/Unknown,0,False
+EndoWrist·기구·부속,2017,Malfunction,470,False
+EndoWrist·기구·부속,2017,Injury,116,False
+EndoWrist·기구·부속,2017,Death,1,False
+EndoWrist·기구·부속,2017,Other/Unknown,8,False
+EndoWrist·기구·부속,2018,Malfunction,447,False
+EndoWrist·기구·부속,2018,Injury,82,False
+EndoWrist·기구·부속,2018,Death,0,False
+EndoWrist·기구·부속,2018,Other/Unknown,9,False
+EndoWrist·기구·부속,2019,Malfunction,499,False
+EndoWrist·기구·부속,2019,Injury,69,False
+EndoWrist·기구·부속,2019,Death,1,False
+EndoWrist·기구·부속,2019,Other/Unknown,0,False
+EndoWrist·기구·부속,2020,Malfunction,782,False
+EndoWrist·기구·부속,2020,Injury,153,False
+EndoWrist·기구·부속,2020,Death,4,False
+EndoWrist·기구·부속,2020,Other/Unknown,2,False
+EndoWrist·기구·부속,2021,Malfunction,978,False
+EndoWrist·기구·부속,2021,Injury,212,False
+EndoWrist·기구·부속,2021,Death,7,False
+EndoWrist·기구·부속,2021,Other/Unknown,0,False
+EndoWrist·기구·부속,2022,Malfunction,2035,False
+EndoWrist·기구·부속,2022,Injury,443,False
+EndoWrist·기구·부속,2022,Death,11,False
+EndoWrist·기구·부속,2022,Other/Unknown,4,False
+EndoWrist·기구·부속,2023,Malfunction,4886,False
+EndoWrist·기구·부속,2023,Injury,672,False
+EndoWrist·기구·부속,2023,Death,4,False
+EndoWrist·기구·부속,2023,Other/Unknown,0,False
+EndoWrist·기구·부속,2024,Malfunction,7312,False
+EndoWrist·기구·부속,2024,Injury,822,False
+EndoWrist·기구·부속,2024,Death,3,False
+EndoWrist·기구·부속,2024,Other/Unknown,6,False
+EndoWrist·기구·부속,2025,Malfunction,41993,False
+EndoWrist·기구·부속,2025,Injury,763,False
+EndoWrist·기구·부속,2025,Death,2,False
+EndoWrist·기구·부속,2025,Other/Unknown,3,False
+EndoWrist·기구·부속,2026,Malfunction,31791,True
+EndoWrist·기구·부속,2026,Injury,637,True
+EndoWrist·기구·부속,2026,Death,3,True
+EndoWrist·기구·부속,2026,Other/Unknown,94,True
+복수 표기,2000,Malfunction,0,False
+복수 표기,2000,Injury,0,False
+복수 표기,2000,Death,0,False
+복수 표기,2000,Other/Unknown,0,False
+복수 표기,2001,Malfunction,0,False
+복수 표기,2001,Injury,0,False
+복수 표기,2001,Death,0,False
+복수 표기,2001,Other/Unknown,0,False
+복수 표기,2002,Malfunction,0,False
+복수 표기,2002,Injury,0,False
+복수 표기,2002,Death,0,False
+복수 표기,2002,Other/Unknown,0,False
+복수 표기,2003,Malfunction,0,False
+복수 표기,2003,Injury,0,False
+복수 표기,2003,Death,0,False
+복수 표기,2003,Other/Unknown,0,False
+복수 표기,2004,Malfunction,0,False
+복수 표기,2004,Injury,0,False
+복수 표기,2004,Death,0,False
+복수 표기,2004,Other/Unknown,0,False
+복수 표기,2005,Malfunction,0,False
+복수 표기,2005,Injury,0,False
+복수 표기,2005,Death,0,False
+복수 표기,2005,Other/Unknown,0,False
+복수 표기,2006,Malfunction,0,False
+복수 표기,2006,Injury,0,False
+복수 표기,2006,Death,0,False
+복수 표기,2006,Other/Unknown,0,False
+복수 표기,2007,Malfunction,0,False
+복수 표기,2007,Injury,0,False
+복수 표기,2007,Death,0,False
+복수 표기,2007,Other/Unknown,0,False
+복수 표기,2008,Malfunction,0,False
+복수 표기,2008,Injury,0,False
+복수 표기,2008,Death,0,False
+복수 표기,2008,Other/Unknown,0,False
+복수 표기,2009,Malfunction,0,False
+복수 표기,2009,Injury,0,False
+복수 표기,2009,Death,0,False
+복수 표기,2009,Other/Unknown,0,False
+복수 표기,2010,Malfunction,0,False
+복수 표기,2010,Injury,0,False
+복수 표기,2010,Death,0,False
+복수 표기,2010,Other/Unknown,0,False
+복수 표기,2011,Malfunction,0,False
+복수 표기,2011,Injury,0,False
+복수 표기,2011,Death,0,False
+복수 표기,2011,Other/Unknown,0,False
+복수 표기,2012,Malfunction,0,False
+복수 표기,2012,Injury,0,False
+복수 표기,2012,Death,0,False
+복수 표기,2012,Other/Unknown,0,False
+복수 표기,2013,Malfunction,1,False
+복수 표기,2013,Injury,0,False
+복수 표기,2013,Death,0,False
+복수 표기,2013,Other/Unknown,0,False
+복수 표기,2014,Malfunction,0,False
+복수 표기,2014,Injury,0,False
+복수 표기,2014,Death,0,False
+복수 표기,2014,Other/Unknown,0,False
+복수 표기,2015,Malfunction,0,False
+복수 표기,2015,Injury,0,False
+복수 표기,2015,Death,0,False
+복수 표기,2015,Other/Unknown,0,False
+복수 표기,2016,Malfunction,0,False
+복수 표기,2016,Injury,0,False
+복수 표기,2016,Death,0,False
+복수 표기,2016,Other/Unknown,0,False
+복수 표기,2017,Malfunction,19,False
+복수 표기,2017,Injury,0,False
+복수 표기,2017,Death,0,False
+복수 표기,2017,Other/Unknown,0,False
+복수 표기,2018,Malfunction,170,False
+복수 표기,2018,Injury,15,False
+복수 표기,2018,Death,0,False
+복수 표기,2018,Other/Unknown,0,False
+복수 표기,2019,Malfunction,110,False
+복수 표기,2019,Injury,12,False
+복수 표기,2019,Death,1,False
+복수 표기,2019,Other/Unknown,0,False
+복수 표기,2020,Malfunction,129,False
+복수 표기,2020,Injury,17,False
+복수 표기,2020,Death,0,False
+복수 표기,2020,Other/Unknown,0,False
+복수 표기,2021,Malfunction,132,False
+복수 표기,2021,Injury,15,False
+복수 표기,2021,Death,0,False
+복수 표기,2021,Other/Unknown,0,False
+복수 표기,2022,Malfunction,128,False
+복수 표기,2022,Injury,30,False
+복수 표기,2022,Death,0,False
+복수 표기,2022,Other/Unknown,0,False
+복수 표기,2023,Malfunction,287,False
+복수 표기,2023,Injury,21,False
+복수 표기,2023,Death,0,False
+복수 표기,2023,Other/Unknown,0,False
+복수 표기,2024,Malfunction,70,False
+복수 표기,2024,Injury,3,False
+복수 표기,2024,Death,0,False
+복수 표기,2024,Other/Unknown,0,False
+복수 표기,2025,Malfunction,402,False
+복수 표기,2025,Injury,4,False
+복수 표기,2025,Death,0,False
+복수 표기,2025,Other/Unknown,0,False
+복수 표기,2026,Malfunction,273,True
+복수 표기,2026,Injury,4,True
+복수 표기,2026,Death,0,True
+복수 표기,2026,Other/Unknown,2,True
+브랜드명 없음,2000,Malfunction,0,False
+브랜드명 없음,2000,Injury,0,False
+브랜드명 없음,2000,Death,0,False
+브랜드명 없음,2000,Other/Unknown,0,False
+브랜드명 없음,2001,Malfunction,0,False
+브랜드명 없음,2001,Injury,0,False
+브랜드명 없음,2001,Death,0,False
+브랜드명 없음,2001,Other/Unknown,0,False
+브랜드명 없음,2002,Malfunction,0,False
+브랜드명 없음,2002,Injury,0,False
+브랜드명 없음,2002,Death,0,False
+브랜드명 없음,2002,Other/Unknown,0,False
+브랜드명 없음,2003,Malfunction,1,False
+브랜드명 없음,2003,Injury,0,False
+브랜드명 없음,2003,Death,0,False
+브랜드명 없음,2003,Other/Unknown,0,False
+브랜드명 없음,2004,Malfunction,0,False
+브랜드명 없음,2004,Injury,0,False
+브랜드명 없음,2004,Death,0,False
+브랜드명 없음,2004,Other/Unknown,0,False
+브랜드명 없음,2005,Malfunction,0,False
+브랜드명 없음,2005,Injury,0,False
+브랜드명 없음,2005,Death,0,False
+브랜드명 없음,2005,Other/Unknown,0,False
+브랜드명 없음,2006,Malfunction,0,False
+브랜드명 없음,2006,Injury,0,False
+브랜드명 없음,2006,Death,0,False
+브랜드명 없음,2006,Other/Unknown,0,False
+브랜드명 없음,2007,Malfunction,1,False
+브랜드명 없음,2007,Injury,0,False
+브랜드명 없음,2007,Death,0,False
+브랜드명 없음,2007,Other/Unknown,0,False
+브랜드명 없음,2008,Malfunction,0,False
+브랜드명 없음,2008,Injury,0,False
+브랜드명 없음,2008,Death,0,False
+브랜드명 없음,2008,Other/Unknown,0,False
+브랜드명 없음,2009,Malfunction,2,False
+브랜드명 없음,2009,Injury,0,False
+브랜드명 없음,2009,Death,0,False
+브랜드명 없음,2009,Other/Unknown,1,False
+브랜드명 없음,2010,Malfunction,2,False
+브랜드명 없음,2010,Injury,2,False
+브랜드명 없음,2010,Death,0,False
+브랜드명 없음,2010,Other/Unknown,0,False
+브랜드명 없음,2011,Malfunction,0,False
+브랜드명 없음,2011,Injury,0,False
+브랜드명 없음,2011,Death,0,False
+브랜드명 없음,2011,Other/Unknown,0,False
+브랜드명 없음,2012,Malfunction,1,False
+브랜드명 없음,2012,Injury,0,False
+브랜드명 없음,2012,Death,0,False
+브랜드명 없음,2012,Other/Unknown,0,False
+브랜드명 없음,2013,Malfunction,1,False
+브랜드명 없음,2013,Injury,1,False
+브랜드명 없음,2013,Death,0,False
+브랜드명 없음,2013,Other/Unknown,0,False
+브랜드명 없음,2014,Malfunction,0,False
+브랜드명 없음,2014,Injury,1,False
+브랜드명 없음,2014,Death,1,False
+브랜드명 없음,2014,Other/Unknown,0,False
+브랜드명 없음,2015,Malfunction,4,False
+브랜드명 없음,2015,Injury,0,False
+브랜드명 없음,2015,Death,0,False
+브랜드명 없음,2015,Other/Unknown,0,False
+브랜드명 없음,2016,Malfunction,2,False
+브랜드명 없음,2016,Injury,1,False
+브랜드명 없음,2016,Death,0,False
+브랜드명 없음,2016,Other/Unknown,0,False
+브랜드명 없음,2017,Malfunction,4,False
+브랜드명 없음,2017,Injury,0,False
+브랜드명 없음,2017,Death,0,False
+브랜드명 없음,2017,Other/Unknown,0,False
+브랜드명 없음,2018,Malfunction,8,False
+브랜드명 없음,2018,Injury,1,False
+브랜드명 없음,2018,Death,0,False
+브랜드명 없음,2018,Other/Unknown,0,False
+브랜드명 없음,2019,Malfunction,89,False
+브랜드명 없음,2019,Injury,3,False
+브랜드명 없음,2019,Death,0,False
+브랜드명 없음,2019,Other/Unknown,0,False
+브랜드명 없음,2020,Malfunction,31,False
+브랜드명 없음,2020,Injury,11,False
+브랜드명 없음,2020,Death,0,False
+브랜드명 없음,2020,Other/Unknown,0,False
+브랜드명 없음,2021,Malfunction,16,False
+브랜드명 없음,2021,Injury,24,False
+브랜드명 없음,2021,Death,0,False
+브랜드명 없음,2021,Other/Unknown,0,False
+브랜드명 없음,2022,Malfunction,198,False
+브랜드명 없음,2022,Injury,167,False
+브랜드명 없음,2022,Death,1,False
+브랜드명 없음,2022,Other/Unknown,0,False
+브랜드명 없음,2023,Malfunction,735,False
+브랜드명 없음,2023,Injury,356,False
+브랜드명 없음,2023,Death,0,False
+브랜드명 없음,2023,Other/Unknown,0,False
+브랜드명 없음,2024,Malfunction,564,False
+브랜드명 없음,2024,Injury,166,False
+브랜드명 없음,2024,Death,1,False
+브랜드명 없음,2024,Other/Unknown,0,False
+브랜드명 없음,2025,Malfunction,898,False
+브랜드명 없음,2025,Injury,90,False
+브랜드명 없음,2025,Death,0,False
+브랜드명 없음,2025,Other/Unknown,0,False
+브랜드명 없음,2026,Malfunction,1444,True
+브랜드명 없음,2026,Injury,25,True
+브랜드명 없음,2026,Death,2,True
+브랜드명 없음,2026,Other/Unknown,2,True
+미분류,2000,Malfunction,1,False
+미분류,2000,Injury,0,False
+미분류,2000,Death,0,False
+미분류,2000,Other/Unknown,0,False
+미분류,2001,Malfunction,27,False
+미분류,2001,Injury,0,False
+미분류,2001,Death,0,False
+미분류,2001,Other/Unknown,0,False
+미분류,2002,Malfunction,61,False
+미분류,2002,Injury,1,False
+미분류,2002,Death,0,False
+미분류,2002,Other/Unknown,0,False
+미분류,2003,Malfunction,5,False
+미분류,2003,Injury,1,False
+미분류,2003,Death,0,False
+미분류,2003,Other/Unknown,0,False
+미분류,2004,Malfunction,5,False
+미분류,2004,Injury,0,False
+미분류,2004,Death,0,False
+미분류,2004,Other/Unknown,0,False
+미분류,2005,Malfunction,1,False
+미분류,2005,Injury,0,False
+미분류,2005,Death,0,False
+미분류,2005,Other/Unknown,0,False
+미분류,2006,Malfunction,4,False
+미분류,2006,Injury,0,False
+미분류,2006,Death,0,False
+미분류,2006,Other/Unknown,0,False
+미분류,2007,Malfunction,3,False
+미분류,2007,Injury,0,False
+미분류,2007,Death,0,False
+미분류,2007,Other/Unknown,3,False
+미분류,2008,Malfunction,8,False
+미분류,2008,Injury,0,False
+미분류,2008,Death,0,False
+미분류,2008,Other/Unknown,7,False
+미분류,2009,Malfunction,60,False
+미분류,2009,Injury,2,False
+미분류,2009,Death,0,False
+미분류,2009,Other/Unknown,12,False
+미분류,2010,Malfunction,116,False
+미분류,2010,Injury,16,False
+미분류,2010,Death,0,False
+미분류,2010,Other/Unknown,3,False
+미분류,2011,Malfunction,84,False
+미분류,2011,Injury,20,False
+미분류,2011,Death,1,False
+미분류,2011,Other/Unknown,12,False
+미분류,2012,Malfunction,155,False
+미분류,2012,Injury,39,False
+미분류,2012,Death,0,False
+미분류,2012,Other/Unknown,7,False
+미분류,2013,Malfunction,171,False
+미분류,2013,Injury,40,False
+미분류,2013,Death,1,False
+미분류,2013,Other/Unknown,2,False
+미분류,2014,Malfunction,154,False
+미분류,2014,Injury,14,False
+미분류,2014,Death,0,False
+미분류,2014,Other/Unknown,2,False
+미분류,2015,Malfunction,90,False
+미분류,2015,Injury,17,False
+미분류,2015,Death,0,False
+미분류,2015,Other/Unknown,1,False
+미분류,2016,Malfunction,162,False
+미분류,2016,Injury,21,False
+미분류,2016,Death,0,False
+미분류,2016,Other/Unknown,0,False
+미분류,2017,Malfunction,151,False
+미분류,2017,Injury,30,False
+미분류,2017,Death,0,False
+미분류,2017,Other/Unknown,5,False
+미분류,2018,Malfunction,50,False
+미분류,2018,Injury,10,False
+미분류,2018,Death,0,False
+미분류,2018,Other/Unknown,0,False
+미분류,2019,Malfunction,52,False
+미분류,2019,Injury,10,False
+미분류,2019,Death,0,False
+미분류,2019,Other/Unknown,0,False
+미분류,2020,Malfunction,35,False
+미분류,2020,Injury,18,False
+미분류,2020,Death,0,False
+미분류,2020,Other/Unknown,1,False
+미분류,2021,Malfunction,50,False
+미분류,2021,Injury,23,False
+미분류,2021,Death,1,False
+미분류,2021,Other/Unknown,0,False
+미분류,2022,Malfunction,190,False
+미분류,2022,Injury,58,False
+미분류,2022,Death,0,False
+미분류,2022,Other/Unknown,1,False
+미분류,2023,Malfunction,250,False
+미분류,2023,Injury,67,False
+미분류,2023,Death,2,False
+미분류,2023,Other/Unknown,2,False
+미분류,2024,Malfunction,213,False
+미분류,2024,Injury,59,False
+미분류,2024,Death,0,False
+미분류,2024,Other/Unknown,3,False
+미분류,2025,Malfunction,266,False
+미분류,2025,Injury,45,False
+미분류,2025,Death,2,False
+미분류,2025,Other/Unknown,0,False
+미분류,2026,Malfunction,298,True
+미분류,2026,Injury,55,True
+미분류,2026,Death,0,True
+미분류,2026,Other/Unknown,7,True

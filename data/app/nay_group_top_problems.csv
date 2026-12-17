@@ -1,0 +1,111 @@
+device_group,rank,problem,n_reports
+da Vinci Xi,1,Visual Prompts will not Clear,5435
+da Vinci Xi,2,Output Problem,4334
+da Vinci Xi,3,Adverse Event Without Identified Device or Use Problem,1299
+da Vinci Xi,4,Energy Output Problem,883
+da Vinci Xi,4,Unintended System Motion,883
+da Vinci Xi,6,No Device Output,848
+da Vinci Xi,7,No Display/Image,536
+da Vinci Xi,8,Failure to Deliver Energy,379
+da Vinci Xi,9,Unintended Movement,343
+da Vinci Xi,10,Physical Resistance/Sticking,341
+da Vinci Si,1,Device Displays Incorrect Message,535
+da Vinci Si,2,Insufficient Device Problem Information,390
+da Vinci Si,3,Adverse Event Without Identified Device or Use Problem,356
+da Vinci Si,4,Device Operates Differently Than Expected,321
+da Vinci Si,5,Visual Prompts will not Clear,313
+da Vinci Si,6,Defective Component,125
+da Vinci Si,7,No Device Output,96
+da Vinci Si,8,No Display/Image,88
+da Vinci Si,9,Electrical /Electronic Property Problem,82
+da Vinci Si,10,Output Problem,73
+da Vinci SP,1,Visual Prompts will not Clear,204
+da Vinci SP,2,Adverse Event Without Identified Device or Use Problem,156
+da Vinci SP,3,Output Problem,148
+da Vinci SP,4,No Device Output,96
+da Vinci SP,5,Unintended System Motion,57
+da Vinci SP,6,Energy Output Problem,37
+da Vinci SP,7,Insufficient Device Problem Information,27
+da Vinci SP,8,Unintended Movement,24
+da Vinci SP,9,Material Integrity Problem,19
+da Vinci SP,10,No Display/Image,15
+da Vinci X,1,Visual Prompts will not Clear,426
+da Vinci X,2,Adverse Event Without Identified Device or Use Problem,218
+da Vinci X,3,Output Problem,152
+da Vinci X,4,Unintended System Motion,64
+da Vinci X,5,No Device Output,46
+da Vinci X,6,Insufficient Device Problem Information,26
+da Vinci X,7,Positioning Problem,24
+da Vinci X,8,Physical Resistance/Sticking,20
+da Vinci X,9,Unintended Movement,17
+da Vinci X,10,Positioning Failure,11
+da Vinci S,1,Device Displays Incorrect Message,265
+da Vinci S,2,Insufficient Device Problem Information,118
+da Vinci S,3,Device Operates Differently Than Expected,89
+da Vinci S,4,Adverse Event Without Identified Device or Use Problem,72
+da Vinci S,5,Break,30
+da Vinci S,5,Poor Quality Image,30
+da Vinci S,7,No Display/Image,25
+da Vinci S,8,Image Display Error/Artifact,21
+da Vinci S,9,Unknown (for use when the device problem is not known),20
+da Vinci S,10,Replace,18
+da Vinci 5,1,Visual Prompts will not Clear,1413
+da Vinci 5,2,Output Problem,518
+da Vinci 5,3,Human-Device Interface Problem,119
+da Vinci 5,4,Positioning Problem,91
+da Vinci 5,5,Adverse Event Without Identified Device or Use Problem,90
+da Vinci 5,6,No Device Output,75
+da Vinci 5,6,Unintended System Motion,75
+da Vinci 5,8,Connection Problem,62
+da Vinci 5,9,Unintended Movement,57
+da Vinci 5,10,Failure to Power Up,54
+da Vinci(모델 미표기),1,Detachment of Device or Device Component,564
+da Vinci(모델 미표기),2,Insufficient Device Problem Information,363
+da Vinci(모델 미표기),3,Adverse Event Without Identified Device or Use Problem,326
+da Vinci(모델 미표기),4,Material Fragmentation,273
+da Vinci(모델 미표기),5,Break,240
+da Vinci(모델 미표기),6,Device Displays Incorrect Message,175
+da Vinci(모델 미표기),7,Material Separation,170
+da Vinci(모델 미표기),8,"Material Split, Cut or Torn",131
+da Vinci(모델 미표기),9,Failure to Deliver Energy,108
+da Vinci(모델 미표기),10,Difficult to Open or Close,107
+EndoWrist·기구·부속,1,"Material Split, Cut or Torn",46034
+EndoWrist·기구·부속,2,Break,12646
+EndoWrist·기구·부속,3,Material Frayed,11713
+EndoWrist·기구·부속,4,Material Fragmentation,7601
+EndoWrist·기구·부속,5,Difficult to Open or Close,6143
+EndoWrist·기구·부속,6,Detachment of Device or Device Component,4859
+EndoWrist·기구·부속,7,No Apparent Adverse Event,2528
+EndoWrist·기구·부속,8,Thermal Decomposition of Device,2494
+EndoWrist·기구·부속,9,Unintended Movement,2328
+EndoWrist·기구·부속,10,Unintended System Motion,1549
+복수 표기,1,"Material Split, Cut or Torn",599
+복수 표기,2,Break,319
+복수 표기,3,Detachment of Device or Device Component,207
+복수 표기,4,Thermal Decomposition of Device,132
+복수 표기,5,Arcing,123
+복수 표기,6,Material Fragmentation,104
+복수 표기,7,Difficult to Open or Close,83
+복수 표기,8,Failure to Deliver Energy,70
+복수 표기,9,Unintended System Motion,50
+복수 표기,10,No Apparent Adverse Event,42
+브랜드명 없음,1,Detachment of Device or Device Component,1354
+브랜드명 없음,2,Break,1134
+브랜드명 없음,3,Image Orientation Incorrect,587
+브랜드명 없음,4,No Device Output,366
+브랜드명 없음,5,"Material Split, Cut or Torn",315
+브랜드명 없음,6,Material Fragmentation,155
+브랜드명 없음,7,Output Problem,150
+브랜드명 없음,8,Material Separation,114
+브랜드명 없음,9,Thermal Decomposition of Device,111
+브랜드명 없음,10,Unintended System Motion,94
+미분류,1,Break,725
+미분류,2,Difficult to Open or Close,334
+미분류,3,Arcing,331
+미분류,4,Detachment Of Device Component,253
+미분류,5,Component Falling,230
+미분류,6,Detachment of Device or Device Component,193
+미분류,7,Unintended System Motion,150
+미분류,8,Hole In Material,125
+미분류,9,Device Operates Differently Than Expected,82
+미분류,9,Material Fragmentation,82
