@@ -17,6 +17,7 @@ PRIMARY_LINKS = [
     ("recalls", "리콜", ":material/assignment_return:", "리콜 상세와 510(k) 결정 타임라인을 봅니다."),
 ]
 SECONDARY_LINKS = [
+    ("appendix", "근거 부록", ":material/file_download:", "기기와 기간을 골라 원문 근거와 검토 의견 양식을 Excel로 받습니다."),
     ("kr_holdings", "국내 보유 현황", ":material/local_hospital:", "심평원에 신고된 로봇수술기 보유 현황을 봅니다."),
     ("guide", "읽는 법·용어집", ":material/menu_book:", "데이터 범위와 용어, 집계 규칙을 확인합니다."),
 ]

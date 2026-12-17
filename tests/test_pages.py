@@ -97,7 +97,7 @@ def test_home_scope_table_equals_app_files(pages):
 
 def test_home_links_to_status_and_guide(pages):
     links = [e.proto.page for e in pages["home"].get("page_link")]
-    assert links == ["status", "explore", "recalls", "kr-holdings", "guide"]  # page_link proto에는 url_path가 담긴다
+    assert links == ["status", "explore", "recalls", "appendix", "kr-holdings", "guide"]  # page_link proto에는 url_path가 담긴다
 
 
 def test_home_intro_cards_and_limits(pages):

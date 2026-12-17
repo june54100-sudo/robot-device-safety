@@ -1,0 +1,186 @@
+"""고정 스냅샷에서 조사 범위와 원문을 추적할 수 있는 검토 부록을 만든다."""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+from itertools import islice
+from dataclasses import dataclass
+from pathlib import Path
+from urllib.parse import urlencode
+
+import pandas as pd
+from openpyxl import Workbook
+from openpyxl.cell import WriteOnlyCell
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
+from openpyxl.styles import Alignment, Font
+from openpyxl.utils import get_column_letter
+
+from src.aggregate import CATEGORIES
+from src.evidence_summary import GROUP_NOTE, RECALL_NOTE
+from src.narratives import maude_url
+from src.recall_links import event_groups
+from src.reports_list import ALL, filter_reports
+from src.ui_common import ATTRIBUTION, REPORT_NOTICES, snapshot_date
+
+APPENDIX_PATH = "/appendix.xlsx"
+SOURCE_FILES = ("reports_list.parquet", "recalls_table.csv", "recall_products.csv", "meta.json")
+
+
+@dataclass(frozen=True)
+class Scope:
+    code: str
+    start: int
+    end: int
+    group: str = ALL
+
+
+def load_inputs(base: Path) -> dict:
+    return {
+        "reports": pd.read_parquet(base / "reports_list.parquet"),
+        "recalls": pd.read_csv(base / "recalls_table.csv", dtype=str, keep_default_na=False),
+        "products": pd.read_csv(base / "recall_products.csv", dtype=str, keep_default_na=False),
+        "meta": json.loads((base / "meta.json").read_text(encoding="utf-8")),
+        "hashes": {name: hashlib.sha256((base / name).read_bytes()).hexdigest() for name in SOURCE_FILES},
+    }
+
+
+def select_records(inputs: dict, scope: Scope) -> tuple[pd.DataFrame, pd.DataFrame]:
+    if scope.code not in ("NAY", "PHL") or not 1900 <= scope.start <= scope.end <= 2100:
+        raise ValueError("제품코드와 기간을 확인하세요")
+    reports = inputs["reports"]
+    reports = reports[reports["product_code"] == scope.code]
+    groups = set(reports["device_group"]) if scope.code == "NAY" else set()
+    if scope.group != ALL and scope.group not in groups:
+        raise ValueError("선택할 수 없는 기종입니다")
+    reports = filter_reports(reports, (scope.start, scope.end), scope.group, list(CATEGORIES), None)
+    recalls = inputs["recalls"]
+    recalls = recalls[recalls["product_code"] == scope.code]
+    # 보고는 FDA 접수 연도, 리콜은 개시 연도에 각각 기간을 적용한다.
+    years = pd.to_datetime(recalls["event_date_initiated"], errors="raise").dt.year
+    recalls = recalls[years.between(scope.start, scope.end)]
+    if scope.group != ALL:
+        products = inputs["products"]
+        links = event_groups(products[products["product_code"] == scope.code])
+        ids = {key for key, groups in links.items() if scope.group in groups}
+        recalls = recalls[recalls["res_event_number"].isin(ids)]
+    return reports, recalls.sort_values(["event_date_initiated", "res_event_number"], ascending=[False, True])
+
+
+def appendix_url(scope: Scope) -> str:
+    return APPENDIX_PATH + "?" + urlencode(vars(scope))
+
+
+def build_appendix(inputs: dict, scope: Scope) -> bytes:
+    reports, recalls = select_records(inputs, scope)
+    snap = snapshot_date(inputs["meta"])
+    wb = Workbook(write_only=True)
+    wrap = Alignment(wrap_text=True, vertical="top")
+    bold = Font(bold=True)
+    link_font = Font(color="0563C1", underline="single")
+
+    def sheet(name, headers, rows, widths):
+        ws = wb.create_sheet(name)
+        ws.freeze_panes = "A2"
+        for i, width in enumerate(widths, 1):
+            ws.column_dimensions[get_column_letter(i)].width = width
+        cells = []
+        for value in headers:
+            cell = WriteOnlyCell(ws, value=value)
+            cell.font = bold
+            cells.append(cell)
+        ws.append(cells)
+        for row in rows:
+            cells = []
+            for value in row:
+                if isinstance(value, str):
+                    value = ILLEGAL_CHARACTERS_RE.sub("�", value)
+                cell = WriteOnlyCell(ws, value=value)
+                if isinstance(value, str):
+                    cell.data_type = "s"  # 원문·사용자 기입란의 Excel 수식 실행 방지
+                    cell.alignment = wrap
+                    if value.startswith("https://") and "\n" not in value:
+                        # 고정 URL 문자열만 인자로 넣어 대량 하이퍼링크 관계 생성 비용을 피한다.
+                        target = value.replace('"', '""')
+                        cell.value = f'=HYPERLINK("{target}","{target}")'
+                        cell.font = link_font
+                cells.append(cell)
+            ws.append(cells)
+        return ws
+
+    scope_rows = [
+        ("문서", "로봇 의료기기 외부 공개 데이터 검토 부록"),
+        ("작성 상태", "담당자 검토 전 초안. 검토 의견 시트와 목록의 관련성·의견 칸을 작성하세요"),
+        ("제품코드", scope.code), ("기종", scope.group),
+        ("조사 기간", f"{scope.start}-01-01 ~ {scope.end}-12-31"),
+        ("스냅샷 수집일", snap),
+        ("기간 적용", "보고는 FDA 접수일(date_received), 리콜은 개시일(event_date_initiated) 기준"),
+        ("부분 연도", f"{inputs['meta']['y_last']}년 자료는 스냅샷까지의 부분 연도"),
+        ("포함 기준", "선택 제품코드·기종·연도에 해당하는 보고와 리콜. 보고 유형은 전체 포함"),
+        ("중복 제거", "보고는 mdr_report_key, 리콜은 res_event_number 기준. 요약 보고도 보고 1건으로 집계"),
+        ("보고 수", len(reports)), ("리콜 사건 수", len(recalls)),
+        ("원문 없는 보고 수", int(reports["text_head"].eq("").sum())),
+        ("원문 범위", "보고 원문은 앞 300자, 리콜 사유는 저장된 요약. 전체 내용은 FDA 원문에서 확인"),
+        ("파일 문자 처리", "Excel에 저장할 수 없는 원문의 제어문자는 �로 표시. 원문 확인은 FDA 링크 사용"),
+        ("문제 유형", "한 보고의 문제 유형을 값별로 집계하므로 합계가 보고 수보다 클 수 있음"),
+        ("기종 연결", GROUP_NOTE), ("리콜 연결", RECALL_NOTE),
+        ("관련성 검토", "같은 제품코드·기종 묶음의 자료가 자사 제품에 적용되는지는 담당자가 확인"),
+        ("PHL 해석", "PHL 소표본은 사례 목록으로 검토. 순위와 통계적 추론을 제공하지 않음"),
+        *[("해석상 한계", n) for n in REPORT_NOTICES],
+        ("공식 API 설명", "https://open.fda.gov/apis/device/event/"),
+        ("리콜 API 설명", "https://open.fda.gov/apis/device/recall/"),
+        ("출처", ATTRIBUTION),
+    ]
+    for kind in ("event", "recall"):
+        scope_rows.append((f"{kind} 원천 갱신일", inputs["meta"]["snapshot"][f"{kind}/{scope.code}"]["last_updated"]))
+        field = "device.device_report_product_code" if kind == "event" else "product_code"
+        scope_rows.append((f"{kind} 수집 조건", f"{field}:{scope.code}"))
+    scope_rows += [(f"SHA256 {name}", digest) for name, digest in inputs["hashes"].items()]
+    sheet("조사 범위와 방법", ("항목", "내용"), scope_rows, (30, 110))
+
+    summary = [("보고 합계", "", len(reports)), ("리콜 사건 합계", "", len(recalls))]
+    if scope.code == "NAY":
+        yearly = reports.groupby(["year_received", "event_category"]).size()
+        summary += [("접수 연도별 보고", f"{year} / {category}", int(n)) for (year, category), n in yearly.items()]
+        problems = reports["problems"].str.split("; ").explode()
+        counts = problems[problems.ne("")].value_counts()
+        # 원문 값 그대로, 10위 동점까지. 보고별 문제는 목록 파일에서 이미 중복 제거됨.
+        ranks = counts.rank(method="min", ascending=False)
+        summary += [(f"문제 유형 순위 {int(ranks[p])}", p, int(n)) for p, n in counts.items() if ranks[p] <= 10]
+    sheet("집계", ("구분", "값", "건수"), summary, (28, 65, 18))
+
+    def report_rows():
+        for r in reports.itertuples(index=False):
+            yield (r.mdr_report_key, r.date_received, r.brand_name, r.device_group, r.event_category,
+                   r.problems, str(r.summary_report_flag), r.text_head, maude_url(r.mdr_report_key, scope.code), "미검토", "")
+
+    rows = report_rows()
+    # 큰 목록도 시트 단위로 살펴볼 수 있게 전체 목록을 60,000행씩 나눈다.
+    for page in range(max(1, (len(reports) + 59_999) // 60_000)):
+        name = "보고 근거 목록" if page == 0 else f"보고 근거 목록 {page + 1}"
+        sheet(name, ("MDR 번호", "FDA 접수일", "브랜드 원문", "기종", "보고 유형 원문", "문제 유형 원문",
+              "요약 보고", "원문 앞 300자", "FDA 원문 URL", "자사 제품 관련성", "담당자 검토 의견"),
+              islice(rows, 60_000), (20, 16, 28, 24, 22, 50, 14, 70, 55, 24, 55))
+
+    def recall_rows():
+        products = inputs["products"]
+        products = products[products["product_code"] == scope.code]
+        descriptions = products.groupby("res_event_number")["product_description"].agg(
+            lambda values: "\n".join(dict.fromkeys(values)))
+        for r in recalls.itertuples(index=False):
+            url = "https://api.fda.gov/device/recall.json?" + urlencode({"search": f"res_event_number:{r.res_event_number}", "limit": 1000})
+            yield (r.res_event_number, r.event_date_initiated, r.root_cause_display, r.reason_summary,
+                   r.recall_status, descriptions.get(r.res_event_number, ""), url, "미검토", "")
+
+    sheet("리콜 근거 목록", ("사건 번호", "리콜 개시일", "원인 원문", "사유 요약 원문", "상태 원문", "대상 제품 설명 발췌",
+          "FDA 사건 레코드 URL", "자사 제품 관련성", "담당자 검토 의견"), recall_rows(), (18, 18, 35, 80, 25, 70, 60, 24, 55))
+    sheet("검토 의견", ("검토 항목", "담당자 작성"), [
+        ("검토 대상 자사 제품과 모델", ""), ("사용목적과 비교 대상 선정 근거", ""),
+        ("작성자와 작성일", ""), ("검토자와 검토일", ""),
+        ("추가 포함 또는 제외한 근거 번호와 사유", ""), ("자사 제품과 관련된 관찰 내용", ""),
+        ("추가 확인이 필요한 사항과 담당자", ""), ("내부 문서 연결 번호", ""),
+        ("최종 검토 의견", ""), ("승인 상태", "미검토"),
+    ], (45, 110))
+    out = io.BytesIO()
+    wb.save(out)
+    return out.getvalue()

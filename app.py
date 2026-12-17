@@ -8,12 +8,13 @@ import os
 from pathlib import Path
 
 import streamlit as st
-from starlette.responses import PlainTextResponse, Response
+from starlette.responses import PlainTextResponse, Response, StreamingResponse
 from starlette.routing import Route
 
 from src import ui_common as ui  # C20: 공통 부분은 src/ (streamlit_app.py는 페이지 라우터)
 from src.evidence_summary import SUMMARY_PATH, build_summary, load_inputs, summary_filename, summary_groups
 from src.report_xlsx import MIME, build_report
+from src.evidence_appendix import APPENDIX_PATH, Scope, build_appendix, load_inputs as load_appendix_inputs
 
 os.environ[ui.REPORT_ROUTE_ENV] = "1"
 
@@ -50,6 +51,22 @@ def summary(request) -> Response:
     })
 
 
+def appendix(request) -> Response:
+    query = request.query_params
+    try:
+        scope = Scope(query.get("code", "NAY"), int(query["start"]), int(query["end"]), query.get("group", "전체"))
+        body = build_appendix(load_appendix_inputs(ui.app_dir()), scope)
+    except (ValueError, KeyError):
+        return PlainTextResponse("제품코드와 조사 기간을 확인하세요", status_code=400)
+    except Exception:
+        return PlainTextResponse(ui.LOAD_ERROR, status_code=500)
+    return StreamingResponse((body[i:i + 65536] for i in range(0, len(body), 65536)), media_type=MIME, headers={
+        "Content-Disposition": f'attachment; filename="evidence-appendix_{scope.code}_{scope.start}-{scope.end}.xlsx"',
+        "Cache-Control": "no-store",
+    })
+
+
 app = st.App(str(Path(__file__).resolve().parent / "streamlit_app.py"),
              routes=[Route(ui.REPORT_PATH, report, methods=["GET"]),
-                     Route(SUMMARY_PATH, summary, methods=["GET"])])
+                     Route(SUMMARY_PATH, summary, methods=["GET"]),
+                     Route(APPENDIX_PATH, appendix, methods=["GET"])])
