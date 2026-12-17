@@ -5,6 +5,7 @@ C17b (D-043): Excel 리포트는 서버 메모리(/media) 대신 `/report.xlsx` 
 서버리스에서는 다운로드 요청이 다른 인스턴스로 갈 수 있어, 어느 인스턴스든 같은 파일을 만들 수 있게 한다.
 """
 import os
+import logging
 from pathlib import Path
 
 import streamlit as st
@@ -59,6 +60,7 @@ def appendix(request) -> Response:
     except (ValueError, KeyError):
         return PlainTextResponse("제품코드와 조사 기간을 확인하세요", status_code=400)
     except Exception:
+        logging.exception("Evidence appendix generation failed")
         return PlainTextResponse(ui.LOAD_ERROR, status_code=500)
     return StreamingResponse((body[i:i + 65536] for i in range(0, len(body), 65536)), media_type=MIME, headers={
         "Content-Disposition": f'attachment; filename="evidence-appendix_{scope.code}_{scope.start}-{scope.end}.xlsx"',
