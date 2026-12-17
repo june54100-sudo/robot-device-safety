@@ -31,6 +31,10 @@
    "robot": 23
   }
  },
+ "ortho_robot": {
+  "OLO": 10603,
+  "HAW": 2330
+ },
  "card_group": "da Vinci Xi",
  "card_510k": 22,
  "card_ifu_pdf": "https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231224.pdf"

@@ -1,0 +1,20 @@
+{
+ "codes": {
+  "OLO": {
+   "event_last_updated": "2026-12-09",
+   "event_fetched_at": "2026-12-17T13:50:27+00:00",
+   "recall_last_updated": "2026-12-12",
+   "recall_fetched_at": "2026-12-17T13:50:31+00:00",
+   "robot": 10603,
+   "not_robot": 10706
+  },
+  "HAW": {
+   "event_last_updated": "2026-12-09",
+   "event_fetched_at": "2026-12-17T14:01:17+00:00",
+   "recall_last_updated": "2026-12-12",
+   "recall_fetched_at": "2026-12-17T14:01:27+00:00",
+   "robot": 2330,
+   "not_robot": 40871
+  }
+ }
+}

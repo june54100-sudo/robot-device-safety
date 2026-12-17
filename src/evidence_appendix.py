@@ -25,10 +25,18 @@ from src.evidence_summary import GROUP_NOTE, RECALL_NOTE
 from src.narratives import maude_url
 from src.recall_links import event_groups
 from src.reports_list import ALL, filter_reports
+from src.robot_platforms import NOT_ROBOT
 from src.ui_common import ATTRIBUTION, REPORT_NOTICES, snapshot_date
 
 APPENDIX_PATH = "/appendix.xlsx"
 SOURCE_FILES = ("reports_list.parquet", "recalls_table.csv", "recall_products.csv", "meta.json")
+ORTHO_FILES = ("reports_list_ortho.parquet", "ortho_recalls.csv", "ortho_recall_products.csv", "ortho_list_meta.json")
+ORTHO = ("OLO", "HAW")  # C44 (D-073): 로봇 플랫폼 이름이 있는 보고만, '기종' = 로봇 플랫폼
+APPENDIX_CODES = ("NAY", "PHL", *ORTHO)
+ORTHO_GROUP_NOTE = ("로봇 플랫폼은 보고서 브랜드명에 있는 플랫폼 이름(Mazor·Mako·ROSA 등) 글자로 정했으며 제조사 확인이 아니다. "
+                    "두 플랫폼 이름이 함께 있으면 '복수 표기'")
+ORTHO_RECALL_NOTE = ("리콜은 리콜 제품 설명(원문)에 있는 플랫폼 이름 글자로 연결했으며 한 리콜이 여러 플랫폼에 걸릴 수 있다. "
+                     "제품 설명에 플랫폼 이름이 없는 리콜은 포함하지 않는다. 연결은 원인·시간 관계를 뜻하지 않는다")
 REVIEW_FIELDS = (
     ("product", "검토 대상 자사 제품과 모델"),
     ("purpose", "사용목적과 비교 대상 선정 근거"),
@@ -78,21 +86,26 @@ class Scope:
 
 
 def load_inputs(base: Path) -> dict:
+    csv = lambda name: pd.read_csv(base / name, dtype=str, keep_default_na=False)
     return {
-        "reports": pd.read_parquet(base / "reports_list.parquet"),
-        "recalls": pd.read_csv(base / "recalls_table.csv", dtype=str, keep_default_na=False),
-        "products": pd.read_csv(base / "recall_products.csv", dtype=str, keep_default_na=False),
+        "reports": pd.concat([pd.read_parquet(base / "reports_list.parquet"),
+                              pd.read_parquet(base / "reports_list_ortho.parquet")], ignore_index=True),
+        "recalls": pd.concat([csv("recalls_table.csv"), csv("ortho_recalls.csv")], ignore_index=True).fillna(""),
+        "products": pd.concat([csv("recall_products.csv"), csv("ortho_recall_products.csv")],
+                              ignore_index=True).fillna(""),
         "meta": json.loads((base / "meta.json").read_text(encoding="utf-8")),
-        "hashes": {name: hashlib.sha256((base / name).read_bytes()).hexdigest() for name in SOURCE_FILES},
+        "ortho_meta": json.loads((base / "ortho_list_meta.json").read_text(encoding="utf-8"))["codes"],
+        "hashes": {name: hashlib.sha256((base / name).read_bytes()).hexdigest()
+                   for name in (*SOURCE_FILES, *ORTHO_FILES)},
     }
 
 
 def select_records(inputs: dict, scope: Scope) -> tuple[pd.DataFrame, pd.DataFrame]:
-    if scope.code not in ("NAY", "PHL") or not 1900 <= scope.start <= scope.end <= 2100:
+    if scope.code not in APPENDIX_CODES or not 1900 <= scope.start <= scope.end <= 2100:
         raise ValueError("제품코드와 기간을 확인하세요")
     reports = inputs["reports"]
     reports = reports[reports["product_code"] == scope.code]
-    groups = set(reports["device_group"]) if scope.code == "NAY" else set()
+    groups = set(reports["device_group"]) if scope.code != "PHL" else set()
     if scope.group != ALL and scope.group not in groups:
         raise ValueError("선택할 수 없는 기종입니다")
     reports = filter_reports(reports, (scope.start, scope.end), scope.group, list(CATEGORIES), None)
@@ -101,7 +114,11 @@ def select_records(inputs: dict, scope: Scope) -> tuple[pd.DataFrame, pd.DataFra
     # 보고는 FDA 접수 연도, 리콜은 개시 연도에 각각 기간을 적용한다.
     years = pd.to_datetime(recalls["event_date_initiated"], errors="raise").dt.year
     recalls = recalls[years.between(scope.start, scope.end)]
-    if scope.group != ALL:
+    if scope.code in ORTHO:  # 로봇 리콜만, 플랫폼을 고르면 그 플랫폼이 연결된 리콜
+        platforms = recalls["platforms"].str.split("; ")
+        keep = platforms.map(lambda ps: NOT_ROBOT not in ps if scope.group == ALL else scope.group in ps)
+        recalls = recalls[keep]
+    elif scope.group != ALL:
         products = inputs["products"]
         links = event_groups(products[products["product_code"] == scope.code])
         ids = {key for key, groups in links.items() if scope.group in groups}
@@ -169,7 +186,10 @@ def build_appendix(inputs: dict, scope: Scope, review: dict | None = None) -> by
         ("원문 범위", "보고 원문은 앞 300자, 리콜 사유는 저장된 요약. 전체 내용은 FDA 원문에서 확인"),
         ("파일 문자 처리", "Excel에 저장할 수 없는 원문의 제어문자는 �로 표시. 원문 확인은 FDA 링크 사용"),
         ("문제 유형", "한 보고의 문제 유형을 값별로 집계하므로 합계가 보고 수보다 클 수 있음"),
-        ("기종 연결", GROUP_NOTE), ("리콜 연결", RECALL_NOTE),
+        *([("로봇 플랫폼 연결", ORTHO_GROUP_NOTE), ("리콜 연결", ORTHO_RECALL_NOTE),
+           ("로봇 아님·미분류 제외", f"플랫폼 이름이 없는 {scope.code} 보고 "
+                                f"{inputs['ortho_meta'][scope.code]['not_robot']:,}건(내비게이션 장비 등)은 포함하지 않음")]
+          if scope.code in ORTHO else [("기종 연결", GROUP_NOTE), ("리콜 연결", RECALL_NOTE)]),
         ("관련성 검토", "같은 제품코드·기종 묶음의 자료가 자사 제품에 적용되는지는 담당자가 확인"),
         ("PHL 해석", "PHL 소표본은 사례 목록으로 검토. 순위와 통계적 추론을 제공하지 않음"),
         *[("해석상 한계", n) for n in REPORT_NOTICES],
@@ -178,14 +198,17 @@ def build_appendix(inputs: dict, scope: Scope, review: dict | None = None) -> by
         ("출처", ATTRIBUTION),
     ]
     for kind in ("event", "recall"):
-        scope_rows.append((f"{kind} 원천 갱신일", inputs["meta"]["snapshot"][f"{kind}/{scope.code}"]["last_updated"]))
+        updated = (inputs["ortho_meta"][scope.code][f"{kind}_last_updated"] if scope.code in ORTHO
+                   else inputs["meta"]["snapshot"][f"{kind}/{scope.code}"]["last_updated"])
+        scope_rows.append((f"{kind} 원천 갱신일", updated))
         field = "device.device_report_product_code" if kind == "event" else "product_code"
         scope_rows.append((f"{kind} 수집 조건", f"{field}:{scope.code}"))
-    scope_rows += [(f"SHA256 {name}", digest) for name, digest in inputs["hashes"].items()]
+    files = ORTHO_FILES if scope.code in ORTHO else SOURCE_FILES
+    scope_rows += [(f"SHA256 {name}", inputs["hashes"][name]) for name in files]
     sheet("조사 범위와 방법", ("항목", "내용"), scope_rows, (30, 110))
 
     summary = [("보고 합계", "", len(reports)), ("리콜 사건 합계", "", len(recalls))]
-    if scope.code == "NAY":
+    if scope.code != "PHL":
         yearly = reports.groupby(["year_received", "event_category"]).size()
         summary += [("접수 연도별 보고", f"{year} / {category}", int(n)) for (year, category), n in yearly.items()]
         problems = reports["problems"].str.split("; ").explode()

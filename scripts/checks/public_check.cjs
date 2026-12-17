@@ -90,6 +90,8 @@ async function safe(name, fn) {
     body = await open(page, `/explore?q=${E.keyword}`, `조건에 맞는 보고 ${fmt(E.keyword_nay)}건`);
     check(`키워드 '${E.keyword}' ${fmt(E.keyword_nay)}건`, body.includes(`조건에 맞는 보고 ${fmt(E.keyword_nay)}건`));
     check(`원문 없음 안내 ${fmt(E.no_text_nay)}건`, body.includes(`원문이 없는 ${fmt(E.no_text_nay)}건은 키워드로 찾을 수 없다`));
+    body = await open(page, '/explore?code=OLO', `조건에 맞는 보고 ${fmt(E.ortho_robot.OLO)}건`);
+    check(`보고 탐색 OLO 로봇 ${fmt(E.ortho_robot.OLO)}건(C44)`, body.includes(`조건에 맞는 보고 ${fmt(E.ortho_robot.OLO)}건`));
     check('보고 탐색 결과 표', (await page.locator('[data-testid="stDataFrame"]').count()) === 1);
   });
 

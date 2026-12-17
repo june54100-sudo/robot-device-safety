@@ -48,6 +48,8 @@ def build() -> dict:
                               "robot": int(((ortho_rec["product_code"] == c)
                                             & (ortho_rec["platforms"] != "로봇 아님·미분류")).sum())}
                           for c in ("OLO", "HAW")},
+        "ortho_robot": {c: m["robot"] for c, m in
+                        json.loads((APP / "ortho_meta.json").read_text(encoding="utf-8"))["codes"].items()},
         "card_group": CARD_GROUP,
         "card_510k": len(group_clearances(clear, CARD_GROUP)),
         "card_ifu_pdf": roles.loc[CARD_GROUP, "source_url"],

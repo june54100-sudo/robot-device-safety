@@ -1,0 +1,85 @@
+Skip to main content
+home
+
+홈
+
+bar_chart
+
+현황
+
+search
+
+보고 탐색
+
+assignment_return
+
+리콜
+
+precision_manufacturing
+
+정형·신경 로봇
+
+file_download
+
+근거 부록
+
+local_hospital
+
+국내 보유 현황
+
+menu_book
+
+읽는 법·용어집
+
+로봇 의료기기 안전정보
+
+미국 FDA에 접수된 로봇 의료기기 이상사례 보고와 리콜을 한국어로 탐색하고, 근거가 되는 원문을 확인하세요.
+
+⚠ 안전성 판단 불가 — 이 도구는 FDA에 접수된 보고·리콜 건수만 보여 준다. 보고 수는 발생률이 아니며 보고 관행 변화(예: 2025년 NAY 급증)를 반영할 수 있다.
+event_type은 보고자가 분류한 값이며 기기와의 인과관계를 뜻하지 않는다.
+bar_chart
+
+현황
+
+연도별 보고 추이와 문제 유형을 차트로 봅니다.
+
+search
+
+보고 탐색
+
+조건과 키워드로 보고를 찾아 FDA 원문을 확인합니다.
+
+assignment_return
+
+리콜
+
+리콜 상세와 510(k) 결정 타임라인을 봅니다.
+
+file_download
+
+근거 부록
+
+기기와 기간을 골라 원문 근거와 검토 의견 양식을 Excel로 받습니다.
+
+local_hospital
+
+국내 보유 현황
+
+심평원에 신고된 로봇수술기 보유 현황을 봅니다.
+
+menu_book
+
+읽는 법·용어집
+
+데이터 범위와 용어, 집계 규칙을 확인합니다.
+
+데이터 범위
+
+스냅샷 2026-12-16 수집. 보고 수는 같은 보고의 후속 보고를 1건으로 센 값(R1), 리콜 수는 고유 리콜 이벤트 수(R5)
+
+데이터 출처: 미국 식품의약국(FDA) openFDA · Data provided by the U.S. Food and Drug Administration (https://open.fda.gov)
+
+문제 유형·리콜 원인·상태 등의 한국어는 이해를 돕는 참고 번역이며 FDA 공식 번역이 아니다
+
+Page not found
+The page that you have requested does not seem to exist. Running the app's main page.

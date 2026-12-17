@@ -6,8 +6,10 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.evidence_appendix import (APPENDIX_PATH, REVIEW_FIELDS, REVIEW_MAX_LENGTH, REVIEW_STATUSES,
-                                   SOURCE_FILES, Scope, build_appendix, load_inputs, select_records)
+from src.evidence_appendix import (APPENDIX_CODES, APPENDIX_PATH, ORTHO, ORTHO_FILES, REVIEW_FIELDS,
+                                   REVIEW_MAX_LENGTH, REVIEW_STATUSES, SOURCE_FILES, Scope, build_appendix,
+                                   load_inputs, select_records)
+from src.aggregate_ortho import ORDER as PLATFORM_ORDER
 from src.report_xlsx import MIME
 from src.reports_list import ALL
 from src.ui_common import CODES, LOAD_ERROR, REPORT_ROUTE_ENV, app_dir, show_footer, show_notice
@@ -83,13 +85,14 @@ def main():
     show_notice()
     base = app_dir()
     try:
-        version = tuple((base / name).stat().st_mtime_ns for name in SOURCE_FILES)
+        version = tuple((base / name).stat().st_mtime_ns for name in (*SOURCE_FILES, *ORTHO_FILES))
         inputs = cached_inputs(str(base), version)
     except Exception:
         st.error(LOAD_ERROR)
         return
-    share.init("a_code", share.parse_choice(share.param("code"), CODES), CODES[0])
-    code = st.radio("제품코드", CODES, horizontal=True, key="a_code")
+    share.init("a_code", share.parse_choice(share.param("code"), list(APPENDIX_CODES)), CODES[0])
+    code = st.radio("제품코드", APPENDIX_CODES, horizontal=True, key="a_code",
+                    format_func=lambda c: f"{c} (로봇)" if c in ORTHO else c)
     reports = inputs["reports"]
     reports = reports[reports["product_code"] == code]
     group = ALL
@@ -98,6 +101,14 @@ def main():
         groups = [ALL, *sorted(set(reports["device_group"]))]
         share.init("a_group", share.parse_choice(share.param("group"), groups) if linked else None, ALL)
         group = st.selectbox("기종", groups, key="a_group")
+    elif code in ORTHO:
+        present = set(reports["device_group"])
+        groups = [ALL, *[p for p in PLATFORM_ORDER if p in present]]
+        share.init(f"a_group_{code}", share.parse_choice(share.param("group"), groups) if linked else None, ALL)
+        group = st.selectbox("로봇 플랫폼", groups, key=f"a_group_{code}")
+        meta = inputs["ortho_meta"][code]
+        st.caption(f"{code}는 보고서 브랜드명에 로봇 플랫폼 이름이 있는 보고 {meta['robot']:,}건만 다룹니다. "
+                   f"로봇 아님·미분류 {meta['not_robot']:,}건(내비게이션 장비 등)은 포함하지 않습니다.")
     # 리콜만 있는 연도도 기간으로 선택할 수 있어야 한다.
     rec = inputs["recalls"]
     rec = rec[rec["product_code"] == code]
@@ -107,7 +118,7 @@ def main():
     share.init(f"a_years_{code}", share.parse_years(share.param("from"), share.param("to"), low, high) if linked else None,
                (low, high))
     period = st.slider("조사 연도", low, high, key=f"a_years_{code}") if low < high else (low, high)
-    share.sync({"code": code, "group": group if code == "NAY" else None, "from": str(period[0]), "to": str(period[1])})
+    share.sync({"code": code, "group": group if code != "PHL" else None, "from": str(period[0]), "to": str(period[1])})
     scope = Scope(code, *period, group)
     selected_reports, selected_recalls = select_records(inputs, scope)
     st.write(f"보고 {len(selected_reports):,}건 · 리콜 사건 {len(selected_recalls):,}건")

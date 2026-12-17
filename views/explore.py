@@ -1,6 +1,7 @@
 """보고 탐색 페이지 (C21, D-044): 조건으로 좁히기 → 보고 목록 → 한 건의 원문 앞부분과 MAUDE 링크.
 
-data/app/reports_list.parquet 하나만 읽는다(1행 = 보고 1건, R1·R4 적용 후). 건수만 보이고 비율·순위 강조는 없다.
+data/app/reports_list.parquet(NAY·PHL)와 reports_list_ortho.parquet(OLO·HAW 로봇 보고, C44·D-073)를 읽는다
+(1행 = 보고 1건, R1·R4 적용 후). 건수만 보이고 비율·순위 강조는 없다.
 """
 import re
 
@@ -15,8 +16,15 @@ from src import share
 from src.reports_list import ALL, filter_reports, problem_options, table_key
 from src.ui_common import CODES, HELP_DEVICE_GROUP, LOAD_ERROR, app_dir, show_footer, show_notice
 from src.aggregate import CATEGORIES, DEVICE_ORDER
+from src.aggregate_ortho import ORDER as PLATFORM_ORDER
+from src.robot_platforms import NOT_ROBOT
 
 TITLE = "보고 탐색"
+ORTHO = ["OLO", "HAW"]  # D-073: 로봇 플랫폼 이름이 있는 보고만
+EXPLORE_CODES = [*CODES, *ORTHO]
+ORTHO_NAMES = {"OLO": "OLO — 정형외과 정위 기구 로봇", "HAW": "HAW — 신경외과 정위 기구 로봇"}
+GROUP_LABEL = {"NAY": "기기 종류", "OLO": "로봇 플랫폼", "HAW": "로봇 플랫폼"}
+ORTHO_NOTE = "로봇 플랫폼 이름이 있는 보고만 보인다. 로봇 아님·미분류 {n:,}건(내비게이션 장비 등)은 목록에 없다"
 INTRO = "조건을 골라 보고를 좁히고, 한 건을 골라 보고자가 쓴 원문 앞부분과 FDA MAUDE 원문 링크를 본다."
 MAX_ROWS = 1_000  # D-044: 목록은 앞 1,000행까지만 그린다
 EMPTY_TYPES = "보고 유형을 하나 이상 고르세요."
@@ -37,10 +45,11 @@ def read_list(path: str, mtime: float) -> pd.DataFrame:
 def load_list() -> tuple[pd.DataFrame, dict]:
     import json
     base = app_dir()
-    path = base / "reports_list.parquet"
-    df = read_list(str(path), path.stat().st_mtime)
+    frames = [read_list(str(path), path.stat().st_mtime)
+              for path in (base / "reports_list.parquet", base / "reports_list_ortho.parquet")]
     meta = json.loads((base / "meta.json").read_text(encoding="utf-8"))
-    return df, meta
+    meta["ortho"] = json.loads((base / "ortho_list_meta.json").read_text(encoding="utf-8"))["codes"]
+    return pd.concat(frames, ignore_index=True), meta
 
 
 def table_view(rows: pd.DataFrame, code: str) -> pd.DataFrame:
@@ -52,7 +61,7 @@ def table_view(rows: pd.DataFrame, code: str) -> pd.DataFrame:
         "summary_report_flag": [ko(str(f), YES_NO) for f in rows["summary_report_flag"]],
         "mdr_report_key": rows["mdr_report_key"],
     })
-    if code == "NAY":
+    if code in GROUP_LABEL:
         view.insert(2, "device_group", rows["device_group"].to_numpy())
     return view.reset_index(drop=True)
 
@@ -61,8 +70,8 @@ def show_detail(row: pd.Series, code: str) -> None:
     with st.container(border=True, key="card_report_detail"):
         st.markdown(f"**보고 상세 — MDR {row['mdr_report_key']}**")
         items = [("접수일", row["date_received"]), ("제품코드", code), ("브랜드명", row["brand_name"] or "(없음)")]
-        if code == "NAY":
-            items.append(("기기 종류", row["device_group"]))
+        if code in GROUP_LABEL:
+            items.append((GROUP_LABEL[code], row["device_group"]))
         items += [("보고 유형", f"{ko(row['event_category'], EVENT_TYPE)} ({row['event_category']})"),
                   ("문제 유형", "; ".join(f"{ko(p, PROBLEM)} ({p})" if ko(p, PROBLEM) != p else p
                                          for p in row["problems"].split("; ") if p) or "(없음)"),
@@ -97,25 +106,28 @@ def main() -> None:
     y_last = int(meta.get("y_last") or df_all["year_received"].max())
 
     # C23 공유 링크: 링크 값을 위젯 기본값으로(잘못된 값은 기본값). 다른 코드의 링크 값은 쓰지 않는다
-    share.init("x_code", share.parse_choice(share.param("code"), CODES), CODES[0])
+    share.init("x_code", share.parse_choice(share.param("code"), EXPLORE_CODES), CODES[0])
     filters = st.container(key="card_explore_filters")
     code = filters.radio(
-        "제품코드", CODES, horizontal=True, key="x_code",
-        format_func=lambda c: f"{c} — {ko(devices[c]['device_name'], DEVICE_NAME)}" if c in devices else c,
+        "제품코드", EXPLORE_CODES, horizontal=True, key="x_code",
+        format_func=lambda c: f"{c} — {ko(devices[c]['device_name'], DEVICE_NAME)}" if c in devices
+        else ORTHO_NAMES.get(c, c),
     )
     df = df_all[df_all["product_code"] == code]
     y_min, y_max = int(df["year_received"].min()), int(df["year_received"].max())
     linked = (share.param("code") or CODES[0]) == code
     q = (lambda v: v) if linked else (lambda v: None)
     group_options = [ALL]
-    if code == "NAY":
+    group_key = "x_group" if code == "NAY" else f"x_group_{code}"
+    if code in GROUP_LABEL:
         present = set(df["device_group"])
-        group_options += [g for g in DEVICE_ORDER if g in present]
+        order = DEVICE_ORDER if code == "NAY" else [p for p in PLATFORM_ORDER if p != NOT_ROBOT]
+        group_options += [g for g in order if g in present]
     problems = problem_options(df)
     share.init(f"x_years_{code}", q(share.parse_years(share.param("from"), share.param("to"), y_min, y_max)),
                (y_min, y_max))
-    if code == "NAY":
-        share.init("x_group", q(share.parse_choice(share.param("group"), group_options)), ALL)
+    if code in GROUP_LABEL:
+        share.init(group_key, q(share.parse_choice(share.param("group"), group_options)), ALL)
     share.init(f"x_types_{code}", q(share.parse_list(share.param("types"), CATEGORIES)), list(CATEGORIES))
     share.init(f"x_problem_{code}", q(share.parse_choice(share.param("problem"), problems)), None)
     keyword_key = f"x_keyword_{code}"
@@ -125,7 +137,7 @@ def main() -> None:
     state = st.session_state
     active = sum([
         tuple(state[f"x_years_{code}"]) != (y_min, y_max),
-        code == "NAY" and state["x_group"] != ALL,
+        code in GROUP_LABEL and state[group_key] != ALL,
         list(state[f"x_types_{code}"] or []) != list(CATEGORIES),
         state[f"x_problem_{code}"] is not None,
     ])
@@ -136,18 +148,21 @@ def main() -> None:
                  "원문이 없는 보고는 찾지 못합니다.",
         ).strip()
         count_slot = st.container()
-        label = "세부 필터 (접수 연도·기기 종류·보고 유형·문제 유형)" if code == "NAY" \
+        label = f"세부 필터 (접수 연도·{GROUP_LABEL[code]}·보고 유형·문제 유형)" if code in GROUP_LABEL \
             else "세부 필터 (접수 연도·보고 유형·문제 유형)"
         if active:
             label += f" · {active}개 적용 중"
         with st.expander(label, expanded=bool(active), icon=":material/tune:"):
-            year_column, group_column = st.columns(2, gap="medium") if code == "NAY" else (st, None)
+            year_column, group_column = st.columns(2, gap="medium") if code in GROUP_LABEL else (st, None)
             years = year_column.slider("접수 연도(date_received)", y_min, y_max, key=f"x_years_{code}") \
                 if y_min < y_max else (y_min, y_max)
             group = ALL
             if group_column is not None:
-                group = group_column.selectbox("기기 종류 (브랜드명으로 묶음, 제조사 아님)", group_options,
-                                               key="x_group", help=HELP_DEVICE_GROUP)
+                group = group_column.selectbox(
+                    "기기 종류 (브랜드명으로 묶음, 제조사 아님)" if code == "NAY"
+                    else "로봇 플랫폼 (브랜드명의 플랫폼 이름, 제조사 확인 아님)", group_options, key=group_key,
+                    help=HELP_DEVICE_GROUP if code == "NAY" else
+                    "보고서 브랜드명에 있는 로봇 플랫폼 이름으로 묶었다. 두 플랫폼 이름이 함께 있으면 '복수 표기'")
             types = st.pills("보고 유형(event_type)", CATEGORIES, selection_mode="multi",
                              key=f"x_types_{code}", format_func=lambda c: ko(c, EVENT_TYPE))
             problem = st.selectbox(
@@ -157,7 +172,7 @@ def main() -> None:
             )
     years = tuple(int(y) for y in years)
     picked_types = [c for c in CATEGORIES if c in (types or [])]
-    if group != ALL:
+    if group != ALL and code == "NAY":
         show_device_card(app_dir(), group)  # C30 (D-054)
     share.show_share(share.sync({
         "code": None if code == CODES[0] else code,
@@ -170,8 +185,8 @@ def main() -> None:
     }))
     defaults = {f"x_years_{code}": (y_min, y_max), f"x_types_{code}": list(CATEGORIES), f"x_problem_{code}": None}
     defaults[keyword_key] = ""
-    if code == "NAY":
-        defaults["x_group"] = ALL
+    if code in GROUP_LABEL:
+        defaults[group_key] = ALL
     if not types:
         with count_slot:
             st.info(EMPTY_TYPES)
@@ -187,6 +202,8 @@ def main() -> None:
     n = len(found)
     count_slot.markdown(f"**조건에 맞는 보고 {n:,}건**")
     notes = []
+    if code in ORTHO:
+        notes.append(ORTHO_NOTE.format(n=meta["ortho"][code]["not_robot"]))
     if years[1] == y_last:
         notes.append(f"{y_last}년은 부분 연도(스냅샷까지)")
     if no_text:
