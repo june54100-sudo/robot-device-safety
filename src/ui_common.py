@@ -1,0 +1,107 @@
+"""모든 페이지와 app.py(ASGI)가 함께 쓰는 것 (C20, D-042).
+
+앱 파일 읽기, 고정 문구(PRD §5 원문), 스냅샷 날짜, Excel 리포트 경로·이름, 공통 스타일·출처 표기.
+data/app/ 의 미리 집계한 파일만 읽고, 실행 중 API는 부르지 않는다.
+테스트는 환경 변수 RDS_APP_DIR 로 다른 앱 파일 폴더를 줄 수 있다.
+"""
+import json
+import os
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+from src.labels_ko import ATTRIBUTION_KO
+
+DEFAULT_APP_DIR = Path(__file__).resolve().parents[1] / "data" / "app"
+CODES = ["NAY", "PHL"]
+
+# 고정 문구 원문 (PRD §5)
+NOTICE_SAFETY = (
+    "안전성 판단 불가 — 이 도구는 FDA에 접수된 보고·리콜 건수만 보여 준다. "
+    "보고 수는 발생률이 아니며 보고 관행 변화(예: 2025년 NAY 급증)를 반영할 수 있다."
+)
+NOTICE_EVENT_TYPE = "event_type은 보고자가 분류한 값이며 기기와의 인과관계를 뜻하지 않는다."
+NOTICE_ASR = "2019년 6월 이전 요약 보고(ASR)는 MAUDE에 없다."
+NOTICE_PHL = (
+    "57건은 통계가 아니다. PHL은 요약 보고(VMSR) 대상 코드라 "
+    "보고 1건이 여러 사건을 담을 수 있다."
+)
+REPORT_NOTICES = [NOTICE_SAFETY, NOTICE_EVENT_TYPE, NOTICE_ASR, NOTICE_PHL]  # 리포트 안내 시트 (D-037)
+LOAD_ERROR = "앱 데이터 파일을 읽지 못해 화면을 그리지 않습니다."
+ATTRIBUTION = "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov)"  # PRD §9
+TRANSLATION_NOTE = "문제 유형·리콜 원인·상태 등의 한국어는 이해를 돕는 참고 번역이며 FDA 공식 번역이 아니다(D-031)"
+
+# C17b (D-043): ASGI 배포에서는 Excel을 서버 메모리(/media) 대신 app.py의 이 경로로 받는다.
+REPORT_ROUTE_ENV = "RDS_REPORT_ROUTE"  # app.py(ASGI)가 1로 설정
+REPORT_PATH = "/report.xlsx"
+REPORT_HELP = "NAY·PHL 전 구역 표 + 규칙 + 고정 문구·출처. 한국어 열은 참고 번역, 원문 열 포함"
+
+# 다른 데이터 앱(Our World in Data 차트 카드, GOV.UK 경고 박스, Datawrapper 표)을 참고한 최소 스타일.
+# st.html 은 <style>만 있으면 화면 공간을 차지하지 않는다.
+CSS = """
+<style>
+.block-container {max-width: 1180px; padding-top: 2.2rem;}
+h1 {font-weight: 750; letter-spacing: -0.02em;}
+h3 {font-size: 1.12rem !important; font-weight: 700;}
+.rds-notice {border-left: 4px solid #e0a100; background: #fff8e6; border-radius: 6px;
+  padding: 0.85rem 1rem; margin: 0.4rem 0 0.2rem; line-height: 1.6; color: #3b3320;}
+.rds-notice strong {display: block; margin-bottom: 0.25rem; color: #2b2410;}
+.rds-notice .rds-sub {font-size: 0.92rem; color: #5c5238;}
+.rds-meta {color: #5f6670; font-size: 0.88rem; line-height: 1.7; margin-bottom: 0.6rem;}
+.rds-phl {border-left: 4px solid #6a4ce2; background: #f4f1fe; border-radius: 6px;
+  padding: 0.7rem 1rem; margin-bottom: 0.6rem; line-height: 1.6;}
+[class*="st-key-card_"] {background: #ffffff; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); padding: 1.1rem 1.25rem;}
+[class*="st-key-card_"] h3 {padding-top: 0.2rem;}
+</style>
+"""
+
+
+def app_dir() -> Path:
+    return Path(os.environ.get("RDS_APP_DIR", DEFAULT_APP_DIR))
+
+
+def load_data(base: Path) -> dict:
+    """앱 파일을 모두 읽는다. 하나라도 없거나 깨지면 예외."""
+    read = lambda name: pd.read_csv(base / name, dtype=str, keep_default_na=False)
+    return {
+        "meta": json.loads((base / "meta.json").read_text(encoding="utf-8")),
+        "yearly": read("nay_yearly.csv"),
+        "top": read("nay_top_problems.csv"),
+        "causes": read("nay_recall_causes.csv"),
+        "recalls": read("recalls_table.csv"),
+        "phl": read("phl_cases.csv"),
+        "problem_year": read("nay_problem_year.csv"),
+        "event_lag": read("nay_event_lag.csv"),
+        "device_groups": read("nay_device_groups.csv"),
+        "recall_timeline": read("nay_recall_timeline.csv"),
+        "narratives": read("nay_narrative_groups.csv"),
+        "group_yearly": read("nay_group_yearly.csv"),
+        "group_top": read("nay_group_top_problems.csv"),
+        "group_problem_year": read("nay_group_problem_year.csv"),
+        "group_event_lag": read("nay_group_event_lag.csv"),
+    }
+
+
+def snapshot_date(meta: dict) -> str:
+    return max(v["fetched_at"] for v in meta["snapshot"].values() if v.get("fetched_at"))[:10]
+
+
+def report_filename(snapshot: str) -> str:
+    return f"robot-device-safety_{snapshot}.xlsx"
+
+
+def show_notice() -> None:
+    """안전성 고지(노란 경고 박스). 모든 페이지 맨 위에 같은 문구로 보인다(D-042)."""
+    st.markdown(
+        f'<div class="rds-notice"><strong>⚠ {NOTICE_SAFETY}</strong>'
+        f'<span class="rds-sub">{NOTICE_EVENT_TYPE}</span></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def show_footer(meta: dict | None = None) -> None:
+    """출처 표기. 앱 파일의 문구(meta)가 있으면 그것을, 없으면 같은 원문 상수를 쓴다."""
+    st.divider()
+    st.caption(f"{ATTRIBUTION_KO} · {(meta or {}).get('attribution', ATTRIBUTION)}")
+    st.caption(TRANSLATION_NOTE)

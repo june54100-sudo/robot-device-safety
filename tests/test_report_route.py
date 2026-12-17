@@ -59,7 +59,7 @@ def route_response():
 
 
 def test_route_returns_xlsx_attachment(route_response):
-    import streamlit_app as ui
+    from src import ui_common as ui
     from src.report_xlsx import MIME
     r = route_response
     assert r.status_code == 200
@@ -71,7 +71,7 @@ def test_route_returns_xlsx_attachment(route_response):
 
 def test_route_book_equals_c17_report(route_response):
     """경로가 내려 주는 파일 = 화면 download_button과 같은 build_report 결과(시트·값)."""
-    import streamlit_app as ui
+    from src import ui_common as ui
     from src.report_xlsx import build_report
     data = ui.load_data(ui.app_dir())
     expected = load_workbook(io.BytesIO(build_report(data, ui.REPORT_NOTICES, ui.snapshot_date(data["meta"]))))
@@ -82,7 +82,7 @@ def test_route_book_equals_c17_report(route_response):
 
 
 def test_report_notices_are_the_fixed_four():
-    import streamlit_app as ui
+    from src import ui_common as ui
     assert ui.REPORT_NOTICES == [ui.NOTICE_SAFETY, ui.NOTICE_EVENT_TYPE, ui.NOTICE_ASR, ui.NOTICE_PHL]
 
 
@@ -91,6 +91,8 @@ def test_asgi_mode_shows_link_button_not_download(code):
     os.environ["RDS_REPORT_ROUTE"] = "1"
     try:
         at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=60)
+        at.run()
+        at.switch_page("views/status.py")  # C20: 리포트 버튼은 '현황' 페이지
         at.run()
         if code == "PHL":
             at.radio(key="code").set_value("PHL").run()
@@ -105,7 +107,7 @@ def test_asgi_mode_shows_link_button_not_download(code):
 
 def test_route_missing_files_returns_error_line(tmp_path):
     import app as asgi
-    import streamlit_app as ui
+    from src import ui_common as ui
     # st.App lifespan은 한 프로세스에서 두 번 시작하면 멈추므로 경로 함수를 직접 부른다(라우팅은 위 fixture가 확인)
     os.environ["RDS_APP_DIR"] = str(tmp_path)
     try:

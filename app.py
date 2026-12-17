@@ -1,4 +1,4 @@
-"""ASGI 진입점 (Vercel Python 런타임이 `app`을 찾는다). 화면 코드는 streamlit_app.py.
+"""ASGI 진입점 (Vercel Python 런타임이 `app`을 찾는다). 페이지 진입점은 streamlit_app.py, 페이지는 views/*.py.
 
 로컬: `uvicorn app:app --port 8501` 또는 `streamlit run streamlit_app.py`.
 C17b (D-043): Excel 리포트는 서버 메모리(/media) 대신 `/report.xlsx` 경로에서 요청마다 만든다.
@@ -11,7 +11,7 @@ import streamlit as st
 from starlette.responses import PlainTextResponse, Response
 from starlette.routing import Route
 
-import streamlit_app as ui
+from src import ui_common as ui  # C20: 공통 부분은 src/ (streamlit_app.py는 페이지 라우터)
 from src.report_xlsx import MIME, build_report
 
 os.environ[ui.REPORT_ROUTE_ENV] = "1"

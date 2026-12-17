@@ -17,6 +17,7 @@ from src.labels_ko import EVENT_TYPE, PROBLEM, RECALL_STATUS, ROOT_CAUSE, YES_NO
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = str(ROOT / "streamlit_app.py")
+STATUS_PAGE = "views/status.py"  # C20 (D-042): 기존 화면은 '현황' 페이지. 기본 페이지는 홈
 APP_DIR = ROOT / "data" / "app"
 
 FIXED = [
@@ -43,6 +44,8 @@ def run(app_dir=None, code=None):
     if app_dir is not None:
         os.environ["RDS_APP_DIR"] = str(app_dir)
     try:
+        at.run()
+        at.switch_page(STATUS_PAGE)
         at.run()
         if code is not None:
             at.radio(key="code").set_value(code).run()
