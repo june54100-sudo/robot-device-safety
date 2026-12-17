@@ -543,3 +543,54 @@ def test_c17_download_button_on_both_codes(nay, phl):
         buttons = at.get("download_button")
         assert len(buttons) == 1
         assert buttons[0].proto.label == "리포트 내보내기 (Excel)"
+
+
+# ---- C18 (D-038): 원문 묶음 드릴다운 ------------------------------------------
+
+NARR_COLS = ["group", "n_reports", "rep_text", "rep_date_received", "maude"]
+MAUDE_PREFIX = "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id="
+
+
+def narr_frames(at):
+    return [f for f in frames(at) if list(f.columns) == NARR_COLS]
+
+
+def test_c18_default_shows_no_narratives(nay, phl):
+    assert narr_frames(nay) == []
+    assert nay.selectbox(key="narr_top").value is None
+    assert nay.selectbox(key="narr_py_problem").value is None
+    assert nay.selectbox(key="narr_py_year").disabled
+    assert not [s for s in phl.selectbox if s.key and s.key.startswith("narr")]
+
+
+def test_c18_top_problem_drilldown_sums_to_row():
+    top = rows("nay_top_problems.csv")
+    at = run()
+    picked = top[1]["problem"]
+    at.selectbox(key="narr_top").set_value(picked).run()
+    assert not at.exception
+    (df,) = narr_frames(at)
+    assert int(df["n_reports"].sum()) == int(top[1]["n_reports"])
+    groups = df[df["maude"] != ""]
+    assert len(groups) >= 1 and groups["maude"].str.startswith(MAUDE_PREFIX).all()
+    assert groups["maude"].str.endswith("&pc=NAY").all()
+    assert f"전체 연도 보고 {int(top[1]['n_reports']):,}건" in all_text(at)
+    assert "번역·요약 없음" in all_text(at)
+    assert f"**2의 원문 묶음 — {ko(picked, PROBLEM)}**" in all_text(at)  # 구역 번호 = 화면 2
+
+
+def test_c18_cell_drilldown_sums_to_cell_and_hides_zero_years():
+    py = rows("nay_problem_year.csv")
+    problem = py[0]["problem"]
+    cells = {r["year"]: int(r["n_reports"]) for r in py if r["problem"] == problem}
+    at = run()
+    at.selectbox(key="narr_py_problem").set_value(problem).run()
+    year_box = at.selectbox(key="narr_py_year")
+    assert list(year_box.options) == [f"{y}*" if r["is_partial_year"] == "True" else y
+                                      for r in py if r["problem"] == problem and int(r["n_reports"]) > 0
+                                      for y in [r["year"]]]
+    year = max(y for y, n in cells.items() if n > 0 and y != max(cells))  # 마지막 완전 연도
+    year_box.set_value(year).run()
+    assert not at.exception
+    (df,) = narr_frames(at)
+    assert int(df["n_reports"].sum()) == cells[year]

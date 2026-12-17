@@ -14,6 +14,7 @@ import streamlit as st
 
 from src.labels_ko import (ATTRIBUTION_KO, DEVICE_NAME, EVENT_TYPE, PROBLEM, RECALL_STATUS, ROOT_CAUSE, YES_NO,
                            ko, ko_joined)
+from src.narratives import ROW_GROUP, ROW_NONE, ROW_OTHER, maude_url
 from src.report_xlsx import MIME, build_report
 
 DEFAULT_APP_DIR = Path(__file__).resolve().parent / "data" / "app"
@@ -35,6 +36,9 @@ NOTICE_CAUSES = "한 리콜이 여러 원인에 들어갈 수 있어 합이 리�
 NO_RECALLS = "해당 없음(리콜 0건)"
 PROBLEM_YEAR_TITLE = "문제 유형 × 접수 연도 (NAY)"
 PROBLEM_YEAR_CAPTION = "위 문제 유형 Top 10을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
+NARR_CAPTION = ("설명 원문(Description of Event or Problem) 앞 200자를 정규화한 문구가 같은 보고끼리 묶었다(D-038). "
+                "대표 원문은 묶음에서 가장 최근에 접수된 보고의 앞 300자로, 보고자가 쓴 영어 그대로다(번역·요약 없음). "
+                "같은 묶음이라도 같은 사건이나 같은 원인을 뜻하지 않는다")
 LAG_TITLE = "사건 발생 → FDA 접수 기간 (NAY)"
 LAG_CAPTION = ("사건 발생일(date_of_event)부터 FDA 접수일(date_received)까지 걸린 날짜 구간별 보고 수. "
                "발생일은 보고자가 적은 값이며 제조사가 사건을 안 날과 다를 수 있다")
@@ -93,6 +97,7 @@ def load_data(base: Path) -> dict:
         "event_lag": read("nay_event_lag.csv"),
         "device_groups": read("nay_device_groups.csv"),
         "recall_timeline": read("nay_recall_timeline.csv"),
+        "narratives": read("nay_narrative_groups.csv"),
     }
 
 
@@ -206,7 +211,7 @@ def count_column(label: str, values: pd.Series) -> st.column_config.ProgressColu
     )
 
 
-def show_top_problems(data: dict) -> None:
+def show_top_problems(data: dict) -> tuple[int, str | None]:
     heading("문제 유형 Top 10 (NAY)")
     top = data["top"][["rank", "problem", "n_reports"]].assign(n_reports=lambda d: d["n_reports"].astype(int))
     top.insert(1, "problem_ko", [ko(p, PROBLEM) for p in top["problem"]])
@@ -221,6 +226,43 @@ def show_top_problems(data: dict) -> None:
             "n_reports": count_column("보고 수", top["n_reports"]),
         },
     )
+    picked = st.selectbox("원문 묶음 보기", list(top["problem"]), index=None, key="narr_top",
+                          format_func=lambda p: ko(p, PROBLEM), placeholder="문제 유형 선택")
+    return _section_no[0], picked  # 묶음 표는 반쪽 폭에서 원문이 잘려 main에서 전체 폭 카드로 그린다
+
+
+def narrative_table(groups: pd.DataFrame, problem: str, year: str | None) -> pd.DataFrame:
+    """C18 (D-038): 한 칸(문제 유형 × 전체 연도 또는 접수 연도)의 묶음 행. 행 합 = 그 칸 보고 수."""
+    g = groups[(groups["problem"] == problem) & (groups["year"] == (year or ""))]
+    label = {ROW_OTHER: lambda r: f"기타 ({int(r['n_groups']):,}개 묶음)", ROW_NONE: lambda r: "원문 없음",
+             ROW_GROUP: lambda r: r["group_rank"]}
+    return pd.DataFrame({
+        "group": [label[r["row_type"]](r) for _, r in g.iterrows()],
+        "n_reports": g["n_reports"].astype(int).to_numpy(),
+        "rep_text": g["rep_text"].to_numpy(),
+        "rep_date_received": g["rep_date_received"].to_numpy(),
+        "maude": [maude_url(k) if k else "" for k in g["rep_mdr_report_key"]],
+    })
+
+
+def show_narratives(data: dict, problem: str, year: str | None, key: str) -> None:
+    df = narrative_table(data["narratives"], problem, year)
+    st.dataframe(
+        df,
+        hide_index=True,
+        width="stretch",
+        height=(len(df) + 1) * 35 + 3,  # 기타·원문 없음 행까지 스크롤 없이 보이게(최대 12행)
+        key=key,
+        column_config={
+            "group": st.column_config.TextColumn("묶음", width=150),
+            "n_reports": count_column("보고 수", df["n_reports"]),
+            "rep_text": st.column_config.TextColumn("대표 원문 (영어, 앞 300자)", width="large"),
+            "rep_date_received": st.column_config.TextColumn("대표 보고 접수일", width=100),
+            "maude": st.column_config.LinkColumn("MAUDE", display_text="원문 보기", width=80),
+        },
+    )
+    where = f"{ko(problem, PROBLEM)} · {year + '년' if year else '전체 연도'}"
+    st.caption(f"{where} 보고 {int(df['n_reports'].sum()):,}건. {NARR_CAPTION}")
 
 
 def show_problem_year(data: dict, snapshot: str) -> None:
@@ -257,6 +299,16 @@ def show_problem_year(data: dict, snapshot: str) -> None:
     partial = df.loc[df["is_partial_year"] == "True", "year"]
     if not partial.empty:
         st.caption(f"\\* {partial.iloc[0]}년은 부분 연도(~{snapshot})")
+    p_col, y_col = st.columns(2)
+    picked = p_col.selectbox("원문 묶음 보기: 문제 유형", list(dict.fromkeys(df.sort_values(["rank", "problem"])["problem"])),
+                             index=None, key="narr_py_problem", format_func=lambda p: ko(p, PROBLEM),
+                             placeholder="문제 유형 선택")
+    cells = df[(df["problem"] == picked) & (df["n_reports"] > 0)].sort_values("year")
+    labels = dict(zip(cells["year"], cells["year_label"]))
+    year = y_col.selectbox("연도", list(labels), index=None, key="narr_py_year", format_func=labels.get,
+                           placeholder="연도 선택", disabled=picked is None)
+    if picked and year:
+        show_narratives(data, picked, year, key="narr_py_table")
 
 
 def show_event_lag(data: dict) -> None:
@@ -467,9 +519,13 @@ def main() -> None:
             show_yearly(data, snapshot_date(meta))
         left, right = st.columns(2, gap="medium")
         with left, card("top"):
-            show_top_problems(data)
+            top_no, picked = show_top_problems(data)
         with right, card("causes"):
             show_recall_causes(data)
+        if picked:  # C18: 2의 선택 결과. 구역 번호를 새로 매기지 않는다
+            with card("narr_top"):
+                st.markdown(f"**{top_no}의 원문 묶음 — {ko(picked, PROBLEM)}** ({picked})")
+                show_narratives(data, picked, None, key="narr_top_table")
         with card("problem_year"):
             show_problem_year(data, snapshot_date(meta))
         lag_col, dev_col = st.columns(2, gap="medium")
