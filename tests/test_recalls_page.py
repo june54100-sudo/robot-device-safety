@@ -188,7 +188,35 @@ def test_zero_recalls_and_missing_files(tmp_path):
         w.writeheader()
         w.writerows(kept)
     at = open_recalls("PHL", tmp_path)
-    assert any("해당 없음(리콜 0건)" in m.value for m in at.markdown) and len(at.dataframe) == 0
+    assert any("해당 없음(리콜 0건)" in m.value for m in at.markdown)
+    assert len(at.dataframe) == 1 and list(at.dataframe[0].value.columns)[0] == "year"  # 리콜 표 없음, 타임라인 연도 표만
     (tmp_path / "recall_products.csv").unlink()
     at = open_recalls(app_dir=tmp_path)
     assert len(at.error) == 1 and len(at.dataframe) == 0
+
+
+def test_timeline_year_table_equals_independent_counts():
+    """타임라인 접는 칸의 연도별 표 = 앱 파일에서 직접 센 값(보고·리콜 고유 이벤트·510(k) 결정). 차트를 읽지 않아도 된다."""
+    import json
+    from collections import Counter
+    at = open_recalls("NAY")
+    labels = [e.label for e in at.expander]
+    assert "연도별 건수 표" in labels
+    table = next(d.value for d in at.dataframe if list(d.value.columns)[0] == "year")
+    reports = Counter()
+    for r in rows("nay_yearly.csv"):
+        reports[int(r["year"])] += int(r["n_reports"])
+    events = {}
+    for r in rows("recalls_table.csv"):
+        if r["product_code"] == "NAY" and r["event_date_initiated"]:
+            events.setdefault(int(r["event_date_initiated"][:4]), set()).add(r["res_event_number"])
+    decisions = json.loads((APP_DIR / "clearances_yearly.json").read_text(encoding="utf-8"))["NAY"]["years"]
+    y_last = json.loads((APP_DIR / "meta.json").read_text(encoding="utf-8"))["y_last"]
+    for _, row in table.iterrows():
+        year = int(row["year"].rstrip("*"))
+        assert row["year"].endswith("*") == (year == int(y_last))
+        assert row["reports"] == reports.get(year, 0)
+        assert row["리콜 개시"] == len(events.get(year, ()))
+        assert row["510(k) 결정"] == int(decisions.get(str(year), 0))
+    assert table["reports"].sum() == sum(reports.values())
+    assert table["510(k) 결정"].sum() == sum(decisions.values())

@@ -187,3 +187,25 @@ def test_explore_blank_keyword_preserves_list_and_reset_clears_query():
     assert at.text_input(key="x_keyword_PHL").value == ""
     assert dict(at.query_params) == {"code": "PHL"}
     pd.testing.assert_frame_equal(at.dataframe[0].value, original)
+
+
+# ---- 국내 보유 현황 (C35): 기종·시도 링크 --------------------------------------------
+
+def test_kr_link_restores_model_and_sido_and_survives_reload():
+    kr = rows("kr_robot_holdings.csv")
+    exp = [r for r in kr if r["model_code"] == "IS2000"]
+    at = open_with("views/kr_holdings.py", model="IS2000")
+    assert at.selectbox(key="kr_model").value == "IS2000" and at.selectbox(key="kr_sido").value == "전체"
+    assert len(at.dataframe[-1].value) == len(exp)
+    sido = exp[0]["sido"]
+    at.selectbox(key="kr_sido").select(sido).run()
+    assert dict(at.query_params) == {"model": "IS2000", "sido": sido}
+    again = open_with("views/kr_holdings.py", **dict(at.query_params))  # 새로고침 = 같은 주소로 다시 열기
+    assert len(again.dataframe[-1].value) == sum(1 for r in exp if r["sido"] == sido)
+
+
+def test_kr_invalid_values_fall_back_to_all():
+    at = open_with("views/kr_holdings.py", model="NOPE", sido="화성")
+    assert at.selectbox(key="kr_model").value == "전체" and at.selectbox(key="kr_sido").value == "전체"
+    assert len(at.dataframe[-1].value) == 201
+    assert dict(at.query_params) == {}

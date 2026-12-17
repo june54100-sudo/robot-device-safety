@@ -8,6 +8,7 @@ import json
 import pandas as pd
 import streamlit as st
 
+from src import share
 from src.kr_holdings import MODEL_LABEL, MODEL_ORDER
 from src.ui_common import LOAD_ERROR, app_dir, show_footer, show_notice
 
@@ -59,18 +60,25 @@ def main() -> None:
     st.write(INTRO)
     st.caption(f"기준일 {meta['base_date']} · 출처 {meta['source']}")
 
-    c1, c2 = st.columns(2)
+    # 공유 링크(C23 방식): 기종·시도를 주소 쿼리에 담아 새로고침·공유해도 같은 필터로 연다. 잘못된 값은 '전체'
     models = [m for m in MODEL_ORDER if m in set(df["model_code"])]
+    sidos = sorted(set(df["sido"]))
+    share.init("kr_model", share.parse_choice(share.param("model"), models), ALL)
+    share.init("kr_sido", share.parse_choice(share.param("sido"), sidos), ALL)
+    c1, c2 = st.columns(2)
     model = c1.selectbox("기종(모델 번호)", [ALL] + models, key="kr_model",
                          format_func=lambda m: m if m == ALL else f"{m} · {MODEL_LABEL[m]}")
-    sido = c2.selectbox("시도", [ALL] + sorted(set(df["sido"])), key="kr_sido")
+    sido = c2.selectbox("시도", [ALL] + sidos, key="kr_sido")
+    params = share.sync({"model": None if model == ALL else model, "sido": None if sido == ALL else sido})
     view = filtered(df, model, sido)
     if view.empty:
         st.info("해당 없음(조건에 맞는 보유 신고 0건)")
+        share.show_share(params)
         show_footer()
         return
     st.caption(f"조건에 맞는 신고 {len(view):,}행 · 의료기관 {view['institution_id'].nunique():,}곳 · "
                f"장비 {int(view['n_devices'].sum()):,}대")
+    share.show_share(params)
 
     st.subheader("1. 기종별")
     by_model = count_table(view, "model_code", MODEL_ORDER)

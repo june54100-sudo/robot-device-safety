@@ -9,22 +9,24 @@ from src.labels_ko import DEVICE_NAME, ko
 from src.ui_common import CODES, LOAD_ERROR, app_dir, load_data, show_footer, show_notice, snapshot_date
 
 TITLE = "로봇 의료기기 안전정보"
-INTRO = ("미국 FDA에 접수된 로봇 의료기기의 이상사례 보고(MAUDE)와 리콜을 한국어로 모아 보는 무료 앱입니다. "
-         "규칙을 먼저 정하고 센 건수와, 그 근거가 되는 원문 링크를 함께 보여 줍니다.")
-CAN = [
-    "수술 로봇(NAY) 보고가 해마다 몇 건 접수됐는지, 어떤 문제 유형이 많이 보고됐는지 보기",
-    "리콜이 어떤 원인으로 몇 번 있었는지 보고, 리콜 한 건의 제품 설명과 같은 기기 종류의 보고 수를 나란히 보기",
-    "동력 외골격(PHL) 보고 57건을 한 건씩 보기",
-    "조건(연도·기기 종류·보고 유형·문제 유형)으로 보고를 좁혀 한 건씩 원문 앞부분과 FDA 원문 링크 보기",
-    "화면의 표를 Excel 하나로 내려받기",
-]
-CANNOT = [
-    "기기나 회사가 안전한지 위험한지 판단하기",
-    "사고가 일어나는 비율(발생률) 계산하기",
-    "제조사끼리 비교하기",
-    "오늘 접수된 보고 실시간으로 보기 (스냅샷 날짜까지의 데이터)",
-]
+INTRO = "미국 FDA에 접수된 로봇 의료기기 이상사례 보고와 리콜을 한국어로 탐색하고, 근거가 되는 원문을 확인하세요."
 SCOPE_COLUMNS = ["code", "device", "n_reports", "n_recalls", "event_updated", "recall_updated"]
+PRIMARY_LINKS = [
+    ("status", "현황", ":material/bar_chart:", "연도별 보고 추이와 문제 유형을 차트로 봅니다."),
+    ("explore", "보고 탐색", ":material/search:", "조건과 키워드로 보고를 찾아 FDA 원문을 확인합니다."),
+    ("recalls", "리콜", ":material/assignment_return:", "리콜 상세와 510(k) 결정 타임라인을 봅니다."),
+]
+SECONDARY_LINKS = [
+    ("kr_holdings", "국내 보유 현황", ":material/local_hospital:", "심평원에 신고된 로봇수술기 보유 현황을 봅니다."),
+    ("guide", "읽는 법·용어집", ":material/menu_book:", "데이터 범위와 용어, 집계 규칙을 확인합니다."),
+]
+
+
+def navigation_cards(links: list[tuple[str, str, str, str]]) -> None:
+    for column, (page, label, icon, description) in zip(st.columns(len(links)), links):
+        with column, st.container(key=f"home_action_{page}"):
+            st.page_link(f"views/{page}.py", label=label, icon=icon, width="stretch")
+            st.caption(description)
 
 
 def scope_table(data: dict) -> pd.DataFrame:
@@ -46,46 +48,36 @@ def scope_table(data: dict) -> pd.DataFrame:
 
 
 def main() -> None:
-    st.title(TITLE)
+    with st.container(key="home_intro"):
+        st.title(TITLE)
+        st.caption(INTRO)
     show_notice()
     try:
         data = load_data(app_dir())
     except Exception:
         st.error(LOAD_ERROR)
         return
-    st.markdown(INTRO)
+    navigation_cards(PRIMARY_LINKS)
+    navigation_cards(SECONDARY_LINKS)
 
-    st.subheader("데이터 범위")
-    st.dataframe(
-        scope_table(data),
-        hide_index=True,
-        width="stretch",
-        column_config={
-            "code": st.column_config.TextColumn("제품코드", width=80),
-            "device": st.column_config.TextColumn("기기 종류", width="medium"),
-            "n_reports": st.column_config.NumberColumn("이상사례 보고 수", format="localized"),
-            "n_recalls": st.column_config.NumberColumn("리콜 이벤트 수", format="localized"),
-            "event_updated": st.column_config.TextColumn("보고 openFDA 갱신일"),
-            "recall_updated": st.column_config.TextColumn("리콜 openFDA 갱신일"),
-        },
-    )
-    st.caption(f"스냅샷 {snapshot_date(data['meta'])} 수집. 보고 수는 같은 보고의 후속 보고를 1건으로 센 값(R1), "
-               "리콜 수는 고유 리콜 이벤트 수(R5)")
+    with st.container(key="card_home_scope"):
+        st.subheader("데이터 범위")
+        st.dataframe(
+            scope_table(data),
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "code": st.column_config.TextColumn("제품코드", width=80),
+                "device": st.column_config.TextColumn("기기 종류", width="medium"),
+                "n_reports": st.column_config.NumberColumn("이상사례 보고 수", format="localized"),
+                "n_recalls": st.column_config.NumberColumn("리콜 이벤트 수", format="localized"),
+                "event_updated": st.column_config.TextColumn("보고 openFDA 갱신일"),
+                "recall_updated": st.column_config.TextColumn("리콜 openFDA 갱신일"),
+            },
+        )
+        st.caption(f"스냅샷 {snapshot_date(data['meta'])} 수집. 보고 수는 같은 보고의 후속 보고를 1건으로 센 값(R1), "
+                   "리콜 수는 고유 리콜 이벤트 수(R5)")
 
-    can, cannot = st.columns(2, gap="medium")
-    with can:
-        st.subheader("할 수 있는 것")
-        st.markdown("\n".join(f"- {x}" for x in CAN))
-    with cannot:
-        st.subheader("할 수 없는 것")
-        st.markdown("\n".join(f"- {x}" for x in CANNOT))
-
-    st.subheader("어디로 갈까요")
-    st.page_link("views/status.py", label="현황: 차트와 표로 보기", icon=":material/bar_chart:")
-    st.page_link("views/explore.py", label="보고 탐색: 조건으로 좁혀 원문 보기", icon=":material/search:")
-    st.page_link("views/recalls.py", label="리콜: 한 건씩 상세 보기", icon=":material/assignment_return:")
-    st.page_link("views/kr_holdings.py", label="국내 보유 현황: 심평원 신고 기준 로봇수술기", icon=":material/local_hospital:")
-    st.page_link("views/guide.py", label="읽는 법·용어집: 숫자를 읽기 전에", icon=":material/menu_book:")
     show_footer(data["meta"])
 
 

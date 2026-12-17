@@ -11,7 +11,7 @@ import streamlit as st
 
 from src.labels_ko import DEVICE_NAME, RECALL_STATUS, ROOT_CAUSE, ko, ko_joined
 from src import share
-from src.device_timeline import annual_counts, timeline_chart
+from src.device_timeline import CLEARANCE, RECALL, annual_counts, timeline_chart
 from src.recall_links import NO_LINK, event_groups
 from src.ui_common import (CODES, HELP_RECALL_GROUP, LOAD_ERROR, app_dir, load_data, recall_scope, show_footer,
                            show_notice,
@@ -37,22 +37,39 @@ def load() -> tuple[dict, pd.DataFrame]:
 
 
 def show_timeline(data: dict, code: str) -> None:
-    st.subheader("510(k) 허가·리콜·보고 타임라인")
-    try:
-        path = app_dir() / "clearances_yearly.json"
-        entry = json.loads(path.read_text(encoding="utf-8"))[code]
-    except (OSError, ValueError, KeyError):
-        st.info("510(k) 스냅샷을 불러올 수 없습니다.")
-        return
-    st.caption(TIMELINE_NOTE)
-    st.caption(
-        f"510(k) 실질적 동등 결정 {entry['api_total']:,}건 · openFDA 갱신일 {entry['last_updated']} · "
-        f"보고·리콜 스냅샷 {snapshot_date(data['meta'])}"
-    )
-    st.caption("막대는 FDA 접수 연도별 보고 건수이며 옅은 막대는 부분 연도입니다. "
-               "기호의 높이는 종류를 구분하며, 기호에 마우스를 올리면 해당 연도의 건수를 볼 수 있습니다.")
-    st.altair_chart(timeline_chart(annual_counts(data, code, entry)), width="stretch", key="recall_code_timeline")
-    st.link_button("openFDA 510(k) 데이터 출처", "https://open.fda.gov/apis/device/510k/")
+    with st.container(key="card_recall_timeline"):
+        st.subheader("510(k) 허가·리콜·보고 타임라인")
+        try:
+            path = app_dir() / "clearances_yearly.json"
+            entry = json.loads(path.read_text(encoding="utf-8"))[code]
+        except (OSError, ValueError, KeyError):
+            st.info("510(k) 스냅샷을 불러올 수 없습니다.")
+            return
+        st.caption(TIMELINE_NOTE)
+        st.caption(
+            f"510(k) 실질적 동등 결정 {entry['api_total']:,}건 · openFDA 갱신일 {entry['last_updated']} · "
+            f"보고·리콜 스냅샷 {snapshot_date(data['meta'])}"
+        )
+        st.caption("막대는 FDA 접수 연도별 보고 건수이며 옅은 막대는 부분 연도입니다. "
+                   "기호의 높이는 종류를 구분합니다. 연도별 건수는 아래 표에서 볼 수 있습니다.")
+        counts = annual_counts(data, code, entry)
+        st.altair_chart(timeline_chart(counts), width="stretch", key="recall_code_timeline")
+        with st.expander("연도별 건수 표", icon=":material/table:"):
+            st.dataframe(timeline_table(counts), hide_index=True, width="stretch", key="recall_timeline_table",
+                         column_config={
+                             "year": st.column_config.TextColumn("연도", width=80),
+                             "reports": st.column_config.NumberColumn("보고 건수", format="localized"),
+                             RECALL: st.column_config.NumberColumn("리콜 개시(고유 이벤트)", format="localized"),
+                             CLEARANCE: st.column_config.NumberColumn("510(k) 결정", format="localized"),
+                         })
+            st.caption("차트와 같은 값입니다. 연도 뒤 * 는 부분 연도(스냅샷까지)")
+        st.link_button("openFDA 510(k) 데이터 출처", "https://open.fda.gov/apis/device/510k/")
+
+
+def timeline_table(counts: pd.DataFrame) -> pd.DataFrame:
+    """타임라인 차트와 같은 값(annual_counts)을 표로. 연도는 문자열, 부분 연도는 * 표시."""
+    year = [f"{y}*" if p else str(y) for y, p in zip(counts["year"], counts["partial"])]
+    return counts[["reports", RECALL, CLEARANCE]].assign(year=year)[["year", "reports", RECALL, CLEARANCE]]
 
 
 def group_year_totals(group_yearly: pd.DataFrame, group: str) -> pd.DataFrame:

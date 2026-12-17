@@ -43,22 +43,113 @@ REPORT_ROUTE_ENV = "RDS_REPORT_ROUTE"  # app.py(ASGI)가 1로 설정
 REPORT_PATH = "/report.xlsx"
 REPORT_HELP = "NAY·PHL 전 구역 표 + 규칙 + 고정 문구·출처. 한국어 열은 참고 번역, 원문 열 포함"
 
-# 다른 데이터 앱(Our World in Data 차트 카드, GOV.UK 경고 박스, Datawrapper 표)을 참고한 최소 스타일.
-# st.html 은 <style>만 있으면 화면 공간을 차지하지 않는다.
 CSS = """
 <style>
-.block-container {max-width: 1180px; padding-top: 2.2rem;}
-h1 {font-weight: 750; letter-spacing: -0.02em;}
-h3 {font-size: 1.12rem !important; font-weight: 700;}
-.rds-notice {border-left: 4px solid #e0a100; background: #fff8e6; border-radius: 6px;
-  padding: 0.85rem 1rem; margin: 0.4rem 0 0.2rem; line-height: 1.6; color: #3b3320;}
-.rds-notice strong {display: block; margin-bottom: 0.25rem; color: #2b2410;}
-.rds-notice .rds-sub {font-size: 0.92rem; color: #5c5238;}
-.rds-meta {color: #5f6670; font-size: 0.88rem; line-height: 1.7; margin-bottom: 0.6rem;}
-.rds-phl {border-left: 4px solid #6a4ce2; background: #f4f1fe; border-radius: 6px;
-  padding: 0.7rem 1rem; margin-bottom: 0.6rem; line-height: 1.6;}
-[class*="st-key-card_"] {background: #ffffff; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); padding: 1.1rem 1.25rem;}
-[class*="st-key-card_"] h3 {padding-top: 0.2rem;}
+.stApp {
+  --rds-ink: #142637;
+  --rds-muted: #465c6d;
+  --rds-accent: #08766d;
+  --rds-edge: #d6e0e6;
+  --rds-paper: #fff;
+}
+.block-container {max-width: 1240px; padding: 5.25rem clamp(1rem, 4vw, 3rem) 3rem;}
+[data-testid="stHeader"] {
+  background: var(--rds-paper);
+  border-bottom: 1px solid var(--rds-edge);
+}
+[data-testid="stTopNavLink"] {border-radius: 8px; font-weight: 620; color: var(--rds-muted);}
+[data-testid="stTopNavLink"][aria-current="page"] {background: #e3f2ef; color: #065f55;}
+[data-testid="stTopNavLink"][aria-current="page"] [data-testid="stIconMaterial"] {color: #065f55;}
+[data-testid="stTopNavLink"]:focus-visible,
+[data-testid="stPageLink-NavLink"]:focus-visible {outline: 2px solid var(--rds-accent); outline-offset: -2px;}
+
+.block-container h1 {
+  font-size: clamp(2rem, 3.8vw, 3.15rem);
+  font-weight: 760;
+  letter-spacing: -0.042em;
+  line-height: 1.17;
+}
+.block-container h2, .block-container h3 {font-weight: 720; letter-spacing: -0.028em;}
+.block-container h3 {font-size: 1.22rem;}
+
+.st-key-home_intro {
+  background: linear-gradient(115deg, #102537 15%, #13384a 66%, #104c50);
+  border-radius: 18px;
+  padding: clamp(1.25rem, 4.5vw, 3.25rem);
+}
+.st-key-home_intro h1 {color: #f7fcff; max-width: 19ch; margin: 0; padding: 0;}
+.st-key-home_intro [data-testid="stCaptionContainer"] {opacity: 1;}
+.st-key-home_intro [data-testid="stCaptionContainer"] p {
+  color: #edf8fc;
+  font-size: clamp(0.95rem, 1.7vw, 1.08rem);
+  line-height: 1.65;
+  max-width: 62ch;
+  margin: 0;
+}
+.st-key-home_intro h1, .st-key-home_intro p {word-break: keep-all; overflow-wrap: anywhere;}
+.st-key-home_intro + [data-testid="stMarkdown"] {margin-bottom: 0.75rem;}
+
+[class*="st-key-card_"] {
+  background: var(--rds-paper);
+  border: 1px solid var(--rds-edge);
+  border-radius: 13px;
+  padding: clamp(1rem, 2.1vw, 1.5rem);
+  box-shadow: 0 2px 4px #14263706;
+}
+[class*="st-key-card_"] h3 {padding-top: 0;}
+[class*="st-key-home_action_"] {
+  background: var(--rds-paper);
+  border: 1px solid var(--rds-edge);
+  border-radius: 13px;
+  padding: 0.7rem 0.85rem 0.85rem;
+}
+[class*="st-key-home_action_"]:focus-within,
+[class*="st-key-home_action_"]:hover {border-color: #80bcb2;}
+[class*="st-key-home_action_"] [data-testid="stPageLink-NavLink"] {
+  color: var(--rds-ink);
+  padding: 0.45rem 0.5rem;
+}
+[class*="st-key-home_action_"] [data-testid="stPageLink-NavLink"] p {
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+[class*="st-key-home_action_"] [data-testid="stIconMaterial"] {color: var(--rds-accent);}
+[class*="st-key-home_action_"] [data-testid="stCaptionContainer"] {padding: 0 0.5rem;}
+
+.rds-notice {
+  border: 1px solid #ecdbb5;
+  border-left: 4px solid #b78017;
+  background: #fff9ed;
+  border-radius: 9px;
+  padding: 0.85rem 1rem;
+  margin: 0.4rem 0 0.75rem;
+  line-height: 1.6;
+  color: #352910;
+}
+.rds-notice strong {display: block; margin-bottom: 0.25rem;}
+.rds-notice .rds-sub {font-size: 0.92rem; color: #594623;}
+.rds-meta {color: var(--rds-muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 0.6rem;}
+.rds-phl {
+  border-left: 4px solid #6954af;
+  background: #f1eef9;
+  border-radius: 9px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.6;
+}
+[data-testid="stDataFrame"] {border-radius: 9px;}
+
+@media (max-width: 640px) {
+  .block-container {padding-top: 4.65rem;}
+  .st-key-home_intro {border-radius: 14px;}
+  .block-container [data-testid="stHorizontalBlock"]:has([class*="st-key-home_action_"]) {
+    flex-direction: column;
+  }
+  .block-container [data-testid="stHorizontalBlock"]:has([class*="st-key-home_action_"]) > [data-testid="stColumn"] {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+  }
+}
 </style>
 """
 

@@ -100,6 +100,20 @@ def test_home_links_to_status_and_guide(pages):
     assert links == ["status", "explore", "recalls", "kr-holdings", "guide"]  # page_link proto에는 url_path가 담긴다
 
 
+def test_home_intro_cards_and_limits(pages):
+    """C34 (D-059): 소개 문장, 이동 카드마다 설명 1줄. '할 수 있는 것/없는 것' 목록은 두지 않는다(사용자 결정)."""
+    from views.home import INTRO, PRIMARY_LINKS, SECONDARY_LINKS
+
+    home = pages["home"]
+    captions = [c.value for c in home.caption]
+    assert INTRO in captions
+    for _, _, _, description in [*PRIMARY_LINKS, *SECONDARY_LINKS]:
+        assert description in captions
+    assert len(home.expander) == 0
+    assert "할 수 있는 것" not in all_text(home) and "할 수 없는 것" not in all_text(home)
+    assert "데이터 범위" in [s.value for s in home.subheader]  # 범위 표는 접지 않는다
+
+
 def test_guide_has_all_fixed_notices_rules_and_glossary(pages):
     guide = pages["guide"]
     text = markdown_text(guide)

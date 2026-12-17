@@ -466,6 +466,17 @@ def show_summary_box(group: str, snap: str) -> None:
                                mime=MIME, on_click="ignore", icon=":material/download:", key="summary_xlsx", help=help_)
 
 
+def show_share_link(code: str, group: str | None) -> None:
+    """C23 공유 링크. 필터(기기 종류)와 Excel 버튼 바로 아래에 둔다(C35).
+    보고 유형(event_types)은 아래 구역 1에서 그리지만, 다시 그릴 때 위젯 값은 이미 세션에 있어 여기서 읽는다."""
+    params = {"code": None if code == CODES[0] else code}
+    if code == "NAY":
+        params["group"] = None if group == ALL_GROUPS else group
+        types = [c for c in CATEGORIES if c in (st.session_state.get("event_types") or [])]
+        params["types"] = None if types == CATEGORIES else share.encode_list(types) or share.SEP
+    share.show_share(share.sync(params))
+
+
 def main() -> None:
     try:
         data = load_data(app_dir())
@@ -521,6 +532,7 @@ def main() -> None:
                              index=0, key="device_group",
                              help="1 연도별 추이·2 문제 유형 Top 10·4 문제 유형 × 연도·5 기간을 이 기기 종류의 보고만으로 "
                                   "다시 센다. 리콜 구역과 6 기기 종류는 전체 기준. " + HELP_DEVICE_GROUP)
+        show_share_link(code, group)
         if group != ALL_GROUPS:
             _group[0] = (group, int(dev.loc[dev["device_group"] == group, "n_reports"].iloc[0]))
             data = group_view(data, group)
@@ -549,17 +561,12 @@ def main() -> None:
         with card("recalls"):
             show_recall_table(data, code)
     else:
+        show_share_link(code, None)
         with card("recalls"):
             show_recall_table(data, code)
         with card("phl"):
             show_phl_cases(data)
 
-    params = {"code": None if code == CODES[0] else code}
-    if code == "NAY":
-        params["group"] = None if group == ALL_GROUPS else group
-        types = [c for c in CATEGORIES if c in (st.session_state.get("event_types") or [])]
-        params["types"] = None if types == CATEGORIES else share.encode_list(types) or share.SEP
-    share.show_share(share.sync(params))
     show_footer(meta)
 
 

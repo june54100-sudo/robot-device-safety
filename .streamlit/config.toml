@@ -4,14 +4,14 @@
 [browser]
 gatherUsageStats = false
 
-# 화면 테마 (D-026). 한국어 서비스에서 흔히 쓰는 Pretendard, 차분한 회색 바탕 + 흰 카드.
+# 화면 테마 (D-026). Pretendard와 저채도 바탕, 청록색 인터랙션.
 [theme]
 base = "light"
-primaryColor = "#257de0"
-backgroundColor = "#f6f7f9"
+primaryColor = "#08766d"
+backgroundColor = "#f3f6f8"
 secondaryBackgroundColor = "#ffffff"
-textColor = "#1f2329"
-borderColor = "#e3e6ea"
+textColor = "#142637"
+borderColor = "#d6e0e6"
 baseRadius = "medium"
 font = "'Pretendard Variable':https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css, sans-serif"
 

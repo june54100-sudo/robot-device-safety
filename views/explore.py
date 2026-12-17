@@ -95,8 +95,11 @@ def main() -> None:
 
     # C23 공유 링크: 링크 값을 위젯 기본값으로(잘못된 값은 기본값). 다른 코드의 링크 값은 쓰지 않는다
     share.init("x_code", share.parse_choice(share.param("code"), CODES), CODES[0])
-    code = st.radio("제품코드", CODES, horizontal=True, key="x_code",
-                    format_func=lambda c: f"{c} — {ko(devices[c]['device_name'], DEVICE_NAME)}" if c in devices else c)
+    filters = st.container(key="card_explore_filters")
+    code = filters.radio(
+        "제품코드", CODES, horizontal=True, key="x_code",
+        format_func=lambda c: f"{c} — {ko(devices[c]['device_name'], DEVICE_NAME)}" if c in devices else c,
+    )
     df = df_all[df_all["product_code"] == code]
     y_min, y_max = int(df["year_received"].min()), int(df["year_received"].max())
     linked = (share.param("code") or CODES[0]) == code
@@ -115,22 +118,39 @@ def main() -> None:
     keyword_key = f"x_keyword_{code}"
     share.init(keyword_key, q(share.param("q")), "")
 
-    c1, c2 = st.columns(2, gap="medium")
-    years = c1.slider("접수 연도(date_received)", y_min, y_max, key=f"x_years_{code}") \
-        if y_min < y_max else (y_min, y_max)
-    group = ALL
-    if code == "NAY":
-        group = c2.selectbox("기기 종류 (브랜드명으로 묶음, 제조사 아님)", group_options, key="x_group",
-                             help=HELP_DEVICE_GROUP)
-    types = st.pills("보고 유형(event_type)", CATEGORIES, selection_mode="multi",
-                     key=f"x_types_{code}", format_func=lambda c: ko(c, EVENT_TYPE))
-    problem = st.selectbox("문제 유형", problems, index=None, key=f"x_problem_{code}",
-                           placeholder="전체 (하나를 고르면 그 문제 유형이 적힌 보고만)",
-                           format_func=lambda p: f"{ko(p, PROBLEM)} ({p})" if ko(p, PROBLEM) != p else p)
-    keyword = st.text_input(
-        "원문 키워드", key=keyword_key,
-        help="보고자가 쓴 영어 원문의 앞 300자에서 대소문자를 구분하지 않고 입력한 문자열을 찾습니다.",
-    ).strip()
+    # 모바일에서 결과를 먼저 보이게: 검색창과 결과 건수를 위에, 나머지 조건은 접는 칸에(적용 중이면 펼침)
+    state = st.session_state
+    active = sum([
+        tuple(state[f"x_years_{code}"]) != (y_min, y_max),
+        code == "NAY" and state["x_group"] != ALL,
+        list(state[f"x_types_{code}"] or []) != list(CATEGORIES),
+        state[f"x_problem_{code}"] is not None,
+    ])
+    with filters:
+        keyword = st.text_input(
+            "원문 키워드", key=keyword_key, placeholder="예: instrument",
+            help="보고자가 쓴 영어 원문의 앞 300자에서 대소문자를 구분하지 않고 입력한 문자열을 찾습니다.",
+        ).strip()
+        count_slot = st.container()
+        label = "세부 필터 (접수 연도·기기 종류·보고 유형·문제 유형)" if code == "NAY" \
+            else "세부 필터 (접수 연도·보고 유형·문제 유형)"
+        if active:
+            label += f" · {active}개 적용 중"
+        with st.expander(label, expanded=bool(active), icon=":material/tune:"):
+            year_column, group_column = st.columns(2, gap="medium") if code == "NAY" else (st, None)
+            years = year_column.slider("접수 연도(date_received)", y_min, y_max, key=f"x_years_{code}") \
+                if y_min < y_max else (y_min, y_max)
+            group = ALL
+            if group_column is not None:
+                group = group_column.selectbox("기기 종류 (브랜드명으로 묶음, 제조사 아님)", group_options,
+                                               key="x_group", help=HELP_DEVICE_GROUP)
+            types = st.pills("보고 유형(event_type)", CATEGORIES, selection_mode="multi",
+                             key=f"x_types_{code}", format_func=lambda c: ko(c, EVENT_TYPE))
+            problem = st.selectbox(
+                "문제 유형", problems, index=None, key=f"x_problem_{code}",
+                placeholder="전체 (하나를 고르면 그 문제 유형이 적힌 보고만)",
+                format_func=lambda p: f"{ko(p, PROBLEM)} ({p})" if ko(p, PROBLEM) != p else p,
+            )
     years = tuple(int(y) for y in years)
     picked_types = [c for c in CATEGORIES if c in (types or [])]
     if group != ALL:
@@ -159,14 +179,14 @@ def main() -> None:
     if pattern:
         found = found[found["text_head"].str.contains(pattern, na=False)]
     n = len(found)
-    st.markdown(f"**조건에 맞는 보고 {n:,}건**")
+    count_slot.markdown(f"**조건에 맞는 보고 {n:,}건**")
     notes = []
     if years[1] == y_last:
         notes.append(f"{y_last}년은 부분 연도(스냅샷까지)")
     if n > MAX_ROWS:
         notes.append(f"목록에는 접수일이 최근인 {MAX_ROWS:,}건만 보인다. 조건을 좁히면 나머지도 볼 수 있다")
     if notes:
-        st.caption(" · ".join(notes))
+        count_slot.caption(" · ".join(notes))
     if n == 0:
         st.info(NO_MATCH)
         reset_button(defaults)
