@@ -430,7 +430,8 @@ def test_usage_stats_off_for_readonly_home():
 def test_c15_every_displayed_value_has_korean_label():
     """앱 데이터의 영어 범주 값이 모두 사전에 있어야 한다(없으면 화면에 영어가 그대로 남는다)."""
     missing = set()
-    missing |= {r["problem"] for f in ("nay_top_problems.csv", "nay_problem_year.csv") for r in rows(f)} - set(PROBLEM)
+    missing |= {r["problem"] for f in ("nay_top_problems.csv", "nay_problem_year.csv", "nay_group_top_problems.csv",
+                                       "nay_group_problem_year.csv") for r in rows(f)} - set(PROBLEM)
     missing |= {r["root_cause_description"] for r in rows("nay_recall_causes.csv")} - set(ROOT_CAUSE)
     for r in rows("recalls_table.csv"):
         missing |= {c.strip() for c in r["root_cause_display"].split(" / ") if c.strip()} - set(ROOT_CAUSE)
@@ -594,3 +595,83 @@ def test_c18_cell_drilldown_sums_to_cell_and_hides_zero_years():
     assert not at.exception
     (df,) = narr_frames(at)
     assert int(df["n_reports"].sum()) == cells[year]
+
+
+# ---- C19 (D-040): 기기 종류 필터 ----------------------------------------------
+
+GROUP = "da Vinci Xi"
+NOT_FILTERED = "기기 종류 필터와 무관 (전체 기준)"
+
+
+def group_rows(name, group=GROUP):
+    return [{k: v for k, v in r.items() if k != "device_group"} for r in rows(name) if r["device_group"] == group]
+
+
+@pytest.fixture(scope="module")
+def xi():
+    at = run()
+    at.selectbox(key="device_group").set_value(GROUP).run()
+    assert not at.exception, at.exception
+    return at
+
+
+def lag_and_heat(at):
+    charts, _ = chart_datasets(at)
+    sets = [d for c in charts for d in chart_data(c)]
+    return [d for d in sets if "bucket" in d.columns], [d for d in sets if "problem" in d.columns]
+
+
+def test_c19_default_is_all_and_has_no_group_captions(nay, phl):
+    box = nay.selectbox(key="device_group")
+    assert box.value == "전체"
+    assert list(box.options)[1:] == [r["device_group"] for r in rows("nay_device_groups.csv") if int(r["n_reports"]) > 0]
+    assert "기기 종류:" not in all_text(nay) and NOT_FILTERED not in all_text(nay)
+    assert not [s for s in phl.selectbox if s.key == "device_group"]
+
+
+def test_c19_group_sections_use_group_files(xi):
+    # 1 연도 합계
+    expected = defaultdict(int)
+    for r in group_rows("nay_group_yearly.csv"):
+        expected[r["year"]] += int(r["n_reports"])
+    _, data = a_chart_datasets(xi)
+    totals = [d for d in data if "event_category" not in d.columns][0]
+    assert {str(y): int(n) for y, n in zip(totals["year"], totals["n_reports"])} == dict(expected)
+    # 2 Top 10
+    assert table_rows(frame_with(xi, TOP_COLS)) == [[r["rank"], ko(r["problem"], PROBLEM), r["problem"],
+                                                     r["n_reports"]] for r in group_rows("nay_group_top_problems.csv")]
+    # 4 히트맵, 5 기간
+    lag, heat = lag_and_heat(xi)
+    assert {(r.problem, str(r.year)): int(r.n_reports) for r in heat[0].itertuples()} == \
+        {(r["problem"], r["year"]): int(r["n_reports"]) for r in group_rows("nay_group_problem_year.csv")}
+    assert {r.bucket: int(r.n_reports) for r in lag[0].itertuples()} == \
+        {r["bucket"]: int(r["n_reports"]) for r in group_rows("nay_group_event_lag.csv")}
+
+
+def test_c19_captions_sections_and_unfiltered_parts(xi, nay):
+    n = int(next(r["n_reports"] for r in rows("nay_device_groups.csv") if r["device_group"] == GROUP))
+    caps = [e.value for e in xi.caption]
+    assert caps.count(f"기기 종류: **{GROUP}** 보고 {n:,}건만 집계 (기기 종류 필터, D-040)") == 4  # 1·2·4·5
+    assert caps.count(NOT_FILTERED) == 4  # 3·6·7·8
+    assert [e.value for e in xi.subheader] == NAY_SECTIONS
+    # 필터와 무관한 구역의 표는 전체 화면과 같다
+    for cols in (CAUSE_COLS, RECALL_COLS):
+        assert frame_with(xi, cols).equals(frame_with(nay, cols))
+    # 고정 문구 유지, 원문 묶음 선택 상자 없음
+    for text in FIXED + [FIXED_ASR]:
+        assert text in all_text(xi)
+    assert not [s for s in xi.selectbox if s.key and s.key.startswith("narr")]
+    assert "원문 묶음은 기기 종류 '전체'에서만" in all_text(xi)
+
+
+def test_c19_back_to_all_restores_original_values(nay):
+    at = run()
+    at.selectbox(key="device_group").set_value(GROUP).run()
+    at.selectbox(key="device_group").set_value("전체").run()
+    assert table_rows(frame_with(at, TOP_COLS)) == table_rows(frame_with(nay, TOP_COLS))
+    lag, heat = lag_and_heat(at)
+    lag0, heat0 = lag_and_heat(nay)
+    assert lag[0].equals(lag0[0]) and heat[0].equals(heat0[0])
+    a, a0 = a_chart_datasets(at)[1], a_chart_datasets(nay)[1]
+    assert len(a) == len(a0) and all(x.equals(y) for x, y in zip(a, a0))
+    assert "기기 종류:" not in all_text(at)

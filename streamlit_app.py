@@ -98,6 +98,10 @@ def load_data(base: Path) -> dict:
         "device_groups": read("nay_device_groups.csv"),
         "recall_timeline": read("nay_recall_timeline.csv"),
         "narratives": read("nay_narrative_groups.csv"),
+        "group_yearly": read("nay_group_yearly.csv"),
+        "group_top": read("nay_group_top_problems.csv"),
+        "group_problem_year": read("nay_group_problem_year.csv"),
+        "group_event_lag": read("nay_group_event_lag.csv"),
     }
 
 
@@ -120,11 +124,32 @@ def snapshot_date(meta: dict) -> str:
 
 # C16 (D-036): 구역 번호는 화면에 그려지는 순서대로 1부터 매긴다. PRD 기능 A–D 문자는 화면에 쓰지 않는다.
 _section_no = [0]
+# C19 (D-040): 선택한 기기 종류와 그 보고 수. None이면 '전체'(기존 파일 그대로)
+_group: list[tuple[str, int] | None] = [None]
+ALL_GROUPS = "전체"
+GROUP_FILES = {"yearly": "group_yearly", "top": "group_top", "problem_year": "group_problem_year",
+               "event_lag": "group_event_lag"}
+NARR_GROUP_NOTE = "원문 묶음은 기기 종류 '전체'에서만 볼 수 있다(묶음 파일이 전체 기준, D-040)"
 
 
-def heading(title: str) -> None:
+def heading(title: str, scope: str | None = None) -> None:
+    """scope: 'group' = 기기 종류 필터로 재집계한 구역, 'all' = 필터와 무관한 구역 (D-040)."""
     _section_no[0] += 1
     st.subheader(f"{_section_no[0]}. {title}")
+    if _group[0] and scope == "group":
+        name, n = _group[0]
+        st.caption(f"기기 종류: **{name}** 보고 {n:,}건만 집계 (기기 종류 필터, D-040)")
+    elif _group[0] and scope == "all":
+        st.caption("기기 종류 필터와 무관 (전체 기준)")
+
+
+def group_view(data: dict, group: str) -> dict:
+    """D-040: 재집계 구역 4개의 데이터만 선택 그룹 행으로 바꾼다. 열은 기존 파일과 같다."""
+    view = dict(data)
+    for key, gkey in GROUP_FILES.items():
+        df = data[gkey]
+        view[key] = df[df["device_group"] == group].drop(columns="device_group").reset_index(drop=True)
+    return view
 
 
 def show_header(data: dict, code: str) -> None:
@@ -149,7 +174,7 @@ def show_header(data: dict, code: str) -> None:
 
 
 def show_yearly(data: dict, snapshot: str) -> None:
-    heading("연도별 보고 추이 (NAY)")
+    heading("연도별 보고 추이 (NAY)", "group")
     # C10 (D-027): 범주를 골라 보면 Malfunction에 묻힌 Injury·Death 규모가 보인다. 기본은 4범주 전부(값 불변).
     picked = st.pills("보여 줄 보고 유형(event_type)", CATEGORIES, selection_mode="multi", default=CATEGORIES,
                       key="event_types", format_func=lambda c: ko(c, EVENT_TYPE))
@@ -212,7 +237,7 @@ def count_column(label: str, values: pd.Series) -> st.column_config.ProgressColu
 
 
 def show_top_problems(data: dict) -> tuple[int, str | None]:
-    heading("문제 유형 Top 10 (NAY)")
+    heading("문제 유형 Top 10 (NAY)", "group")
     top = data["top"][["rank", "problem", "n_reports"]].assign(n_reports=lambda d: d["n_reports"].astype(int))
     top.insert(1, "problem_ko", [ko(p, PROBLEM) for p in top["problem"]])
     st.dataframe(
@@ -226,6 +251,9 @@ def show_top_problems(data: dict) -> tuple[int, str | None]:
             "n_reports": count_column("보고 수", top["n_reports"]),
         },
     )
+    if _group[0]:
+        st.caption(NARR_GROUP_NOTE)
+        return _section_no[0], None
     picked = st.selectbox("원문 묶음 보기", list(top["problem"]), index=None, key="narr_top",
                           format_func=lambda p: ko(p, PROBLEM), placeholder="문제 유형 선택")
     return _section_no[0], picked  # 묶음 표는 반쪽 폭에서 원문이 잘려 main에서 전체 폭 카드로 그린다
@@ -267,7 +295,7 @@ def show_narratives(data: dict, problem: str, year: str | None, key: str) -> Non
 
 def show_problem_year(data: dict, snapshot: str) -> None:
     """C11 (D-027): 문제 유형 Top 10을 접수 연도별로 편다. 모든 칸이 같은 색 척도(강조 없음)."""
-    heading(PROBLEM_YEAR_TITLE)
+    heading(PROBLEM_YEAR_TITLE, "group")
     st.caption(PROBLEM_YEAR_CAPTION)
     df = data["problem_year"].assign(n_reports=lambda d: d["n_reports"].astype(int),
                                      rank=lambda d: d["rank"].astype(int))
@@ -299,6 +327,9 @@ def show_problem_year(data: dict, snapshot: str) -> None:
     partial = df.loc[df["is_partial_year"] == "True", "year"]
     if not partial.empty:
         st.caption(f"\\* {partial.iloc[0]}년은 부분 연도(~{snapshot})")
+    if _group[0]:
+        st.caption(NARR_GROUP_NOTE)
+        return
     p_col, y_col = st.columns(2)
     picked = p_col.selectbox("원문 묶음 보기: 문제 유형", list(dict.fromkeys(df.sort_values(["rank", "problem"])["problem"])),
                              index=None, key="narr_py_problem", format_func=lambda p: ko(p, PROBLEM),
@@ -313,7 +344,7 @@ def show_problem_year(data: dict, snapshot: str) -> None:
 
 def show_event_lag(data: dict) -> None:
     """C12 (D-029): 발생일→접수일 기간 구간별 보고 수. 고정 순서, 발생일 없음은 회색."""
-    heading(LAG_TITLE)
+    heading(LAG_TITLE, "group")
     st.caption(LAG_CAPTION)
     df = data["event_lag"].assign(n_reports=lambda d: d["n_reports"].astype(int),
                                   bucket_order=lambda d: d["bucket_order"].astype(int))
@@ -341,7 +372,7 @@ def show_event_lag(data: dict) -> None:
 
 def show_device_groups(data: dict) -> None:
     """C13 (D-030): 브랜드명 묶기 규칙에 따른 기기 종류별 보고 수. 표시 순서 고정(순위 강조 없음)."""
-    heading(DEVICE_TITLE)
+    heading(DEVICE_TITLE, "all")
     st.caption(DEVICE_CAPTION)
     df = data["device_groups"][["device_group", "n_reports", "n_raw_brands"]].assign(
         n_reports=lambda d: d["n_reports"].astype(int), n_raw_brands=lambda d: d["n_raw_brands"].astype(int))
@@ -362,7 +393,7 @@ def show_device_groups(data: dict) -> None:
 
 def show_recall_timeline(data: dict) -> None:
     """C14 (D-027): 리콜 개시 연도 × 상태별 고유 리콜 이벤트 수(R5). NAY 전용."""
-    heading(TIMELINE_TITLE)
+    heading(TIMELINE_TITLE, "all")
     st.caption(TIMELINE_CAPTION)
     df = data["recall_timeline"].assign(n_recall_events=lambda d: d["n_recall_events"].astype(int),
                                         status_ko=lambda d: [ko(s, RECALL_STATUS) for s in d["recall_status"]])
@@ -407,7 +438,7 @@ def show_recall_timeline(data: dict) -> None:
 
 
 def show_recall_causes(data: dict) -> None:
-    heading("리콜 원인 (NAY)")
+    heading("리콜 원인 (NAY)", "all")
     st.markdown("원인별 리콜 이벤트 수")
     causes = data["causes"][["root_cause_description", "n_recall_events"]].assign(
         n_recall_events=lambda d: d["n_recall_events"].astype(int)
@@ -428,7 +459,7 @@ def show_recall_causes(data: dict) -> None:
 
 
 def show_recall_table(data: dict, code: str) -> None:
-    heading(f"리콜 목록 ({code})")
+    heading(f"리콜 목록 ({code})", "all")
     rows = data["recalls"][data["recalls"]["product_code"] == code]
     if rows.empty:
         st.markdown(NO_RECALLS)
@@ -513,8 +544,18 @@ def main() -> None:
         help="NAY·PHL 전 구역 표 + 규칙 + 고정 문구·출처. 한국어 열은 참고 번역, 원문 열 포함",
     )
     _section_no[0] = 0
+    _group[0] = None
 
     if code == "NAY":
+        # C19 (D-040): 기기 종류 필터. '전체'면 기존 파일 그대로, 그룹이면 구역 1·2·4·5만 재집계 값으로
+        dev = data["device_groups"]  # 0건 그룹은 빈 표·차트가 되므로 선택지에서 뺀다(D-041)
+        group = st.selectbox("기기 종류 (브랜드명 묶기 규칙 D-030, 제조사 아님)", [ALL_GROUPS, *dev.loc[dev["n_reports"].astype(int) > 0, "device_group"]],
+                             index=0, key="device_group",
+                             help="1 연도별 추이·2 문제 유형 Top 10·4 문제 유형 × 연도·5 기간을 이 기기 종류의 보고만으로 "
+                                  "다시 센다. 리콜 구역과 6 기기 종류는 전체 기준")
+        if group != ALL_GROUPS:
+            _group[0] = (group, int(dev.loc[dev["device_group"] == group, "n_reports"].iloc[0]))
+            data = group_view(data, group)
         with card("yearly"):
             show_yearly(data, snapshot_date(meta))
         left, right = st.columns(2, gap="medium")
