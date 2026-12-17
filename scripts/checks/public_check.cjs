@@ -16,6 +16,7 @@ const PAGES = [
   ['/status', '로봇 의료기기 보고·리콜 현황'],
   ['/explore', '보고 탐색'],
   ['/recalls', '리콜'],
+  ['/structure', '기기 구조'],
   ['/kr-holdings', '국내 수술로봇 보유 현황'],
   ['/guide', '읽는 법·용어집'],
 ];
@@ -113,6 +114,12 @@ async function safe(name, fn) {
     const want = `신고 ${fmt(E.kr.rows)}행 · 의료기관 ${fmt(E.kr.institutions)}곳 · 장비 ${fmt(E.kr.devices)}대`;
     const body = await open(page, '/kr-holdings', '국내 수술로봇 보유 현황');
     check(`국내 보유 ${want}`, body.includes(want));
+  });
+
+  await safe('기기 구조', async () => {
+    await open(page, '/structure', '부위별 보고 연결');
+    const n = (await page.frameLocator('iframe').first().locator('#info .count b').innerText()).replace(/,/g, '');
+    check(`기기 구조 콘솔 ${fmt(E.structure.console)}건(C45)`, Number(n) === E.structure.console, n);
   });
 
   await browser.close();

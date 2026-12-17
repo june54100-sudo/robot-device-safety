@@ -18,6 +18,7 @@ CARD_GROUP = "da Vinci Xi"
 
 
 def build() -> dict:
+    from src.device_structure import PARTS
     from src.device_cards import group_clearances, load_clearances
     from src.official_roles import load_roles
     from src.ui_common import ATTRIBUTION
@@ -53,6 +54,8 @@ def build() -> dict:
         "card_group": CARD_GROUP,
         "card_510k": len(group_clearances(clear, CARD_GROUP)),
         "card_ifu_pdf": roles.loc[CARD_GROUP, "source_url"],
+        "structure": {p.key: int(text.str.contains(p.keyword, case=False, regex=False).sum())
+                      for p in PARTS},  # C45 (D-075)
     }
 
 

@@ -23,6 +23,7 @@ const SCRIPTS = [
   ['check35_usability.cjs', URL],
   ['check36_official_roles.cjs', URL],
   ['check41_ortho.cjs', URL],
+  ['check45_structure.cjs', URL],  // C45 기기 구조
   ['check_review_draft.cjs', URL],  // D-070 근거 부록 검토 의견 자동 저장·복원
 ].filter(([f]) => only.length === 0 || only.some(o => f.includes(o)));
 

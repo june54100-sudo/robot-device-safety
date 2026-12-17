@@ -37,5 +37,12 @@
  },
  "card_group": "da Vinci Xi",
  "card_510k": 22,
- "card_ifu_pdf": "https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231224.pdf"
+ "card_ifu_pdf": "https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231224.pdf",
+ "structure": {
+  "console": 2500,
+  "patient_cart": 1125,
+  "vision_cart": 463,
+  "endoscope": 1285,
+  "instrument": 50897
+ }
 }

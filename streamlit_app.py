@@ -14,6 +14,7 @@ PAGES = [
     st.Page("views/status.py", title="현황", icon=":material/bar_chart:", url_path="status"),
     st.Page("views/explore.py", title="보고 탐색", icon=":material/search:", url_path="explore"),
     st.Page("views/recalls.py", title="리콜", icon=":material/assignment_return:", url_path="recalls"),
+    st.Page("views/structure.py", title="기기 구조", icon=":material/view_in_ar:", url_path="structure"),
     st.Page("views/ortho.py", title="정형·신경 로봇", icon=":material/precision_manufacturing:", url_path="ortho"),
     st.Page("views/appendix.py", title="근거 부록", icon=":material/file_download:", url_path="appendix"),
     st.Page("views/kr_holdings.py", title="국내 보유 현황", icon=":material/local_hospital:", url_path="kr-holdings"),
