@@ -117,7 +117,8 @@ def test_post_review_is_embedded_and_kept_out_of_url(inputs, monkeypatch):
     from views.appendix import review_download_form
     html = review_download_form(Scope("NAY", 2020, 2026, '\"><script>alert(1)</script>'))
     assert 'method="post"' in html and '<textarea' in html
-    assert '<script>' not in html
+    assert html.count('<script>') == 1  # 고정 자동 저장 스크립트만 실행
+    assert '&lt;script&gt;alert(1)&lt;/script&gt;' in html
 
 
 def test_invalid_review_returns_400_before_generation(monkeypatch):

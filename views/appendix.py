@@ -11,6 +11,7 @@ from src.evidence_appendix import (APPENDIX_PATH, REVIEW_FIELDS, REVIEW_MAX_LENG
 from src.report_xlsx import MIME
 from src.reports_list import ALL
 from src.ui_common import CODES, LOAD_ERROR, REPORT_ROUTE_ENV, app_dir, show_footer, show_notice
+from src import share
 
 
 @st.cache_data(show_spinner=False)
@@ -32,6 +33,7 @@ def review_download_form(scope: Scope) -> str:
         else:
             control = f'<textarea id="review_{key}" name="{key}" rows="3" maxlength="{REVIEW_MAX_LENGTH}"></textarea>'
         fields.append(f'<div><label for="review_{key}">{label}</label>{control}</div>')
+    script = (Path(__file__).resolve().parents[1] / "src" / "review_draft.js").read_text(encoding="utf-8")
     return f'''<style>
     .evidence-review-form {{font-family:inherit;color:inherit}}
     .evidence-review-fields {{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}}
@@ -41,20 +43,24 @@ def review_download_form(scope: Scope) -> str:
         background:white;color:#142c39;font:inherit}}
     .evidence-review-form button {{margin-top:22px;padding:12px 18px;background:#087f79;color:white;
       border:0;border-radius:6px;font:inherit;cursor:pointer}}
+    .evidence-review-form button[data-clear-draft] {{background:white;color:#142c39;border:1px solid #abbcc4;margin-left:12px}}
     </style>
-    <form class="evidence-review-form" action="{APPENDIX_PATH}" method="post" target="_blank" accept-charset="UTF-8" autocomplete="off">
+    <form id="evidence-review-form" class="evidence-review-form" action="{APPENDIX_PATH}" method="post" target="_blank" accept-charset="UTF-8" autocomplete="off">
       {hidden}<div class="evidence-review-fields">{''.join(fields)}</div>
+      <p data-draft-status role="status" aria-live="polite">이 브라우저에 자동 저장됩니다.</p>
       <button type="submit">검토 의견 포함해 부록 내려받기 (Excel)</button>
-    </form>'''
+      <button type="button" data-clear-draft>저장된 의견 지우기</button>
+    </form><script>{script}</script>'''
 
 
 def show_review_download(inputs: dict, scope: Scope):
     st.subheader("검토 의견 작성")
     st.caption("아래 내용은 부록의 ‘검토 의견’ 시트에 포함됩니다. 근거 번호를 적으면 해당 보고·리콜과 연결해 검토할 수 있습니다. "
                "항목별 최대 3,000자이며 빈 항목도 내려받을 수 있습니다.")
-    st.caption("입력 내용은 파일 생성에 사용됩니다. 조사 조건 변경이나 새로고침 전에 부록을 내려받아 보관하세요.")
     if os.environ.get(REPORT_ROUTE_ENV) == "1":
-        st.html(review_download_form(scope))
+        st.caption("기기·기간별로 이 브라우저에 자동 저장하며 새로고침 후 복원합니다. "
+                   "다른 기기나 브라우저에서 사용할 때는 내려받은 부록을 보관하세요.")
+        st.html(review_download_form(scope), unsafe_allow_javascript=True)
     else:
         review = {}
         for key, label in REVIEW_FIELDS:
@@ -79,19 +85,26 @@ def main():
     except Exception:
         st.error(LOAD_ERROR)
         return
+    share.init("a_code", share.parse_choice(share.param("code"), CODES), CODES[0])
     code = st.radio("제품코드", CODES, horizontal=True, key="a_code")
     reports = inputs["reports"]
     reports = reports[reports["product_code"] == code]
     group = ALL
+    linked = (share.param("code") or CODES[0]) == code
     if code == "NAY":
-        group = st.selectbox("기종", [ALL, *sorted(set(reports["device_group"]))], key="a_group")
+        groups = [ALL, *sorted(set(reports["device_group"]))]
+        share.init("a_group", share.parse_choice(share.param("group"), groups) if linked else None, ALL)
+        group = st.selectbox("기종", groups, key="a_group")
     # 리콜만 있는 연도도 기간으로 선택할 수 있어야 한다.
     rec = inputs["recalls"]
     rec = rec[rec["product_code"] == code]
     years = list(reports["year_received"].astype(int))
     years += [int(date[:4]) for date in rec["event_date_initiated"]]
     low, high = min(years), max(years)
-    period = st.slider("조사 연도", low, high, (low, high), key=f"a_years_{code}") if low < high else (low, high)
+    share.init(f"a_years_{code}", share.parse_years(share.param("from"), share.param("to"), low, high) if linked else None,
+               (low, high))
+    period = st.slider("조사 연도", low, high, key=f"a_years_{code}") if low < high else (low, high)
+    share.sync({"code": code, "group": group if code == "NAY" else None, "from": str(period[0]), "to": str(period[1])})
     scope = Scope(code, *period, group)
     selected_reports, selected_recalls = select_records(inputs, scope)
     st.write(f"보고 {len(selected_reports):,}건 · 리콜 사건 {len(selected_recalls):,}건")
