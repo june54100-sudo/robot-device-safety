@@ -12,6 +12,7 @@ from starlette.responses import PlainTextResponse, Response
 from starlette.routing import Route
 
 from src import ui_common as ui  # C20: 공통 부분은 src/ (streamlit_app.py는 페이지 라우터)
+from src.evidence_summary import SUMMARY_PATH, build_summary, load_inputs, summary_filename, summary_groups
 from src.report_xlsx import MIME, build_report
 
 os.environ[ui.REPORT_ROUTE_ENV] = "1"
@@ -31,5 +32,24 @@ def report(request) -> Response:
     })
 
 
+def summary(request) -> Response:
+    """C33: 기종 근거 요약 xlsx. 요청마다 만든다(/report.xlsx와 같은 이유). 잘못된 기종은 400."""
+    from urllib.parse import quote
+    group = request.query_params.get("group")
+    try:
+        inputs = load_inputs(ui.app_dir())
+        if group not in summary_groups(inputs):
+            return PlainTextResponse("요약을 만들 수 없는 기종입니다.", status_code=400)
+        body = build_summary(inputs, group)
+        name = summary_filename(group, ui.snapshot_date(inputs["data"]["meta"]))
+    except Exception:
+        return PlainTextResponse(ui.LOAD_ERROR, status_code=500)
+    return Response(body, media_type=MIME, headers={
+        "Content-Disposition": f"attachment; filename*=UTF-8''{quote(name)}",
+        "Cache-Control": "no-store",
+    })
+
+
 app = st.App(str(Path(__file__).resolve().parent / "streamlit_app.py"),
-             routes=[Route(ui.REPORT_PATH, report, methods=["GET"])])
+             routes=[Route(ui.REPORT_PATH, report, methods=["GET"]),
+                     Route(SUMMARY_PATH, summary, methods=["GET"])])

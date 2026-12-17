@@ -447,6 +447,25 @@ def card(name: str):
     return st.container(border=True, key=f"card_{name}")
 
 
+def show_summary_box(group: str, snap: str) -> None:
+    """C33: 기종을 골랐을 때만 한 줄 요약 + 요약 xlsx 내려받기(배포는 /summary.xlsx 경로)."""
+    from src.evidence_summary import build_summary, load_inputs, one_line, summary_filename, summary_groups, summary_parts, summary_url
+    try:
+        inputs = load_inputs(app_dir())
+    except Exception:
+        return
+    if group not in summary_groups(inputs):
+        return
+    with st.container(border=True, key="card_evidence_summary"):
+        st.markdown(one_line(summary_parts(inputs, group)))
+        label, help_ = "기종 근거 요약 내려받기 (Excel)", "이 기종의 보고 수·주요 문제 유형·510(k)·연결 리콜·출처를 한 시트로"
+        if os.environ.get(REPORT_ROUTE_ENV) == "1":
+            st.link_button(label, summary_url(group), icon=":material/download:", key="summary_xlsx", help=help_)
+        else:
+            st.download_button(label, data=partial(build_summary, inputs, group), file_name=summary_filename(group, snap),
+                               mime=MIME, on_click="ignore", icon=":material/download:", key="summary_xlsx", help=help_)
+
+
 def main() -> None:
     try:
         data = load_data(app_dir())
@@ -505,6 +524,7 @@ def main() -> None:
         if group != ALL_GROUPS:
             _group[0] = (group, int(dev.loc[dev["device_group"] == group, "n_reports"].iloc[0]))
             data = group_view(data, group)
+            show_summary_box(group, snap)  # C33
             show_device_card(app_dir(), group)  # C30 (D-054)
         with card("yearly"):
             show_yearly(data, snapshot_date(meta))

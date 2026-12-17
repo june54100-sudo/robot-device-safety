@@ -18,7 +18,7 @@ SCRIPT = str(ROOT / "streamlit_app.py")
 D_NO = re.compile(r"D-0\d\d")
 SCREEN_FILES = sorted([*ROOT.glob("views/*.py"), ROOT / "streamlit_app.py", ROOT / "app.py",
                        ROOT / "src" / "ui_common.py", ROOT / "src" / "share.py", ROOT / "src" / "labels_ko.py",
-                       ROOT / "src" / "device_cards.py"])
+                       ROOT / "src" / "device_cards.py", ROOT / "src" / "evidence_summary.py"])
 
 
 def string_constants(path: Path) -> list[tuple[int, str]]:
