@@ -72,7 +72,7 @@ uv run --no-project --with-requirements requirements.txt streamlit run streamlit
 
 C9 준비 시점의 새 로컬 클론에서 테스트 62개가 통과했다. F2 이후 로컬 전체 테스트는 118개 통과. Git에 포함되지 않는 `data/raw/`와 `data/processed/`가 필요한 검사 2개는 건너뛰었다.
 
-- 기획: [docs/prd.md](docs/prd.md)
+- 기획: [docs/prd.md](docs/prd.md) (운영 기준, Day 1 고정) · [제출본 PRD](docs/prd-submission.md) (같은 범위를 제출용으로 정리)
 - 결정 기록: [docs/decision_log.md](docs/decision_log.md)
 
 > 보고 수는 발생률이 아니다.
