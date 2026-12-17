@@ -115,6 +115,8 @@ MVP 화면은 '현황' 페이지가 되었고, 여러 페이지 앱으로 넓혔
 
 ## 실행
 
+운영 앱은 Vercel의 GitHub 연동으로 배포합니다. `main`에 푸시하면 기존 `robot-device-safety` 프로젝트에서 운영 배포가 시작됩니다.
+
 ```powershell
 uv run --no-project --with-requirements requirements.txt python -m pytest -q
 uv run --no-project --with-requirements requirements.txt streamlit run streamlit_app.py
