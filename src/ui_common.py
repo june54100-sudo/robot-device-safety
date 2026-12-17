@@ -30,7 +30,13 @@ NOTICE_PHL = (
 REPORT_NOTICES = [NOTICE_SAFETY, NOTICE_EVENT_TYPE, NOTICE_ASR, NOTICE_PHL]  # 리포트 안내 시트 (D-037)
 LOAD_ERROR = "앱 데이터 파일을 읽지 못해 화면을 그리지 않습니다."
 ATTRIBUTION = "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov)"  # PRD §9
-TRANSLATION_NOTE = "문제 유형·리콜 원인·상태 등의 한국어는 이해를 돕는 참고 번역이며 FDA 공식 번역이 아니다(D-031)"
+TRANSLATION_NOTE = "문제 유형·리콜 원인·상태 등의 한국어는 이해를 돕는 참고 번역이며 FDA 공식 번역이 아니다"
+
+# C27 (D-051): 화면에는 내부 결정 번호를 쓰지 않는다. 규칙 설명은 툴팁(help)과 '읽는 법·용어집'으로.
+HELP_DEVICE_GROUP = ("보고서의 브랜드명(brand_name) 글자를 정해 둔 규칙으로 묶은 기기 종류. 제조사 구분이 아니다. "
+                     "묶음 결과를 본 뒤 규칙을 고치지 않았다. 자세한 설명은 '읽는 법·용어집'")
+HELP_RECALL_GROUP = ("리콜 제품 설명(원문)의 글자에서 찾은 기기 종류. 한 리콜이 여러 기기 종류에 걸릴 수 있고, "
+                     "찾지 못하면 '연결 없음'. 자세한 설명은 '읽는 법·용어집'")
 
 # C17b (D-043): ASGI 배포에서는 Excel을 서버 메모리(/media) 대신 app.py의 이 경로로 받는다.
 REPORT_ROUTE_ENV = "RDS_REPORT_ROUTE"  # app.py(ASGI)가 1로 설정

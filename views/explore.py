@@ -9,7 +9,7 @@ from src.labels_ko import DEVICE_NAME, EVENT_TYPE, PROBLEM, YES_NO, ko, ko_joine
 from src.narratives import maude_url
 from src import share
 from src.reports_list import ALL, filter_reports, problem_options, table_key
-from src.ui_common import CODES, LOAD_ERROR, app_dir, show_footer, show_notice
+from src.ui_common import CODES, HELP_DEVICE_GROUP, LOAD_ERROR, app_dir, show_footer, show_notice
 from src.aggregate import CATEGORIES, DEVICE_ORDER
 
 TITLE = "보고 탐색"
@@ -54,7 +54,7 @@ def show_detail(row: pd.Series, code: str) -> None:
         st.markdown(f"**보고 상세 — MDR {row['mdr_report_key']}**")
         items = [("접수일", row["date_received"]), ("제품코드", code), ("브랜드명", row["brand_name"] or "(없음)")]
         if code == "NAY":
-            items.append(("기기 종류(D-030)", row["device_group"]))
+            items.append(("기기 종류", row["device_group"]))
         items += [("보고 유형", f"{ko(row['event_category'], EVENT_TYPE)} ({row['event_category']})"),
                   ("문제 유형", "; ".join(f"{ko(p, PROBLEM)} ({p})" if ko(p, PROBLEM) != p else p
                                          for p in row["problems"].split("; ") if p) or "(없음)"),
@@ -105,7 +105,8 @@ def main() -> None:
         if y_min < y_max else (y_min, y_max)
     group = ALL
     if code == "NAY":
-        group = c2.selectbox("기기 종류 (브랜드명 묶기 규칙 D-030, 제조사 아님)", group_options, key="x_group")
+        group = c2.selectbox("기기 종류 (브랜드명으로 묶음, 제조사 아님)", group_options, key="x_group",
+                             help=HELP_DEVICE_GROUP)
     types = st.pills("보고 유형(event_type)", CATEGORIES, selection_mode="multi",
                      key=f"x_types_{code}", format_func=lambda c: ko(c, EVENT_TYPE))
     problem = st.selectbox("문제 유형", problems, index=None, key=f"x_problem_{code}",
@@ -161,7 +162,7 @@ def main() -> None:
         show_detail(shown.iloc[picked[0]], code)
     else:
         st.caption(SELECT_HINT)
-    st.caption("문제 유형 한국어는 참고 번역이며 FDA 공식 번역이 아니다. 필터와 상세에는 원문을 함께 보인다(D-031)")
+    st.caption("문제 유형 한국어는 참고 번역이며 FDA 공식 번역이 아니다. 필터와 상세에는 원문을 함께 보인다")
     show_footer(meta)
 
 

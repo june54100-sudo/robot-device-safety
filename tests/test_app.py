@@ -716,7 +716,7 @@ def test_c19_group_sections_use_group_files(xi):
 def test_c19_captions_sections_and_unfiltered_parts(xi, nay):
     n = int(next(r["n_reports"] for r in rows("nay_device_groups.csv") if r["device_group"] == GROUP))
     caps = [e.value for e in xi.caption]
-    assert caps.count(f"기기 종류: **{GROUP}** 보고 {n:,}건만 집계 (기기 종류 필터, D-040)") == 4  # 1·2·4·5
+    assert caps.count(f"기기 종류: **{GROUP}** 보고 {n:,}건만 집계 (기기 종류 필터)") == 4  # 1·2·4·5
     assert caps.count(NOT_FILTERED) == 4  # 3·6·7·8
     assert [e.value for e in xi.subheader] == NAY_SECTIONS
     # 필터와 무관한 구역의 표는 전체 화면과 같다

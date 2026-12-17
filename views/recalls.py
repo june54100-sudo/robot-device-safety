@@ -10,16 +10,17 @@ import streamlit as st
 from src.labels_ko import DEVICE_NAME, RECALL_STATUS, ROOT_CAUSE, ko, ko_joined
 from src import share
 from src.recall_links import NO_LINK, event_groups
-from src.ui_common import CODES, LOAD_ERROR, app_dir, load_data, show_footer, show_notice, snapshot_date
+from src.ui_common import (CODES, HELP_RECALL_GROUP, LOAD_ERROR, app_dir, load_data, show_footer, show_notice,
+                           snapshot_date)
 
 TITLE = "리콜"
 INTRO = "리콜 한 건을 골라 상세와 제품 설명을 보고, 그 제품 설명에 나온 기기 종류의 연도별 보고 수를 나란히 본다."
 NO_RECALLS = "해당 없음(리콜 0건)"
 SELECT_HINT = "표에서 리콜 한 건을 고르면 아래에 상세가 보입니다."
 LINK_NOTE = ("같은 기기 종류의 보고 건수를 나란히 둘 뿐, 리콜과 보고 사이의 원인이나 시간 관계를 뜻하지 않는다. "
-             "기기 종류는 리콜 제품 설명의 글자로만 연결했다(D-045)")
-NO_LINK_TEXT = "이 리콜의 제품 설명에서 기기 종류를 찾지 못했다(D-045 '연결 없음'). 보고 수를 나란히 두지 않는다."
-PHL_NOTE = "PHL은 기기 종류 구분이 없어(D-030은 NAY 전용) 보고 수를 나란히 두지 않는다."
+             "기기 종류는 리콜 제품 설명의 글자로만 연결했다")
+NO_LINK_TEXT = "이 리콜의 제품 설명에서 기기 종류를 찾지 못했다('연결 없음'). 보고 수를 나란히 두지 않는다."
+PHL_NOTE = "PHL은 기기 종류 구분이 없어(NAY에만 있음) 보고 수를 나란히 두지 않는다."
 BAR_COLOR, MARK_COLOR = "#257de0", "#e0a100"
 
 
@@ -86,7 +87,8 @@ def show_detail(row: pd.Series, recalls: pd.DataFrame, products: pd.DataFrame, d
             ["product_res_number", "product_description"]
         st.dataframe(p[cols].reset_index(drop=True), hide_index=True, width="stretch", key="recall_products",
                      column_config={"product_res_number": st.column_config.TextColumn("제품 리콜 번호", width=110),
-                                    "device_groups": st.column_config.TextColumn("기기 종류(D-045)", width=170),
+                                    "device_groups": st.column_config.TextColumn("기기 종류", width=170,
+                                                                                  help=HELP_RECALL_GROUP),
                                     "product_description": st.column_config.TextColumn("제품 설명(원문)", width="large")})
     with st.container(border=True, key="card_recall_groups"):
         st.markdown("**같은 기기 종류의 연도별 보고 수 (NAY)**")
@@ -139,7 +141,7 @@ def main() -> None:
             "root_cause_display": st.column_config.TextColumn("원인", width="medium"),
             "reason_summary": st.column_config.TextColumn("사유 요약(원문)", width="large"),
             "recall_status": st.column_config.TextColumn("상태", width=110),
-            "device_groups": st.column_config.TextColumn("기기 종류(D-045)", width="medium"),
+            "device_groups": st.column_config.TextColumn("기기 종류", width="medium", help=HELP_RECALL_GROUP),
             "n_products": st.column_config.NumberColumn("제품 수", width=60),
             "res_event_number": st.column_config.TextColumn("이벤트 번호", width=90),
         },
@@ -149,7 +151,7 @@ def main() -> None:
         show_detail(table.iloc[picked[0]], recalls, products, data, code)
     else:
         st.caption(SELECT_HINT)
-    st.caption("원인·상태는 참고 번역(D-031), 사유 요약·제품 설명은 FDA 원문(영어)이다")
+    st.caption("원인·상태는 참고 번역, 사유 요약·제품 설명은 FDA 원문(영어)이다")
     show_footer(meta)
 
 

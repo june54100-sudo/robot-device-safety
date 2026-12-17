@@ -13,7 +13,8 @@ from src.labels_ko import DEVICE_NAME, EVENT_TYPE, PROBLEM, RECALL_STATUS, ROOT_
 from src.narratives import ROW_GROUP, ROW_NONE, ROW_OTHER, maude_url
 from src.report_xlsx import MIME, build_report
 from src import share
-from src.ui_common import (CODES, LOAD_ERROR, NOTICE_ASR, NOTICE_PHL, REPORT_HELP, REPORT_NOTICES, REPORT_PATH,
+from src.ui_common import (CODES, HELP_DEVICE_GROUP, LOAD_ERROR, NOTICE_ASR, NOTICE_PHL, REPORT_HELP, REPORT_NOTICES,
+                           REPORT_PATH,
                            REPORT_ROUTE_ENV, app_dir, load_data, report_filename, show_footer, show_notice,
                            snapshot_date)
 
@@ -23,7 +24,7 @@ NOTICE_CAUSES = "한 리콜이 여러 원인에 들어갈 수 있어 합이 리�
 NO_RECALLS = "해당 없음(리콜 0건)"
 PROBLEM_YEAR_TITLE = "문제 유형 × 접수 연도 (NAY)"
 PROBLEM_YEAR_CAPTION = "위 문제 유형 Top 10을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
-NARR_CAPTION = ("설명 원문(Description of Event or Problem) 앞 200자를 정규화한 문구가 같은 보고끼리 묶었다(D-038). "
+NARR_CAPTION = ("설명 원문(Description of Event or Problem) 앞 200자를 정규화한 문구가 같은 보고끼리 묶었다. "
                 "대표 원문은 묶음에서 가장 최근에 접수된 보고의 앞 300자로, 보고자가 쓴 영어 그대로다(번역·요약 없음). "
                 "같은 묶음이라도 같은 사건이나 같은 원인을 뜻하지 않는다")
 LAG_TITLE = "사건 발생 → FDA 접수 기간 (NAY)"
@@ -66,7 +67,7 @@ _group: list[tuple[str, int] | None] = [None]
 ALL_GROUPS = "전체"
 GROUP_FILES = {"yearly": "group_yearly", "top": "group_top", "problem_year": "group_problem_year",
                "event_lag": "group_event_lag"}
-NARR_GROUP_NOTE = "원문 묶음은 기기 종류 '전체'에서만 볼 수 있다(묶음 파일이 전체 기준, D-040)"
+NARR_GROUP_NOTE = "원문 묶음은 기기 종류 '전체'에서만 볼 수 있다(묶음 파일이 전체 기준)"
 
 
 def heading(title: str, scope: str | None = None) -> None:
@@ -75,7 +76,7 @@ def heading(title: str, scope: str | None = None) -> None:
     st.subheader(f"{_section_no[0]}. {title}")
     if _group[0] and scope == "group":
         name, n = _group[0]
-        st.caption(f"기기 종류: **{name}** 보고 {n:,}건만 집계 (기기 종류 필터, D-040)")
+        st.caption(f"기기 종류: **{name}** 보고 {n:,}건만 집계 (기기 종류 필터)")
     elif _group[0] and scope == "all":
         st.caption("기기 종류 필터와 무관 (전체 기준)")
 
@@ -301,7 +302,7 @@ def show_event_lag(data: dict) -> None:
         stroke=None).configure_axis(labelColor="#3d434b", labelFontSize=11)
     st.altair_chart(chart, width="stretch")
     n_missing = int(df.loc[df["bucket"] == missing, "n_reports"].iloc[0])
-    st.caption(f"발생일 없음 {n_missing:,}건. 731일 이상에는 발생일 입력 오류로 보이는 값도 그대로 들어 있다(D-029)")
+    st.caption(f"발생일 없음 {n_missing:,}건. 731일 이상에는 발생일 입력 오류로 보이는 값도 그대로 들어 있다")
 
 
 def show_device_groups(data: dict) -> None:
@@ -322,7 +323,7 @@ def show_device_groups(data: dict) -> None:
         },
     )
     n_unclassified = int(df.loc[df["device_group"] == "미분류", "n_reports"].iloc[0])
-    st.caption(f"미분류 {n_unclassified:,}건 · 묶기 규칙 D-030(브랜드명 글자로만 판단, 결과를 보고 규칙을 고치지 않음)")
+    st.caption(f"미분류 {n_unclassified:,}건 · 묶기 규칙: 브랜드명 글자로만 판단, 결과를 보고 규칙을 고치지 않음 ('읽는 법·용어집')")
 
 
 def show_recall_timeline(data: dict) -> None:
@@ -413,7 +414,7 @@ def show_recall_table(data: dict, code: str) -> None:
             "recall_status": st.column_config.TextColumn("상태", width=130),
         },
     )
-    st.caption("사유 요약은 FDA 원문(영어)이다. 원인·상태는 참고 번역(D-031)")
+    st.caption("사유 요약은 FDA 원문(영어)이다. 원인·상태는 참고 번역")
 
 
 def show_phl_cases(data: dict) -> None:
@@ -494,10 +495,10 @@ def main() -> None:
                    ALL_GROUPS)
         share.init("event_types", share.parse_list(share.param("types"), CATEGORIES) if linked else None,
                    list(CATEGORIES))
-        group = st.selectbox("기기 종류 (브랜드명 묶기 규칙 D-030, 제조사 아님)", group_options,
+        group = st.selectbox("기기 종류 (브랜드명으로 묶음, 제조사 아님)", group_options,
                              index=0, key="device_group",
                              help="1 연도별 추이·2 문제 유형 Top 10·4 문제 유형 × 연도·5 기간을 이 기기 종류의 보고만으로 "
-                                  "다시 센다. 리콜 구역과 6 기기 종류는 전체 기준")
+                                  "다시 센다. 리콜 구역과 6 기기 종류는 전체 기준. " + HELP_DEVICE_GROUP)
         if group != ALL_GROUPS:
             _group[0] = (group, int(dev.loc[dev["device_group"] == group, "n_reports"].iloc[0]))
             data = group_view(data, group)
