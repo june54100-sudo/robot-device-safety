@@ -1,6 +1,7 @@
 """기간별 근거 누락·잘못된 기종 연결·Excel 수식 해석을 방지한다."""
 import io
 import asyncio
+from urllib.parse import urlencode
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -86,3 +87,46 @@ def test_appendix_route_and_page(inputs, monkeypatch):
     at.radio(key="a_code").set_value("PHL").run()
     assert not at.exception
     assert any("근거 부록" in item.value for item in at.title)
+
+
+def test_post_review_is_embedded_and_kept_out_of_url(inputs, monkeypatch):
+    import app
+    monkeypatch.setattr(app, "load_appendix_inputs", lambda _: inputs)
+    review = {"product": "검토 모델 A", "observations": "MDR 123 관련성 확인\n원문 대조 필요",
+              "conclusion": '=HYPERLINK("https://example.com")', "status": "검토 중"}
+    fields = {"code": "PHL", "start": "2020", "end": "2026", "group": "전체", **review}
+
+    async def body():
+        return urlencode(fields).encode("utf-8")
+
+    request = SimpleNamespace(headers={"content-type": "application/x-www-form-urlencoded"}, body=body)
+    async def post():
+        response = await app.appendix_post(request)
+        assert response.status_code == 200
+        assert response.headers["cache-control"] == "no-store"
+        return b"".join([chunk async for chunk in response.body_iterator])
+    wb = load_workbook(io.BytesIO(asyncio.run(post())))
+    values = dict(wb["검토 의견"].values)
+    assert values["검토 대상 자사 제품과 모델"] == review["product"]
+    assert values["자사 제품과 관련된 관찰 내용"] == review["observations"]
+    assert values["최종 검토 의견"] == review["conclusion"]
+    assert wb["검토 의견"]["B10"].data_type == "s"
+    assert values["승인 상태"] == "검토 중"
+    assert len(list(wb["보고 근거 목록"].values)) > 1
+    wb.close()
+    from views.appendix import review_download_form
+    html = review_download_form(Scope("NAY", 2020, 2026, '\"><script>alert(1)</script>'))
+    assert 'method="post"' in html and '<textarea' in html
+    assert '<script>' not in html
+
+
+def test_invalid_review_returns_400_before_generation(monkeypatch):
+    import app
+    def unexpected(_):
+        raise AssertionError("invalid review must be rejected before loading data")
+    monkeypatch.setattr(app, "load_appendix_inputs", unexpected)
+    for review in ({"conclusion": "가" * 3001}, {"status": "invented"}):
+        async def body():
+            return urlencode({"code": "PHL", "start": 2020, "end": 2026, **review}).encode("utf-8")
+        request = SimpleNamespace(headers={"content-type": "application/x-www-form-urlencoded"}, body=body)
+        assert asyncio.run(app.appendix_post(request)).status_code == 400

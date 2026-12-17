@@ -29,6 +29,30 @@ from src.ui_common import ATTRIBUTION, REPORT_NOTICES, snapshot_date
 
 APPENDIX_PATH = "/appendix.xlsx"
 SOURCE_FILES = ("reports_list.parquet", "recalls_table.csv", "recall_products.csv", "meta.json")
+REVIEW_FIELDS = (
+    ("product", "검토 대상 자사 제품과 모델"),
+    ("purpose", "사용목적과 비교 대상 선정 근거"),
+    ("author", "작성자와 작성일"),
+    ("reviewer", "검토자와 검토일"),
+    ("inclusions", "추가 포함 또는 제외한 근거 번호와 사유"),
+    ("observations", "자사 제품과 관련된 관찰 내용"),
+    ("follow_up", "추가 확인이 필요한 사항과 담당자"),
+    ("document", "내부 문서 연결 번호"),
+    ("conclusion", "최종 검토 의견"),
+    ("status", "승인 상태"),
+)
+REVIEW_STATUSES = ("미검토", "검토 중", "검토 완료", "승인 완료")
+REVIEW_MAX_LENGTH = 3000
+
+
+def normalize_review(review: dict | None = None) -> dict[str, str]:
+    values = {key: (review or {}).get(key, "") for key, _ in REVIEW_FIELDS}
+    if any(not isinstance(v, str) or len(v) > REVIEW_MAX_LENGTH for v in values.values()):
+        raise ValueError("검토 의견은 항목별 3,000자까지 입력할 수 있습니다")
+    values["status"] = values["status"] or REVIEW_STATUSES[0]
+    if values["status"] not in REVIEW_STATUSES:
+        raise ValueError("승인 상태를 확인하세요")
+    return values
 
 
 class MemoryExcelWriter(ExcelWriter):
@@ -89,7 +113,8 @@ def appendix_url(scope: Scope) -> str:
     return APPENDIX_PATH + "?" + urlencode(vars(scope))
 
 
-def build_appendix(inputs: dict, scope: Scope) -> bytes:
+def build_appendix(inputs: dict, scope: Scope, review: dict | None = None) -> bytes:
+    review = normalize_review(review)
     reports, recalls = select_records(inputs, scope)
     snap = snapshot_date(inputs["meta"])
     wb = Workbook(write_only=True)
@@ -131,7 +156,7 @@ def build_appendix(inputs: dict, scope: Scope) -> bytes:
 
     scope_rows = [
         ("문서", "로봇 의료기기 외부 공개 데이터 검토 부록"),
-        ("작성 상태", "담당자 검토 전 초안. 검토 의견 시트와 목록의 관련성·의견 칸을 작성하세요"),
+        ("작성 상태", f"담당자 입력 상태 — {review['status']}. 검토 의견 시트에 입력 내용을 기록함"),
         ("제품코드", scope.code), ("기종", scope.group),
         ("조사 기간", f"{scope.start}-01-01 ~ {scope.end}-12-31"),
         ("스냅샷 수집일", snap),
@@ -195,13 +220,8 @@ def build_appendix(inputs: dict, scope: Scope) -> bytes:
 
     sheet("리콜 근거 목록", ("사건 번호", "리콜 개시일", "원인 원문", "사유 요약 원문", "상태 원문", "대상 제품 설명 발췌",
           "FDA 사건 레코드 URL", "자사 제품 관련성", "담당자 검토 의견"), recall_rows(), (18, 18, 35, 80, 25, 70, 60, 24, 55))
-    sheet("검토 의견", ("검토 항목", "담당자 작성"), [
-        ("검토 대상 자사 제품과 모델", ""), ("사용목적과 비교 대상 선정 근거", ""),
-        ("작성자와 작성일", ""), ("검토자와 검토일", ""),
-        ("추가 포함 또는 제외한 근거 번호와 사유", ""), ("자사 제품과 관련된 관찰 내용", ""),
-        ("추가 확인이 필요한 사항과 담당자", ""), ("내부 문서 연결 번호", ""),
-        ("최종 검토 의견", ""), ("승인 상태", "미검토"),
-    ], (45, 110))
+    sheet("검토 의견", ("검토 항목", "담당자 작성"),
+          [(label, review[key]) for key, label in REVIEW_FIELDS], (45, 110))
     out = io.BytesIO()
     with ZipFile(out, "w", ZIP_DEFLATED, allowZip64=True) as archive:
         MemoryExcelWriter(wb, archive).save()

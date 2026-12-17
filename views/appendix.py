@@ -1,11 +1,13 @@
 """제품코드와 기간으로 외부자료 검토 부록을 생성한다."""
 from functools import partial
 import os
+from html import escape
 from pathlib import Path
 
 import streamlit as st
 
-from src.evidence_appendix import SOURCE_FILES, Scope, appendix_url, build_appendix, load_inputs, select_records
+from src.evidence_appendix import (APPENDIX_PATH, REVIEW_FIELDS, REVIEW_MAX_LENGTH, REVIEW_STATUSES,
+                                   SOURCE_FILES, Scope, build_appendix, load_inputs, select_records)
 from src.report_xlsx import MIME
 from src.reports_list import ALL
 from src.ui_common import CODES, LOAD_ERROR, REPORT_ROUTE_ENV, app_dir, show_footer, show_notice
@@ -16,10 +18,59 @@ def cached_inputs(base: str, version: tuple) -> dict:
     return load_inputs(Path(base))
 
 
+def review_download_form(scope: Scope) -> str:
+    """입력 내용을 URL·공유 세션에 저장하지 않고 브라우저가 POST로 직접 보낸다."""
+    hidden = "".join(f'<input type="hidden" name="{key}" value="{escape(str(value), quote=True)}">'
+                     for key, value in vars(scope).items())
+    fields = []
+    for key, label in REVIEW_FIELDS:
+        if key == "status":
+            control = '<select name="status" id="review_status">' + "".join(
+                f'<option>{value}</option>' for value in REVIEW_STATUSES) + '</select>'
+        elif key in ("product", "author", "reviewer", "document"):
+            control = f'<input id="review_{key}" name="{key}" type="text" maxlength="{REVIEW_MAX_LENGTH}">'
+        else:
+            control = f'<textarea id="review_{key}" name="{key}" rows="3" maxlength="{REVIEW_MAX_LENGTH}"></textarea>'
+        fields.append(f'<div><label for="review_{key}">{label}</label>{control}</div>')
+    return f'''<style>
+    .evidence-review-form {{font-family:inherit;color:inherit}}
+    .evidence-review-fields {{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}}
+    .evidence-review-form label {{display:block;margin-bottom:6px;font-size:15px}}
+    .evidence-review-form input:not([type=hidden]),.evidence-review-form textarea,.evidence-review-form select
+      {{box-sizing:border-box;width:100%;padding:10px;border:1px solid #abbcc4;border-radius:6px;
+        background:white;color:#142c39;font:inherit}}
+    .evidence-review-form button {{margin-top:22px;padding:12px 18px;background:#087f79;color:white;
+      border:0;border-radius:6px;font:inherit;cursor:pointer}}
+    </style>
+    <form class="evidence-review-form" action="{APPENDIX_PATH}" method="post" target="_blank" accept-charset="UTF-8" autocomplete="off">
+      {hidden}<div class="evidence-review-fields">{''.join(fields)}</div>
+      <button type="submit">검토 의견 포함해 부록 내려받기 (Excel)</button>
+    </form>'''
+
+
+def show_review_download(inputs: dict, scope: Scope):
+    st.subheader("검토 의견 작성")
+    st.caption("아래 내용은 부록의 ‘검토 의견’ 시트에 포함됩니다. 근거 번호를 적으면 해당 보고·리콜과 연결해 검토할 수 있습니다. "
+               "항목별 최대 3,000자이며 빈 항목도 내려받을 수 있습니다.")
+    st.caption("입력 내용은 파일 생성에 사용됩니다. 조사 조건 변경이나 새로고침 전에 부록을 내려받아 보관하세요.")
+    if os.environ.get(REPORT_ROUTE_ENV) == "1":
+        st.html(review_download_form(scope))
+    else:
+        review = {}
+        for key, label in REVIEW_FIELDS:
+            if key == "status":
+                review[key] = st.selectbox(label, REVIEW_STATUSES, key="a_review_status")
+            else:
+                review[key] = st.text_area(label, max_chars=REVIEW_MAX_LENGTH, key=f"a_review_{key}")
+        st.download_button("검토 의견 포함해 부록 내려받기 (Excel)", data=partial(build_appendix, inputs, scope, review),
+                           file_name=f"evidence-appendix_{scope.code}_{scope.start}-{scope.end}.xlsx", mime=MIME,
+                           on_click="ignore", icon=":material/download:")
+
+
 def main():
     st.title("근거 부록 만들기")
     st.write("검토할 기기와 기간을 골라 보고·리콜 근거 목록과 집계를 Excel로 받으세요. "
-             "파일에서 자사 제품과의 관련성, 검토 의견과 승인 상태를 작성할 수 있습니다.")
+             "자사 제품과의 관련성, 검토 의견과 승인 상태를 입력해 함께 담을 수 있습니다.")
     show_notice()
     base = app_dir()
     try:
@@ -50,16 +101,10 @@ def main():
                "마지막 연도는 스냅샷까지 포함합니다. 기종은 브랜드·제품 설명의 글자로 연결합니다.")
     st.write("파일에는 조사 범위와 방법, 집계, 전체 보고 근거 목록, 리콜 근거 목록, 검토 의견이 들어갑니다. "
              "보고 목록은 60,000건마다 시트를 나눕니다.")
-    st.caption("검토 의견은 내려받은 Excel에 작성하세요. 원문 링크와 근거 번호를 함께 보관할 수 있습니다. "
-               "보고 원문은 앞 300자, 리콜 사유는 저장된 요약을 제공합니다.")
+    st.caption("보고 원문은 앞 300자, 리콜 사유는 저장된 요약을 제공합니다.")
     if selected_reports.empty and selected_recalls.empty:
         st.info("선택 기간에 자료가 없습니다. 조사 결과 0건과 검색 범위를 기록한 부록을 만들 수 있습니다.")
-    if os.environ.get(REPORT_ROUTE_ENV) == "1":
-        st.link_button("근거 부록 내려받기 (Excel)", appendix_url(scope), icon=":material/download:")
-    else:
-        st.download_button("근거 부록 내려받기 (Excel)", data=partial(build_appendix, inputs, scope),
-                           file_name=f"evidence-appendix_{code}_{period[0]}-{period[1]}.xlsx", mime=MIME,
-                           on_click="ignore", icon=":material/download:")
+    show_review_download(inputs, scope)
     show_footer()
 
 

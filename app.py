@@ -11,11 +11,13 @@ from pathlib import Path
 import streamlit as st
 from starlette.responses import PlainTextResponse, Response, StreamingResponse
 from starlette.routing import Route
+from starlette.concurrency import run_in_threadpool
+from urllib.parse import parse_qs
 
 from src import ui_common as ui  # C20: 공통 부분은 src/ (streamlit_app.py는 페이지 라우터)
 from src.evidence_summary import SUMMARY_PATH, build_summary, load_inputs, summary_filename, summary_groups
 from src.report_xlsx import MIME, build_report
-from src.evidence_appendix import APPENDIX_PATH, Scope, build_appendix, load_inputs as load_appendix_inputs
+from src.evidence_appendix import APPENDIX_PATH, REVIEW_FIELDS, Scope, build_appendix, normalize_review, load_inputs as load_appendix_inputs
 
 os.environ[ui.REPORT_ROUTE_ENV] = "1"
 
@@ -53,10 +55,13 @@ def summary(request) -> Response:
 
 
 def appendix(request) -> Response:
-    query = request.query_params
+    return appendix_response(request.query_params)
+
+
+def appendix_response(query, review=None) -> Response:
     try:
         scope = Scope(query.get("code", "NAY"), int(query["start"]), int(query["end"]), query.get("group", "전체"))
-        body = build_appendix(load_appendix_inputs(ui.app_dir()), scope)
+        body = build_appendix(load_appendix_inputs(ui.app_dir()), scope, review)
     except (ValueError, KeyError):
         return PlainTextResponse("제품코드와 조사 기간을 확인하세요", status_code=400)
     except Exception:
@@ -68,7 +73,25 @@ def appendix(request) -> Response:
     })
 
 
+async def appendix_post(request) -> Response:
+    if request.headers.get("content-type", "").split(";")[0] != "application/x-www-form-urlencoded":
+        return PlainTextResponse("입력 형식을 확인하세요", status_code=415)
+    payload = await request.body()
+    if len(payload) > 512_000:
+        return PlainTextResponse("검토 의견 입력량을 줄여 주세요", status_code=413)
+    try:
+        fields = parse_qs(payload.decode("utf-8"), keep_blank_values=True, max_num_fields=20)
+        if any(len(values) != 1 for values in fields.values()):
+            raise ValueError("duplicate fields")
+        query = {key: values[0] for key, values in fields.items()}
+        review = normalize_review({key: query.get(key, "") for key, _ in REVIEW_FIELDS})
+    except (ValueError, UnicodeDecodeError):
+        return PlainTextResponse("검토 의견과 승인 상태를 확인하세요. 항목별 최대 3,000자입니다", status_code=400)
+    return await run_in_threadpool(appendix_response, query, review)
+
+
 app = st.App(str(Path(__file__).resolve().parent / "streamlit_app.py"),
              routes=[Route(ui.REPORT_PATH, report, methods=["GET"]),
                      Route(SUMMARY_PATH, summary, methods=["GET"]),
-                     Route(APPENDIX_PATH, appendix, methods=["GET"])])
+                     Route(APPENDIX_PATH, appendix, methods=["GET"]),
+                     Route(APPENDIX_PATH, appendix_post, methods=["POST"])])
