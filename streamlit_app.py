@@ -13,6 +13,7 @@ PAGES = [
     st.Page("views/home.py", title="홈", icon=":material/home:", url_path="home", default=True),
     st.Page("views/status.py", title="현황", icon=":material/bar_chart:", url_path="status"),
     st.Page("views/explore.py", title="보고 탐색", icon=":material/search:", url_path="explore"),
+    st.Page("views/recalls.py", title="리콜", icon=":material/assignment_return:", url_path="recalls"),
     st.Page("views/guide.py", title="읽는 법·용어집", icon=":material/menu_book:", url_path="guide"),
 ]
 st.navigation(PAGES, position="top").run()
