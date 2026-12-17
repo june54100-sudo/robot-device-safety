@@ -30,8 +30,11 @@ const check = (name, ok, info = '') => results.push({ name, ok: !!ok, info });
   await page.getByText(`${fmt(haw.robot)}건`).first().waitFor({ timeout: 60000 });
   t = await body();
   check('④ HAW 선택 → 로봇·미분류 건수', t.includes(`로봇 플랫폼 이름이 있는 보고 ${fmt(haw.robot)}건`) && t.includes(`로봇 아님·미분류 ${fmt(haw.not_robot)}건`));
-  await page.getByRole('combobox').first().click();
-  await page.getByRole('option', { name: 'ROSA', exact: true }).click();
+  await page.waitForTimeout(3000);  // 코드 전환 뒤 재렌더 대기
+  const box = page.getByRole('combobox').first();
+  await box.click();
+  await box.fill('ROSA');
+  await page.keyboard.press('Enter');
   await page.getByText('선택: ROSA').first().waitFor({ timeout: 60000 });
   check('④ 플랫폼 ROSA 선택 → 캡션', (await body()).includes('선택: ROSA'));
   await browser.close();
