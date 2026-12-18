@@ -23,7 +23,7 @@ const FORBIDDEN = /추천합니다|우수|권장|최고|적합|순위:|점수/;
   await page.getByText('비교할 기종').first().waitFor({ timeout: 90000 });
   await page.waitForTimeout(2500);
   let t = await body();
-  check('② 상단 메뉴: 도입 검토 비교', await page.getByRole('link', { name: '도입 검토 비교', exact: true }).count() >= 1);
+  check('② 상단 메뉴: 도입 검토 비교', /* C48: 묶음 드롭다운 */ await (async () => { await page.locator('header').getByText('검토', { exact: true }).first().click(); const n = await page.locator('[data-testid="stTopNavDropdownLink"]').filter({ hasText: '도입 검토 비교' }).count(); await page.keyboard.press('Escape'); return n; })() >= 1);
   check('② 고정 문구(추천·순위 아님·분모)', t.includes('추천·순위가 아니다') && t.includes('분모') && t.includes('안전성 판단 불가'));
   check('② 첫 화면 = 표 없음 + 안내', t.includes('2~3개 고르면 표가 나온다') && (await page.locator('[data-testid="stTable"]').count()) === 0);
 

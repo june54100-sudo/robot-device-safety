@@ -18,7 +18,7 @@ const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info });
   await page.waitForTimeout(3000);
   let t = await body();
   check('② 제목·고정 문구', t.includes('보고 탐색') && t.includes('안전성 판단 불가') && t.includes('보고자가 분류한 값'));
-  check('② 상단 메뉴에 보고 탐색', await page.getByRole('link', { name: '보고 탐색', exact: true }).count() >= 1);
+  check('② 상단 메뉴에 보고 탐색', /* C48: 묶음 드롭다운 */ await (async () => { await page.locator('header').getByText('조회', { exact: true }).first().click(); const n = await page.locator('[data-testid="stTopNavDropdownLink"]').filter({ hasText: '보고 탐색' }).count(); await page.keyboard.press('Escape'); return n; })() >= 1);
   let n = await count();
   check('③ 기본 NAY 149,905건', n === 149905, `${n}`);
   check('③ 1,000건 안내', t.includes('1,000건만 보인다'));

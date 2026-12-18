@@ -17,7 +17,7 @@ const check = (name, ok, info = '') => results.push({ name, ok: !!ok, info });
   await page.getByText('부위별 보고 연결').first().waitFor({ timeout: 90000 });
   await page.waitForTimeout(3000);
   const t = await body();
-  check('② 상단 메뉴: 기기 구조', await page.getByRole('link', { name: '기기 구조', exact: true }).count() >= 1);
+  check('② 상단 메뉴: 기기 구조', /* C48: 묶음 드롭다운 */ await (async () => { await page.locator('header').getByText('검토', { exact: true }).first().click(); const n = await page.locator('[data-testid="stTopNavDropdownLink"]').filter({ hasText: '기기 구조' }).count(); await page.keyboard.press('Escape'); return n; })() >= 1);
   check('② 고정 문구(형상·원인 아님·안전성)', t.includes('실제 제품 형상이 아니다') && t.includes('그 부위가 원인이라는 뜻이 아니다') && t.includes('안전성 판단 불가'));
   check('② 출처 K252675', t.includes('K252675'));
   const frame = page.frameLocator('iframe').first();

@@ -14,7 +14,7 @@ const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info });
   await page.getByText(/NAY 리콜 [\d,]+건/).waitFor({ timeout: 90000 });
   await page.waitForTimeout(3000);
   let t = await body();
-  check('② 제목·고정 문구·메뉴', t.includes('안전성 판단 불가') && await page.getByRole('link', { name: '리콜', exact: true }).count() >= 1);
+  check('② 제목·고정 문구·메뉴', t.includes('안전성 판단 불가') && /* C48: 묶음 드롭다운 */ await (async () => { await page.locator('header').getByText('조회', { exact: true }).first().click(); const n = await page.locator('[data-testid="stTopNavDropdownLink"]').filter({ hasText: '리콜' }).count(); await page.keyboard.press('Escape'); return n; })() >= 1);
   check('② NAY 리콜 113건(R5)', t.includes('NAY 리콜 113건'));
   check('② 선택 전: 기기 종류 차트 0·안내', await page.locator('[data-testid="stVegaLiteChart"]').count() === 1 && t.includes('리콜 한 건을 고르면'));
   const grid = page.locator('[data-testid="stDataFrame"]').first();
