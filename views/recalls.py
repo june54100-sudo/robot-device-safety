@@ -143,7 +143,7 @@ def show_detail(row: pd.Series, recalls: pd.DataFrame, products: pd.DataFrame, d
         st.caption(LINK_NOTE)
         recall_year = rec["event_date_initiated"][:4] or None
         if recall_year:
-            st.caption(f"점선 = 리콜 개시 연도({recall_year}). 막대 = FDA 접수 연도(date_received)별 보고 수, * = 부분 연도")
+            st.caption(f"점선 = 리콜 개시 연도({recall_year}). 막대 = FDA 접수 연도별 보고 수, * = 부분 연도")
         cols = st.columns(2, gap="medium")
         for i, g in enumerate(groups):
             totals = group_year_totals(data["group_yearly"], g)

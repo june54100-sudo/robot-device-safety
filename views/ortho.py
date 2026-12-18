@@ -13,10 +13,10 @@ from src.labels_ko import EVENT_TYPE, PROBLEM, ko
 from src.ui_common import LOAD_ERROR, app_dir, show_footer, show_notice
 
 TITLE = "정형·신경 로봇 보고 (OLO·HAW)"
-CODE_NAMES = {"OLO": "OLO · Orthopedic Stereotaxic Instrument (정형외과 정위 기구)",
-              "HAW": "HAW · Neurological Stereotaxic Instrument (신경외과 정위 기구)"}
-INTRO = ("두 제품코드에는 로봇과 내비게이션 장비가 함께 들어 있다. 보고서 브랜드명(brand_name)에 "
-         "로봇 플랫폼 이름(Mazor·Mako·VELYS·ROSA 등)이 있으면 그 플랫폼의 로봇 보고로 센다.")
+CODE_NAMES = {"OLO": "OLO — 정형외과 정위 기구", "HAW": "HAW — 신경외과 정위 기구"}  # D-079: 한국어 라벨
+INTRO = ("FDA 제품코드 OLO(Orthopedic Stereotaxic Instrument)와 HAW(Neurological Stereotaxic Instrument)에는 "
+         "로봇과 내비게이션 장비가 함께 들어 있다. 보고서 브랜드명에 로봇 플랫폼 이름(Mazor·Mako·VELYS·ROSA 등)이 "
+         "있으면 그 플랫폼의 로봇 보고로 센다.")
 ALL_ROBOT = "로봇 전체"
 MULTIPLE = "복수 표기"
 NOT_ROBOT = "로봇 아님·미분류"
@@ -34,7 +34,7 @@ LIMITS = [
     "플랫폼 이름이 브랜드명에 없는 로봇 부속품 보고는 '로봇 아님·미분류'로 가서 로봇 보고 수가 실제보다 적을 수 있다.",
     "StealthStation 등 내비게이션 장비 보고는 로봇이 아니어서 '로봇 아님·미분류'에 있다.",
     "플랫폼별 보고 수는 시장 규모·사용량이 달라 서로 비교할 수 없다. 보고 수는 발생률이 아니다.",
-    "리콜은 제품 설명(product_description) 글자로 플랫폼에 연결했다. 제품 설명에 플랫폼 이름이 없는 로봇 리콜은 '로봇 아님·미분류'로 간다.",
+    "리콜은 리콜 제품 설명 글자로 플랫폼에 연결했다. 제품 설명에 플랫폼 이름이 없는 로봇 리콜은 '로봇 아님·미분류'로 간다.",
     "보고 탐색·근거 부록에서는 이 로봇 보고를 한 건씩 볼 수 있다. 현황·Excel 리포트·기종 근거 요약에는 OLO·HAW가 없다.",
 ]
 NOTICE_ASR = "2019년 6월 이전 요약 보고(ASR)는 MAUDE에 없다."
@@ -56,16 +56,22 @@ def summary_line(m: dict, code: str) -> str:
             f"로봇 아님·미분류 **{m['not_robot']:,}건**")
 
 
+def card(name: str):
+    """현황 페이지와 같은 흰 카드(D-079)."""
+    return st.container(border=True, key=f"card_ortho_{name}")
+
+
 def show_platforms(data: dict, code: str) -> None:
     st.subheader("1. 플랫폼별 보고 수")
     st.caption("브랜드명에서 찾은 플랫폼별 보고 수. 순서는 규칙에서 정한 고정 순서이며 많고 적음의 순위가 아니다")
     t = data["platforms"][data["platforms"]["product_code"] == code][["platform", "n_reports"]].copy()
-    t["note"] = [PLATFORM_NOTES.get(p, "") for p in t["platform"]]
-    st.dataframe(t, hide_index=True, width="stretch", column_config={
-        "platform": st.column_config.TextColumn("플랫폼", width=170),
-        "n_reports": st.column_config.NumberColumn("보고 수", format="localized", width=100),
-        "note": st.column_config.TextColumn("설명"),
+    st.dataframe(t, hide_index=True, width=420, column_config={
+        "platform": st.column_config.TextColumn("플랫폼", width=200),
+        "n_reports": st.column_config.NumberColumn("보고 수", format="localized", width=120),
     })
+    notes = [f"**{p}**: {PLATFORM_NOTES[p]}" for p in t["platform"] if p in PLATFORM_NOTES]
+    if notes:
+        st.caption(" · ".join(notes))
 
 
 def year_label(year: str, partial: str) -> str:
@@ -77,7 +83,7 @@ def show_yearly(data: dict, code: str, y_last: int, snapshot: str) -> None:
     y = data["yearly"][data["yearly"]["product_code"] == code]
     options = list(dict.fromkeys(y["selection"]))  # 파일 순서 = 로봇 전체 → 규칙 순서
     picked = st.selectbox("플랫폼", options, key=f"ortho_platform_{code}")
-    st.caption(f"접수 연도(date_received)별 보고 수. 막대는 보고 유형(event_type)별 누적, 막대 위 숫자는 연도 합계 · "
+    st.caption(f"FDA 접수 연도별 보고 수. 막대는 보고 유형별 누적, 막대 위 숫자는 연도 합계(가장 큰 해의 10% 이상인 해만 표시, 나머지는 막대에 마우스를 올리면 보임) · "
                f"선택: {picked}")
     df = y[y["selection"] == picked].copy()
     df["event_label"] = [ko(c, EVENT_TYPE) for c in df["event_category"]]
@@ -88,15 +94,17 @@ def show_yearly(data: dict, code: str, y_last: int, snapshot: str) -> None:
     x = alt.X("year_label:N", sort=order, title=None, axis=alt.Axis(labelAngle=0, ticks=False, domainColor="#c9ced6"))
     bars = alt.Chart(df).mark_bar(stroke="#ffffff", strokeWidth=1).encode(
         x=x,
-        y=alt.Y("sum(n_reports):Q", title=None, axis=alt.Axis(format="~s", gridColor="#eceff3", domain=False, ticks=False)),
+        y=alt.Y("sum(n_reports):Q", title=None, scale=alt.Scale(domainMax=int(totals["n_reports"].max()) * 1.2),
+                axis=alt.Axis(format="~s", gridColor="#eceff3", domain=False, ticks=False)),
         color=alt.Color("event_label:N", sort=labels_all, scale=alt.Scale(domain=labels_all, range=CATEGORY_COLORS),
                         legend=alt.Legend(title="보고 유형", orient="top", direction="horizontal")),
         order=alt.Order("cat_order:Q"),
         tooltip=[alt.Tooltip("year", title="연도"), alt.Tooltip("event_label", title="보고 유형"),
                  alt.Tooltip("n_reports", title="보고 수", format=",")],
     ).transform_calculate(cat_order=f"indexof({CATEGORIES}, datum.event_category)")
-    text = alt.Chart(totals).mark_text(dy=-7, fontSize=11, color="#3d434b").encode(
-        x=x, y="n_reports:Q", text=alt.Text("n_reports:Q", format=","))
+    text = alt.Chart(totals).mark_text(angle=270, align="left", baseline="middle", dx=4, fontSize=11, color="#3d434b").encode(
+        x=x, y="n_reports:Q", text=alt.Text("n_reports:Q", format=",")
+    ).transform_filter(alt.datum.n_reports >= int(totals["n_reports"].max()) * 0.1)  # D-079: 겹침 방지
     chart = (bars + text).properties(height=340).configure(background="#ffffff").configure_view(stroke=None)
     st.altair_chart(chart, width="stretch")
     st.caption(f"\\* {y_last}년은 부분 연도(~{snapshot}). {NOTICE_ASR}")
@@ -136,13 +144,13 @@ def show_recalls(data: dict, code: str) -> None:
     st.subheader("4. 리콜")
     recalls = data["recalls"]
     st.markdown(recall_summary(recalls, code))
-    st.caption("리콜 수 = 고유 리콜 이벤트(res_event_number) 수. 리콜 제품 설명에 있는 플랫폼 이름으로 연결했다. "
+    st.caption("리콜 수 = 고유 리콜 이벤트 수. 리콜 제품 설명에 있는 플랫폼 이름으로 연결했다. "
                "리콜 수는 플랫폼의 안전성 비교가 아니며, 보고와의 원인·시간 관계를 뜻하지 않는다")
     counts = recall_platform_counts(recalls, code)
     if counts.empty:
         st.write("해당 없음")
         return
-    st.dataframe(counts, hide_index=True, width="stretch", column_config={
+    st.dataframe(counts, hide_index=True, width=420, column_config={
         "platform": st.column_config.TextColumn("플랫폼", width=170),
         "n_recalls": st.column_config.NumberColumn("리콜 수", format="localized", width=100),
     })
@@ -179,10 +187,14 @@ def main() -> None:
     code = st.radio("제품코드", codes, key="ortho_code", horizontal=True, format_func=lambda c: CODE_NAMES.get(c, c))
     m = meta["codes"][code]
     st.markdown(summary_line(m, code))
-    show_platforms(data, code)
-    show_yearly(data, code, int(meta["y_last"]), snapshot)
-    show_top(data, code, m)
-    show_recalls(data, code)
+    with card("platforms"):
+        show_platforms(data, code)
+    with card("yearly"):
+        show_yearly(data, code, int(meta["y_last"]), snapshot)
+    with card("top"):
+        show_top(data, code, m)
+    with card("recalls"):
+        show_recalls(data, code)
     st.subheader("읽을 때 주의")
     st.markdown("\n".join(f"- {s}" for s in LIMITS))
     show_footer()

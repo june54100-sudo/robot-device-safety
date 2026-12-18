@@ -24,13 +24,15 @@ const FIXED = ['안전성 판단 불가', '보고 수는 발생률이 아니며'
   check('② 홈 고정 문구', FIXED.every(s => t.includes(s)));
   check('② 홈 스냅샷·출처', /스냅샷 \d{4}-\d{2}-\d{2} 수집/.test(t) && t.includes('open.fda.gov'));
   check('② 홈 소개 문장', t.includes('근거가 되는 원문을 확인하세요'));
-  check('② 홈 이동 카드 5개', await page.locator('[class*="st-key-home_action_"] [data-testid="stPageLink-NavLink"]').count() === 5);
+  check('② 홈 이동 카드 6개', await page.locator('[class*="st-key-home_action_"] [data-testid="stPageLink-NavLink"]').count() === 6);
   check('② 홈 가로 넘침 없음', await page.evaluate(() => document.documentElement.scrollWidth) === 1400);
   check('② 홈 할 수 있는 것/없는 것 목록 없음', !t.includes('할 수 있는 것') && !t.includes('할 수 없는 것') && await page.locator('[data-testid="stExpander"]').count() === 0);
   check('② 홈 데이터 범위 표 1개', await page.locator('[data-testid="stDataFrame"]').count() === 1);
   check('② 홈 차트·지표 카드 없음', await page.locator('[data-testid="stVegaLiteChart"], [data-testid="stMetric"]').count() === 0);
-  for (const n of ['홈', '현황', '읽는 법·용어집'])
-    check(`③ 상단 메뉴: ${n}`, await page.getByRole('link', { name: n, exact: true }).count() >= 1);
+  // C48 (D-079): 상단 메뉴 = 홈 + 묶음 3개(조회·검토·참고 드롭다운)
+  const nav = page.locator('header');
+  for (const n of ['홈', '조회', '검토', '참고'])
+    check(`③ 상단 메뉴: ${n}`, await nav.getByText(n, { exact: true }).count() >= 1);
   await page.screenshot({ path: OUT + 'deploy_c34_home.png', fullPage: true });
 
   // 홈 → 현황 (본문 링크)
@@ -41,7 +43,8 @@ const FIXED = ['안전성 판단 불가', '보고 수는 발생률이 아니며'
   check('④ 현황 제목·구역 8·고정 문구', t.includes('로봇 의료기기 보고·리콜 현황') && FIXED.every(s => t.includes(s)));
 
   // 상단 메뉴 → 읽는 법
-  await page.getByRole('link', { name: '읽는 법·용어집', exact: true }).first().click();
+  await page.locator('header').getByText('참고', { exact: true }).first().click();
+  await page.locator('[data-testid="stTopNavDropdownLink"]').filter({ hasText: '읽는 법·용어집' }).first().click();
   await settle('용어집');
   t = await body();
   check('⑤ 메뉴 → 읽는 법 (URL /guide)', page.url().endsWith('/guide'), page.url());

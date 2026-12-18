@@ -25,21 +25,21 @@ CATEGORIES = ["Malfunction", "Injury", "Death", "Other/Unknown"]
 NOTICE_CAUSES = "한 리콜이 여러 원인에 들어갈 수 있어 합이 리콜 수보다 클 수 있다"
 NO_RECALLS = "해당 없음(리콜 0건)"
 PROBLEM_YEAR_TITLE = "문제 유형 × 접수 연도 (NAY)"
-PROBLEM_YEAR_CAPTION = "위 문제 유형 Top 10을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
+PROBLEM_YEAR_CAPTION = "위 문제 유형 Top 10을 FDA 접수 연도별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
 NARR_CAPTION = ("설명 원문(Description of Event or Problem) 앞 200자를 정규화한 문구가 같은 보고끼리 묶었다. "
                 "대표 원문은 묶음에서 가장 최근에 접수된 보고의 앞 300자로, 보고자가 쓴 영어 그대로다(번역·요약 없음). "
                 "같은 묶음이라도 같은 사건이나 같은 원인을 뜻하지 않는다")
 LAG_TITLE = "사건 발생 → FDA 접수 기간 (NAY)"
-LAG_CAPTION = ("사건 발생일(date_of_event)부터 FDA 접수일(date_received)까지 걸린 날짜 구간별 보고 수. "
+LAG_CAPTION = ("사건 발생일부터 FDA 접수일까지 걸린 날짜 구간별 보고 수. "
                "발생일은 보고자가 적은 값이며 제조사가 사건을 안 날과 다를 수 있다")
 DEVICE_TITLE = "기기 종류별 보고 수 (NAY)"
-DEVICE_CAPTION = "보고서의 브랜드명(brand_name)을 규칙으로 묶은 보고 수. 순서는 규칙에서 정한 고정 순서"
+DEVICE_CAPTION = "보고서의 브랜드명을 규칙으로 묶은 보고 수. 순서는 규칙에서 정한 고정 순서"
 TIMELINE_TITLE = "리콜 개시 연도별 이벤트 수 (NAY)"
-TIMELINE_CAPTION = "리콜 개시일(event_date_initiated) 연도별 고유 리콜 이벤트 수. 막대는 현재 상태별 누적, 막대 위 숫자는 연도 합계"
+TIMELINE_CAPTION = "리콜 개시 연도별 고유 리콜 이벤트 수. 막대는 현재 상태별 누적, 막대 위 숫자는 연도 합계"
 RECALL_STATUSES = ["Open, Classified", "Terminated", "Completed"]
 # dataviz 검증기(light, all pairs) 실패 0. #f2a600은 흰 바탕 대비 3:1 미만 경고 → 범례·툴팁·연도 합계로 보완
 STATUS_COLORS = ["#257de0", "#008a17", "#f2a600"]
-EMPTY_CATEGORIES = "event_type을 하나 이상 고르면 차트가 보입니다."
+EMPTY_CATEGORIES = "보고 유형을 하나 이상 고르면 차트가 보입니다."
 
 # 차트 범주 색: 1–3은 dataviz 기본 범주 팔레트 1·2·7번(명도대·CVD ΔE 26.6·일반 ΔE 35.2 검증 통과),
 # Other/Unknown은 맥락용 회색. 범주 순서 고정(누적 순서 = CATEGORIES).
@@ -113,7 +113,7 @@ def show_yearly(data: dict, snapshot: str) -> None:
     heading("연도별 보고 추이 (NAY)", "group")
     # C10 (D-027): 범주를 골라 보면 Malfunction에 묻힌 Injury·Death 규모가 보인다. 기본은 4범주 전부(값 불변).
     # C23: 기본값(4범주 전부)·링크 값은 main()에서 세션에 채운다(share.init)
-    picked = st.pills("보여 줄 보고 유형(event_type)", CATEGORIES, selection_mode="multi",
+    picked = st.pills("보여 줄 보고 유형", CATEGORIES, selection_mode="multi",
                       key="event_types", format_func=lambda c: ko(c, EVENT_TYPE))
     cats = [c for c in CATEGORIES if c in (picked or [])]
     if not cats:
@@ -121,9 +121,9 @@ def show_yearly(data: dict, snapshot: str) -> None:
         st.caption(NOTICE_ASR)  # 고정 문구는 선택과 무관하게 남긴다
         return
     if len(cats) == len(CATEGORIES):
-        st.caption("접수 연도(date_received)별 보고 수. 막대는 보고 유형(event_type)별 누적, 막대 위 숫자는 연도 합계")
+        st.caption("FDA 접수 연도별 보고 수. 막대는 보고 유형별 누적, 막대 위 숫자는 연도 합계(가장 큰 해의 10% 이상인 해만 표시, 나머지는 막대에 마우스를 올리면 보임)")
     else:
-        st.caption(f"접수 연도(date_received)별 보고 수. 선택한 event_type"
+        st.caption(f"FDA 접수 연도별 보고 수. 선택한 보고 유형"
                    f"({', '.join(ko(c, EVENT_TYPE) for c in cats)})만 보이며, 막대 위 숫자는 선택한 범주의 연도 합계")
     selected = data["yearly"][data["yearly"]["event_category"].isin(cats)]
     yearly = selected.assign(n_reports=lambda d: d["n_reports"].astype(int),
@@ -141,7 +141,8 @@ def show_yearly(data: dict, snapshot: str) -> None:
         .mark_bar(stroke="#ffffff", strokeWidth=1, cornerRadiusTopLeft=2, cornerRadiusTopRight=2)
         .encode(
             x=x,
-            y=alt.Y("sum(n_reports):Q", title=None,
+            y=alt.Y("sum(n_reports):Q", title=None,  # 세운 합계 숫자가 들어갈 위 여백(D-079)
+                    scale=alt.Scale(domainMax=int(totals["n_reports"].astype(int).max()) * 1.2),
                     axis=alt.Axis(format="~s", gridColor="#eceff3", domain=False, ticks=False)),
             color=alt.Color("event_label:N", sort=labels_all,
                             scale=alt.Scale(domain=labels_all, range=CATEGORY_COLORS),
@@ -153,9 +154,11 @@ def show_yearly(data: dict, snapshot: str) -> None:
         )
         .transform_calculate(cat_order=f"indexof({CATEGORIES}, datum.event_category)")
     )
-    labels = alt.Chart(totals).mark_text(dy=-7, fontSize=11, color="#3d434b").encode(
+    # D-079: 좁은 화면에서 숫자가 겹치지 않게 큰 해만 표시(데이터는 그대로, 표시만 거름)
+    shown = int(totals["n_reports"].astype(int).max()) * 0.1
+    labels = alt.Chart(totals).mark_text(angle=270, align="left", baseline="middle", dx=4, fontSize=11, color="#3d434b").encode(
         x=x, y="n_reports:Q", text=alt.Text("n_reports:Q", format=",")
-    )
+    ).transform_filter(alt.datum.n_reports >= shown)
     chart = (bars + labels).properties(height=380).configure(background="#ffffff").configure_view(stroke=None).configure_axis(
         labelColor="#5f6670", titleColor="#5f6670", labelFontSize=11, titleFontSize=12, titleFontWeight="normal"
     ).configure_legend(labelColor="#3d434b", titleColor="#5f6670", symbolType="square")

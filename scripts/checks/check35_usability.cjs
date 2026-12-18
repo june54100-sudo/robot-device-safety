@@ -19,14 +19,14 @@ const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info });
   check('① 모바일 결과 건수가 첫 화면 안(844px)', countY < 844, `y=${Math.round(countY)}`);
   const exp = mobile.locator('[data-testid="stExpander"]', { hasText: '세부 필터' });
   check('① 세부 필터 접는 칸 1개', await exp.count() === 1);
-  check('① 기본은 접힘(연도 슬라이더 안 보임)', !(await mobile.getByText('접수 연도(date_received)').first().isVisible()));
+  check('① 기본은 접힘(연도 슬라이더 안 보임)', !(await mobile.getByText('FDA 접수 연도', { exact: true }).first().isVisible()));
   const tableY = await top(mobile.locator('[data-testid="stDataFrame"]').first());
   check('① 모바일 결과 표 위치 1,140px보다 위', tableY < 1140, `y=${Math.round(tableY)}`);
   check('① 가로 넘침 없음', await mobile.evaluate(() => document.documentElement.scrollWidth) === 390);
   await mobile.screenshot({ path: OUT + 'deploy_c35_explore_mobile.png' });
   await mobile.goto(URL + '/explore?from=2023&to=2025', { waitUntil: 'domcontentloaded', timeout: 90000 });
   await wait(mobile, '조건에 맞는 보고');
-  check('① 링크에 세부 필터 있으면 펼침·적용 중 표시', (await mobile.getByText('1개 적용 중').count()) >= 1 && await mobile.getByText('접수 연도(date_received)').first().isVisible());
+  check('① 링크에 세부 필터 있으면 펼침·적용 중 표시', (await mobile.getByText('1개 적용 중').count()) >= 1 && await mobile.getByText('FDA 접수 연도', { exact: true }).first().isVisible());
 
   // ② 리콜 연도별 표
   await page.goto(URL + '/recalls', { waitUntil: 'domcontentloaded', timeout: 90000 });

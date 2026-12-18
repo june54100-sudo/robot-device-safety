@@ -16,7 +16,7 @@ const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info });
   await settle('8. 리콜 목록 (NAY)');
   let t = await body();
   check('① 현황 링크 → 기기 종류 Xi 적용', t.includes('기기 종류: da Vinci Xi 보고 18,197건만 집계'));
-  check('① 현황 링크 → 보고 유형 2개만', t.includes('선택한 event_type(부상, 사망)'));
+  check('① 현황 링크 → 보고 유형 2개만', t.includes('선택한 보고 유형(부상, 사망)'));
   check('① 주소 유지', page.url().includes('group=da+Vinci+Xi') && page.url().includes('types=Injury'), page.url());
 
   // 2) 현황: 조작하면 주소가 바뀐다
@@ -34,6 +34,7 @@ const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info });
   const p2 = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
   await p2.goto(shown.trim(), { waitUntil: 'domcontentloaded', timeout: 90000 });
   await p2.getByText('2. PHL 사례 목록').waitFor({ timeout: 90000 });
+  await p2.getByText('57건은 통계가 아니다', { exact: false }).first().waitFor({ timeout: 30000 }).catch(() => {});  // 첫 렌더 지연
   check('② 복사한 링크 → PHL 화면', (await p2.evaluate(() => document.body.innerText)).includes('57건은 통계가 아니다'));
   await p2.close();
 

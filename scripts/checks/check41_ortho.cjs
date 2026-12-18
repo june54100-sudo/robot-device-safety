@@ -20,7 +20,9 @@ const check = (name, ok, info = '') => results.push({ name, ok: !!ok, info });
   await settle('3. 로봇 보고 문제 유형 Top 10');
   let t = await body();
   const olo = META.codes.OLO, haw = META.codes.HAW;
-  check('② 상단 메뉴: 정형·신경 로봇', await page.getByRole('link', { name: '정형·신경 로봇', exact: true }).count() >= 1);
+  await page.locator('header').getByText('조회', { exact: true }).first().click();  // C48: 묶음 드롭다운
+  check('② 상단 메뉴 조회 묶음: 정형·신경 로봇', await page.locator('[data-testid="stTopNavDropdownLink"]').filter({ hasText: '정형·신경 로봇' }).count() >= 1);
+  await page.keyboard.press('Escape');
   check('② 제목·안전성 고지가 위', t.includes('정형·신경 로봇 보고 (OLO·HAW)') && t.indexOf('안전성 판단 불가') >= 0 && t.indexOf('안전성 판단 불가') < t.indexOf('1. 플랫폼별 보고 수'));
   check('③ OLO 요약: 로봇·미분류 건수', t.includes(`로봇 플랫폼 이름이 있는 보고 ${fmt(olo.robot)}건`) && t.includes(`로봇 아님·미분류 ${fmt(olo.not_robot)}건`));
   check('③ 구역 1–4·주의·출처', ['1. 플랫폼별 보고 수', '2. 연도별 보고 추이', '3. 로봇 보고 문제 유형 Top 10', '4. 리콜', '읽을 때 주의', 'open.fda.gov'].every(s => t.includes(s)));
@@ -29,7 +31,7 @@ const check = (name, ok, info = '') => results.push({ name, ok: !!ok, info });
   check('③ 표 4개·차트·지표 카드 없음', await page.locator('[data-testid="stDataFrame"]').count() === 4
     && await page.locator('[data-testid="stVegaLiteChart"]').count() === 1 && await page.locator('[data-testid="stMetric"]').count() === 0);
   await page.screenshot({ path: OUT + 'deploy_c41.png', fullPage: true });
-  await page.getByText('HAW · Neurological', { exact: false }).first().click();
+  await page.getByText('HAW — 신경외과', { exact: false }).first().click();
   await page.getByText(`${fmt(haw.robot)}건`).first().waitFor({ timeout: 60000 });
   t = await body();
   check('④ HAW 선택 → 로봇·미분류 건수', t.includes(`로봇 플랫폼 이름이 있는 보고 ${fmt(haw.robot)}건`) && t.includes(`로봇 아님·미분류 ${fmt(haw.not_robot)}건`));

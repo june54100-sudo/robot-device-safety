@@ -251,7 +251,7 @@ def test_c10_subset_shows_only_picked_sums(picked):
     assert set(bars["event_category"]) == set(picked)
     totals = [d for d in data if "event_category" not in d.columns][0]
     assert {str(y): int(n) for y, n in zip(totals["year"], totals["n_reports"])} == dict(expected)
-    assert "선택한 event_type" in all_text(at)
+    assert "선택한 보고 유형" in all_text(at)
     assert FIXED_ASR in all_text(at)
     for phrase in FIXED:  # 고정 문구는 선택과 무관
         assert phrase in all_text(at)
@@ -270,7 +270,7 @@ def test_c10_empty_selection_draws_no_chart():
 # ---- C11 (D-027): E 문제 유형 × 접수 연도 -----------------------------
 
 E_TITLE = "4. 문제 유형 × 접수 연도 (NAY)"
-E_CAPTION = "위 문제 유형 Top 10을 접수 연도(date_received)별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
+E_CAPTION = "위 문제 유형 Top 10을 FDA 접수 연도별로 나눈 보고 수. 칸 색이 진할수록 보고 수가 많다(색은 로그 척도)"
 
 
 def test_c11_heatmap_matches_file(nay):

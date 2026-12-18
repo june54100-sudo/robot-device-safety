@@ -154,7 +154,7 @@ def main() -> None:
             label += f" · {active}개 적용 중"
         with st.expander(label, expanded=bool(active), icon=":material/tune:"):
             year_column, group_column = st.columns(2, gap="medium") if code in GROUP_LABEL else (st, None)
-            years = year_column.slider("접수 연도(date_received)", y_min, y_max, key=f"x_years_{code}") \
+            years = year_column.slider("FDA 접수 연도", y_min, y_max, key=f"x_years_{code}") \
                 if y_min < y_max else (y_min, y_max)
             group = ALL
             if group_column is not None:
@@ -163,7 +163,7 @@ def main() -> None:
                     else "로봇 플랫폼 (브랜드명의 플랫폼 이름, 제조사 확인 아님)", group_options, key=group_key,
                     help=HELP_DEVICE_GROUP if code == "NAY" else
                     "보고서 브랜드명에 있는 로봇 플랫폼 이름으로 묶었다. 두 플랫폼 이름이 함께 있으면 '복수 표기'")
-            types = st.pills("보고 유형(event_type)", CATEGORIES, selection_mode="multi",
+            types = st.pills("보고 유형", CATEGORIES, selection_mode="multi",
                              key=f"x_types_{code}", format_func=lambda c: ko(c, EVENT_TYPE))
             problem = st.selectbox(
                 "문제 유형", problems, index=None, key=f"x_problem_{code}",
