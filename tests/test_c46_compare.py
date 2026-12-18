@@ -167,7 +167,7 @@ def test_page_empty_then_table(inputs):
     assert not at.exception, at.exception
     shown = at.table[0].value
     assert list(shown.columns) == ["da Vinci Xi", "da Vinci SP"]
-    expected = cp.table(inputs, ["da Vinci Xi", "da Vinci SP"]).set_index("항목")
+    expected = cp.table(inputs, ["da Vinci Xi", "da Vinci SP"], screen=True).set_index("항목")
     assert shown.equals(expected)
     assert len(at.get("download_button")) == 1 and len(at.metric) == 0
 
@@ -183,3 +183,44 @@ def test_page_asgi_link():
     assert [b.proto.url for b in at.get("link_button")] == [
         "/compare.xlsx?groups=da+Vinci+Si&groups=da+Vinci+X"]
     assert len(at.get("download_button")) == 0
+
+
+# --- C47 (D-078): 사용 목적 원문 행 배치 ---
+ROW_ORDER = ["510(k)", "보고 수", "문제 유형 상위", "연결 리콜", "국내 보유", "사용 목적 원문"]  # D-078 그대로
+
+
+def test_d078_row_order_screen_and_xlsx(inputs):
+    assert list(cp.table(inputs, ["da Vinci Xi", "da Vinci SP"])["항목"]) == ROW_ORDER
+    assert list(cp.table(inputs, ["da Vinci Xi", "da Vinci SP"], screen=True)["항목"]) == ROW_ORDER
+    ws = load_workbook(io.BytesIO(cp.build_compare(inputs, ["da Vinci Xi", "da Vinci SP"]))).active
+    assert [r[0] for r in ws.iter_rows(values_only=True) if r[0] in ROW_ORDER] == ROW_ORDER
+
+
+def test_d078_screen_cell_has_no_quote_but_xlsx_has_full(inputs):
+    roles = read("official_roles.csv").set_index("key")
+    groups = ["da Vinci Xi", "da Vinci SP", "da Vinci 5"]
+    screen = cp.table(inputs, groups, screen=True).set_index("항목").loc["사용 목적 원문"]
+    full = cp.table(inputs, groups).set_index("항목").loc["사용 목적 원문"]
+    for g in ["da Vinci Xi", "da Vinci SP"]:
+        r = roles.loc[g]
+        assert screen[g] == f"{r.k_number}(결정일 {r.decision_date}) · 전문은 표 아래"
+        assert r.text_en not in screen[g] and r.text_en[:40] not in screen[g]
+        assert full[g].startswith(r.text_en) and r.text_ko in full[g]
+    assert screen["da Vinci 5"] == full["da Vinci 5"] == cp.NO_ROLE
+
+
+def test_d078_page_expanders_hold_full_text(inputs):
+    roles = read("official_roles.csv").set_index("key")
+    at = open_compare()
+    at.multiselect(key="compare_groups").set_value(["da Vinci 5", "da Vinci SP", "da Vinci Xi"]).run()
+    assert not at.exception, at.exception
+    labels = [e.label for e in at.expander]
+    assert labels == [f"da Vinci Xi — {roles.loc['da Vinci Xi', 'k_number']}",
+                      f"da Vinci SP — {roles.loc['da Vinci SP', 'k_number']}", "da Vinci 5"]
+    for exp, g in zip(at.expander[:2], ["da Vinci Xi", "da Vinci SP"]):
+        md = "\n".join(m.value for m in exp.markdown)
+        quoted = "\n".join(line[2:] if line.startswith("> ") else line.lstrip(">") for line in md.split("\n"))
+        assert roles.loc[g, "text_en"] in quoted and roles.loc[g, "text_ko"] in md
+    assert at.expander[2].markdown[0].value == cp.NO_ROLE
+    table_text = "\n".join(at.table[0].value.to_numpy().ravel())
+    assert roles.loc["da Vinci Xi", "text_en"][:40] not in table_text

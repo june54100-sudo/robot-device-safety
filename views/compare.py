@@ -8,6 +8,7 @@ from functools import partial
 import streamlit as st
 
 from src import compare as cp
+from src.official_roles import IFU_NOTE, TRANSLATION_LABEL, quote
 from src.report_xlsx import MIME
 from src.ui_common import LOAD_ERROR, REPORT_ROUTE_ENV, app_dir, show_footer, show_notice, snapshot_date
 
@@ -33,7 +34,7 @@ if len(chosen) < cp.MIN_GROUPS:
     st.caption(cp.COUNT_HINT)
 else:
     groups = cp.ordered(inputs, chosen)
-    df = cp.table(inputs, groups)
+    df = cp.table(inputs, groups, screen=True)
     st.table(df.set_index("항목"))
     st.caption(" · ".join([cp.GROUP_NOTE, cp.CLEAR_NOTE, cp.RECALL_NOTE, cp.KR_NOTE]))
     label = "비교표 내려받기 (Excel, 검토 의견 칸 포함)"
@@ -45,5 +46,15 @@ else:
         st.download_button(label, data=partial(cp.build_compare, inputs, groups),
                            file_name=cp.compare_filename(groups, snap), mime=MIME, on_click="ignore",
                            icon=":material/download:", key="compare_xlsx", help=help_)
+    st.subheader(cp.ROLE_SECTION)
+    for item in cp.role_texts(inputs, groups):
+        r = item["role"]
+        with st.expander(item["group"] + (f" — {r['k_number']}" if r else "")):
+            if r is None:
+                st.markdown(cp.NO_ROLE)
+            else:
+                st.markdown(quote(r["text_en"]))
+                st.markdown(f"{TRANSLATION_LABEL}: {r['text_ko']}")
+                st.caption(f"출처: [{r['k_number']} 문서 PDF]({r['url']}) (결정일 {r['decision_date']}) · {IFU_NOTE}")
 
 show_footer(inputs["data"]["meta"])

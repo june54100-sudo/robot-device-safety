@@ -33,7 +33,10 @@ KR_NA = "해당 없음(국내 신고는 시스템 모델 번호로 묶음)"
 KR_NOTE = "국내 보유는 건강보험심사평가원 의료장비 현황의 모델 번호 묶음 이름이 기종 이름과 같을 때만 적는다"
 REVIEW_COLUMN = "검토 의견"
 REVIEW_FOOTER = ("종합 의견", "작성자", "작성일")
-ROWS = ("사용 목적 원문", "510(k)", "보고 수", "문제 유형 상위", "연결 리콜", "국내 보유")
+ROLE_ROW = "사용 목적 원문"
+ROWS = ("510(k)", "보고 수", "문제 유형 상위", "연결 리콜", "국내 보유", ROLE_ROW)  # 원문 행은 맨 아래
+ROLE_SECTION = "사용 목적 원문"
+ROLE_SCREEN = "{k}(결정일 {d}) · 전문은 표 아래"
 
 
 def load_inputs(base: Path) -> dict:
@@ -72,8 +75,9 @@ def column(inputs: dict, group: str) -> dict:
     role = roles.loc[group] if group in roles.index else None
 
     if role is None or not role.text_en:
-        role_cell = NO_ROLE
+        role_cell = role_screen = NO_ROLE
     else:
+        role_screen = ROLE_SCREEN.format(k=role.k_number, d=role.decision_date)
         role_cell = (f"{role.text_en}\n\n{TRANSLATION_LABEL}: {role.text_ko}\n\n"
                      f"출처: {role.k_number}(결정일 {role.decision_date}) {role.source_url} · {IFU_NOTE}")
     clear_cell = (NO_CLEAR if cl.empty else
@@ -96,14 +100,24 @@ def column(inputs: dict, group: str) -> dict:
         "last_clear": cl["decision_date"].max() if len(cl) else None,
         "recalls": len(rc), "latest_recall": latest or None, "kr_devices": kr_devices, "kr_institutions": kr_inst,
         "role_k": None if role is None else role.k_number,
-        "cells": dict(zip(ROWS, (role_cell, clear_cell, report_cell, top_cell, recall_cell, kr_cell))),
+        "cells": dict(zip(ROWS, (clear_cell, report_cell, top_cell, recall_cell, kr_cell, role_cell))),
+        "role_screen": role_screen,
+        "role": None if role is None or not role.text_en else {
+            "k_number": role.k_number, "decision_date": role.decision_date, "url": role.source_url,
+            "text_en": role.text_en, "text_ko": role.text_ko},
     }
 
 
-def table(inputs: dict, groups) -> pd.DataFrame:
-    """행 = 항목, 열 = 기종(고정 표시 순서)."""
+def table(inputs: dict, groups, screen: bool = False) -> pd.DataFrame:
+    """행 = 항목, 열 = 기종(고정 표시 순서). screen=True면 사용 목적 칸은 K 번호·결정일 한 줄(전문은 표 아래)."""
     cols = [column(inputs, g) for g in ordered(inputs, groups)]
-    return pd.DataFrame({"항목": list(ROWS), **{c["group"]: [c["cells"][r] for r in ROWS] for c in cols}})
+    cell = lambda c, r: c["role_screen"] if screen and r == ROLE_ROW else c["cells"][r]
+    return pd.DataFrame({"항목": list(ROWS), **{c["group"]: [cell(c, r) for r in ROWS] for c in cols}})
+
+
+def role_texts(inputs: dict, groups) -> list[dict]:
+    """표 아래 접는 칸용: 고른 기종(열 순서)마다 사용 목적 원문 전체. 없으면 role=None."""
+    return [{"group": c["group"], "role": c["role"]} for c in (column(inputs, g) for g in ordered(inputs, groups))]
 
 
 def compare_filename(groups: list[str], snapshot: str) -> str:

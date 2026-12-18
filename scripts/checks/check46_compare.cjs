@@ -48,6 +48,14 @@ const FORBIDDEN = /추천합니다|우수|권장|최고|적합|순위:|점수/;
   t = (await body()).replace(roleRow, '');
   check('③ 행 6개', (await page.locator('[data-testid="stTable"] tbody tr').count()) === 6);
   check('④ 금지 표현 0건', !FORBIDDEN.test(t.replace(/추천·순위가 아니다/g, '')), (t.match(FORBIDDEN) || [''])[0]);
+  // C47 (D-078): 사용 목적 원문 행은 맨 아래·짧은 한 줄, 전문은 표 아래 접는 칸
+  const lastRow = await page.locator('[data-testid="stTable"] tbody tr').last().innerText();
+  check('⑤ 마지막 행 = 사용 목적 원문(K 번호·결정일만)', lastRow.startsWith('사용 목적 원문') && lastRow.includes('전문은 표 아래') && !lastRow.includes('intended to'), lastRow.replace(/\s+/g, ' ').slice(0, 120));
+  const exp = page.locator('[data-testid="stExpander"]', { hasText: 'da Vinci SP' }).first();
+  await exp.locator('summary').click();
+  await page.waitForTimeout(1000);
+  const expText = await exp.innerText();
+  check('⑤ 접는 칸 SP = 원문 전문·참고 번역·PDF', expText.includes('intended to assist') && expText.includes('참고 번역') && expText.includes('K252675 문서 PDF'), expText.length);
   check('④ 내려받기 버튼', (await page.getByText('비교표 내려받기').count()) >= 1);
   await page.screenshot({ path: OUT + 'deploy_c46_compare.png', fullPage: true });
   await browser.close();
