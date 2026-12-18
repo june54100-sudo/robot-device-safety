@@ -39,4 +39,5 @@ node scripts/checks/run_all.cjs <url> check21     # 이름 일부로 골라 돌�
 | check36_official_roles | C36 | 기종 카드 공식 역할 원문·참고 번역·출처 |
 | check41_ortho | C41·C42 | 정형·신경 로봇 페이지: OLO·HAW 로봇·미분류 건수(ortho_meta.json), 리콜 요약(expected.json), 구역 1–4·코드·플랫폼 선택 |
 | check45_structure | C45 | 기기 구조: 고정 문구·출처, 3D 부위 5종·라벨/버튼 선택·드래그 회전, 부위 건수(expected.json) = 보고 탐색 링크 건수 |
+| check46_compare | C46 | 도입 검토 비교: 고정 문구, 첫 화면 표 없음, 기종 2개 선택 → 열 순서 고정·행 6개·연결 리콜(Xi 38·SP 9)·국내 보유(Xi 110·SP 55), 금지 표현 0건(사용 목적 원문 인용 제외), /compare.xlsx 200·개수 틀리면 400 |
 | check_review_draft | D-070·C43 | 근거 부록 검토 의견: 새로고침 복원, 조사 범위별 분리, 복원 후 다운로드(PK), 지우기, 저장 실패 안내 |

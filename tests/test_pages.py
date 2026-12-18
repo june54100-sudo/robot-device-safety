@@ -16,7 +16,7 @@ from tests.test_app import FIXED, FIXED_ASR, FIXED_PHL
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = str(ROOT / "streamlit_app.py")
 APP_DIR = ROOT / "data" / "app"
-PAGES = {"home": None, "status": "views/status.py", "explore": "views/explore.py", "recalls": "views/recalls.py", "ortho": "views/ortho.py", "kr": "views/kr_holdings.py", "guide": "views/guide.py"}
+PAGES = {"home": None, "status": "views/status.py", "explore": "views/explore.py", "recalls": "views/recalls.py", "compare": "views/compare.py", "ortho": "views/ortho.py", "kr": "views/kr_holdings.py", "guide": "views/guide.py"}
 ATTRIBUTION = "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov)"
 
 

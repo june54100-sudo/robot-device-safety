@@ -17,6 +17,7 @@ from urllib.parse import parse_qs
 from src import ui_common as ui  # C20: 공통 부분은 src/ (streamlit_app.py는 페이지 라우터)
 from src.evidence_summary import SUMMARY_PATH, build_summary, load_inputs, summary_filename, summary_groups
 from src.report_xlsx import MIME, build_report
+from src import compare as cp
 from src.evidence_appendix import APPENDIX_PATH, REVIEW_FIELDS, Scope, build_appendix, normalize_review, load_inputs as load_appendix_inputs
 
 os.environ[ui.REPORT_ROUTE_ENV] = "1"
@@ -46,6 +47,28 @@ def summary(request) -> Response:
             return PlainTextResponse("요약을 만들 수 없는 기종입니다.", status_code=400)
         body = build_summary(inputs, group)
         name = summary_filename(group, ui.snapshot_date(inputs["data"]["meta"]))
+    except Exception:
+        return PlainTextResponse(ui.LOAD_ERROR, status_code=500)
+    return Response(body, media_type=MIME, headers={
+        "Content-Disposition": f"attachment; filename*=UTF-8''{quote(name)}",
+        "Cache-Control": "no-store",
+    })
+
+
+def compare(request) -> Response:
+    """C46: 도입 검토 비교표 xlsx. 요청마다 만든다. 기종 이름·개수(2~3)가 맞지 않으면 400."""
+    from urllib.parse import quote
+    try:
+        inputs = cp.load_inputs(ui.app_dir())
+    except Exception:
+        return PlainTextResponse(ui.LOAD_ERROR, status_code=500)
+    try:
+        groups = cp.ordered(inputs, request.query_params.getlist("groups"))
+    except ValueError:
+        return PlainTextResponse("비교할 기종을 2~3개 고르세요.", status_code=400)
+    try:
+        body = cp.build_compare(inputs, groups)
+        name = cp.compare_filename(groups, ui.snapshot_date(inputs["data"]["meta"]))
     except Exception:
         return PlainTextResponse(ui.LOAD_ERROR, status_code=500)
     return Response(body, media_type=MIME, headers={
@@ -93,5 +116,6 @@ async def appendix_post(request) -> Response:
 app = st.App(str(Path(__file__).resolve().parent / "streamlit_app.py"),
              routes=[Route(ui.REPORT_PATH, report, methods=["GET"]),
                      Route(SUMMARY_PATH, summary, methods=["GET"]),
+                     Route(cp.COMPARE_PATH, compare, methods=["GET"]),
                      Route(APPENDIX_PATH, appendix, methods=["GET"]),
                      Route(APPENDIX_PATH, appendix_post, methods=["POST"])])
