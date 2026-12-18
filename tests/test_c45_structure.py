@@ -81,6 +81,9 @@ def test_scene_html_safe_and_complete(reports):
     assert '"console"' in html and "let selected = \"console\";" in html  # 잘못된 값 → 첫 부위
     assert "<script src" not in html and "http://" not in html.replace("https://", "")  # 외부 스크립트 없음
     assert html.count("</script>") == 1
+    # C51(D-082): WebGL 렌더러 + canvas 2D 대체 경로 + '동작 보기'(기본 끔) + 움직임 표기
+    assert "getContext('webgl2'" in html and "getContext('2d')" in html
+    assert 'id="motion" aria-pressed="false"' in html and ds.MOTION_NOTE in html
 
 
 def test_page_renders():

@@ -46,7 +46,7 @@ except (OSError, ValueError, KeyError):
 
 part = share.parse_choice(share.param("part"), ds.KEYS) or ds.KEYS[0]
 st.info(ds.NOT_REAL_SHAPE, icon=":material/view_in_ar:")
-st.iframe(ds.scene_html(stats, part), height=480)
+st.iframe(ds.scene_html(stats, part), height="content")
 
 st.subheader("부위별 보고 연결")
 st.caption(ds.NOT_CAUSE)
