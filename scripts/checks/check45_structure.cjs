@@ -22,7 +22,7 @@ const check = (name, ok, info = '') => results.push({ name, ok: !!ok, info });
   check('② 출처 K252675', t.includes('K252675'));
   const frame = page.frameLocator('iframe').first();
   await frame.locator('#info h3').waitFor({ timeout: 30000 });
-  check('③ 3D 개념도: 부위 도형 5종', await frame.locator('.part').count() === 5);
+  check('③ 3D 개념도: 캔버스 + 부위 라벨 5종', await frame.locator('canvas#cv').count() === 1 && await frame.locator('.tag').count() === 5); // C49 canvas 렌더러(D-081)
   check('③ 기본 선택 = 수술자 콘솔', (await frame.locator('#info h3').innerText()) === '수술자 콘솔');
   const consoleCount = (await frame.locator('#info .count b').innerText()).replace(/,/g, '');
   check('③ 콘솔 건수 = 기대값', Number(consoleCount) === EXP.console, `${consoleCount} vs ${EXP.console}`);
@@ -34,11 +34,11 @@ const check = (name, ok, info = '') => results.push({ name, ok: !!ok, info });
   const instCount = (await frame.locator('#info .count b').innerText()).replace(/,/g, '');
   check('④ 버튼 → 수술 기구 건수 = 기대값', Number(instCount) === EXP.instrument, `${instCount} vs ${EXP.instrument}`);
   // 드래그 회전
-  const before = await frame.locator('#world').getAttribute('style');
+  const before = await frame.locator('#stage').getAttribute('data-view');
   const box = await frame.locator('#stage').boundingBox();
   await page.mouse.move(box.x + 100, box.y + 100); await page.mouse.down();
   await page.mouse.move(box.x + 260, box.y + 140, { steps: 8 }); await page.mouse.up();
-  check('④ 드래그 → 회전', (await frame.locator('#world').getAttribute('style')) !== before);
+  check('④ 드래그 → 회전', (await frame.locator('#stage').getAttribute('data-view')) !== before);
   await page.screenshot({ path: OUT + 'deploy_c45_instrument.png', fullPage: true });
   // 보고 탐색 링크 → 같은 건수
   const href = await frame.locator('#info a', { hasText: '보고 탐색에서' }).getAttribute('href');
